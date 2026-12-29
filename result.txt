@@ -1,0 +1,10 @@
+win-package: of 6ddb9403f450717c2d836fd815e620e5e9713665 (tmp: train 4 of next/0.2.7), 08:03 UTC
+ok 2018s release build, bae is 51966976 bytes
+ok package
+| Artifact | Size | Budget | Headroom | Result |
+| `BAE-0.2.5-x86_64-windows.zip` | 28.56 MiB (29,948,756 B) | 20.00 MiB | -8.56 MiB (-42.8%) | over (not enforced) |
+| `BAE-0.2.5-x86_64-windows` (unpacked) | 63.46 MiB (66,547,562 B) | 53.00 MiB | -10.46 MiB (-19.7%) | over (not enforced) |
+| `bae.exe` (app) | 49.56 MiB (51,966,976 B) | 51.00 MiB | +1.44 MiB (2.8%) | PASS |
+ok what the package needs
+ok smoke: smoke test passed: 30 frames 1280×720 offscreen in 13184.5 ms (439.48 ms/frame) on Microsoft Basic Render Driver (D3D12, software)
+win-package: done, 37 minutes, 08:40 UTC

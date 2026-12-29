@@ -1,0 +1,14 @@
+$ cargo fetch --locked --target x86_64-pc-windows-msvc
+$ cargo build --release --locked -p bae -p bae-aex-runner --config target.x86_64-pc-windows-msvc.rustflags=['--remap-path-prefix=C:\Users\runneradmin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f=']
+[1m[92m    Finished[0m `release` profile [optimized + debuginfo] target(s) in 31m 33s
+
+### BAE release size: x86_64-pc-windows-msvc
+
+| Artifact | Size | Budget | Headroom | Result |
+|---|---:|---:|---:|---|
+| `bae.exe` (app) | 49.56 MiB (51,966,976 B) | 51.00 MiB | +1.44 MiB (2.8%) | PASS |
+
+`bae` 0.2.5, profile `release`. Budget `[app]` (bae executable (release, stripped), enforced) from `tools/size-budget/budget.toml`.
+
+size report written to size-report.json
+Per-crate breakdown skipped: cargo-bloat is not installed (cargo install cargo-bloat).
