@@ -1,0 +1,34 @@
+name: tmp level win
+on: { push: { branches: ['tmp/level-win'] } }
+permissions: { contents: write }
+concurrency: { group: 'level-win', cancel-in-progress: true }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0, CARGO_PROFILE_DEV_DEBUG: '0', PYTHONIOENCODING: utf-8, PYTHONUTF8: '1' }
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 350
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: next/0.2.7 }
+      - run: rustup toolchain install || rustup show; rustup target add x86_64-pc-windows-msvc || true
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: x86_64-pc-windows-msvc-build, save-if: false }
+      - run: |
+          git config user.name bae; git config user.email bae@users.noreply.github.com
+          last=; end=$(( $(date +%s) + 5*3600 )); mkdir -p "$RUNNER_TEMP/out/up"; export OUT="$RUNNER_TEMP/out"
+          say() { I="$RUNNER_TEMP/idx"; rm -f "$I"; for f in "$OUT"/*.txt "$OUT"/*.png; do [ -f "$f" ] || continue; h=$(git hash-object -w "$f"); GIT_INDEX_FILE="$I" git update-index --add --cacheinfo "100644,$h,$(basename "$f")"; done
+            c=$(git commit-tree "$(GIT_INDEX_FILE="$I" git write-tree)" -m "tmp: level win, what came out"); git push -qf origin "$c:refs/heads/tmp/level-win-out"; }
+          export -f say
+          echo "waiting since $(date -u +%H:%M)" > "$OUT/log.txt"; say
+          while [ $(date +%s) -lt $end ]; do
+            h=$(git ls-remote origin refs/heads/tmp/level-src-win | cut -f1)
+            if [ -n "$h" ] && [ "$h" != "$last" ]; then last=$h
+              git fetch -q --depth 1 origin "$h" && git checkout -q -f FETCH_HEAD; rm -f "$OUT"/*.txt "$OUT"/*.png
+              { echo "source $h at $(date -u +%H:%M)"; bash level/win.sh; echo "RESULT exit $? at $(date -u +%H:%M)"; } > "$OUT/log.txt" 2>&1 || true
+              tail -5 "$OUT/log.txt"; say; [ -f level/last ] && break
+            else sleep 40; fi
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: level-win, path: '${{ runner.temp }}/out/up', if-no-files-found: ignore, compression-level: 6, retention-days: 3 }
