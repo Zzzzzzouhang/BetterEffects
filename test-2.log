@@ -1,0 +1,68 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 47.82s
+     Running unittests src\lib.rs (target\debug\build\bae-platform/6a354d83c52463f4\out\bae_platform-6a354d83c52463f4.exe)
+
+running 55 tests
+test awake::tests::it_is_granted ... ok
+test cli::tests::global_log_after_subcommand ... ok
+test cli::tests::global_log_before_subcommand ... ok
+test cli::tests::default_is_gui_and_flags_parse ... ok
+test cli::tests::errors_become_exit_code_one ... ok
+test cli::tests::implement_replaces_placeholder_once ... ok
+test cli::tests::modules_can_add_new_subcommands_at_runtime ... ok
+test cli::tests::reserved_subcommands_parse_and_report_not_implemented ... ok
+test clipboard::saved_tests::illustrator_is_not_asked_for_what_takes_long ... ok
+test cli::tests::only_commands_that_use_plugins_load_them ... ok
+test cli::tests::version_and_help_render ... ok
+test clipboard::saved_tests::what_was_saved_is_read_from_its_file ... ok
+test crash::tests::panic_writes_report_and_runs_emergency_saves ... ok
+test crash::tests::prune_reports_keeps_newest ... ok
+test dirs::tests::bundle_layout_on_macos ... ok
+test dirs::tests::old_copies_of_projects_are_deleted_and_nothing_else ... ok
+test dirs::tests::platform_dirs_resolve_without_env ... ok
+test dirs::tests::under_root_is_self_contained ... ok
+test dirs::tests::what_the_user_adds_has_folders_of_its_own ... ok
+test disk::tests::a_disk_has_a_size ... ok
+test disk::tests::a_file_in_the_cloud_only_is_away ... ok
+test disk::tests::hresults_carry_their_win32_file_errors ... ok
+test disk::tests::win32_write_errors_are_classified_by_code ... ok
+test disk::tests::write_errors_are_classified_by_kind ... ok
+test launch_tests::explorer_selects_paths_with_spaces ... ok
+test launch_tests::tests_record_launches_instead_of_starting_programs ... ok
+test links::tests::an_issue_begins_with_its_text ... ok
+test links::tests::the_front_page_has_the_same_links ... ok
+test logging::tests::a_warning_is_written_once ... ok
+test logging::tests::default_filter_keeps_failures_but_skips_per_frame_diagnostics ... ok
+test logging::tests::filter_precedence_and_parsing ... ok
+test logging::tests::prune_keeps_newest ... ok
+test logging::tests::worker_writes_rotates_and_flushes ... ok
+test memory::tests::available_memory_is_some_of_the_installed_memory ... ok
+test memory::tests::helpers_leave_the_unheld_part_of_their_share ... ok
+test memory::tests::preview_reserve_and_pressure_thresholds ... ok
+test memory::tests::what_is_available_does_not_swing_with_the_helpers ... ok
+test plain_temp::tests::the_link_leads_to_the_same_folder ... ok
+test registry::tests::windows_own_key_is_read ... ok
+test settings::tests::corrupt_files_are_moved_aside ... ok
+test settings::tests::migrates_old_versions ... ok
+test settings::tests::missing_then_roundtrip ... ok
+test settings::tests::newer_versions_are_read_leniently_and_backed_up ... ok
+test single_instance::tests::later_launches_forward_their_paths ... ok
+test single_instance::tests::second_acquire_fails_until_released ... ok
+test stack::tests::frames_name_this_test_binary ... ok
+test system::tests::a_process_is_asked_and_ended ... ok
+test system::tests::the_computer_is_known ... ok
+test time::tests::known_dates ... ok
+test unseen::tests::a_program_starts_with_its_pipes_and_variables ... ok
+test unseen::tests::a_window_stands_in_for_the_main_one ... ok
+test clipboard::saved_tests::threads_do_not_get_in_each_others_way ... ok
+test clipboard::tests::a_copied_pdf_is_read_back ... ok
+test clipboard::saved_tests::what_was_copied_is_put_back ... ok
+test unseen::tests::windows_nobody_sees_are_found ... ok
+
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.48s
+
+   Doc-tests bae_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

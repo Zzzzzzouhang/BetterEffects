@@ -1,0 +1,18 @@
+win-b: of 6ddb9403f450717c2d836fd815e620e5e9713665 (tmp: train 4 of next/0.2.7), 08:02 UTC
+ok 444s clippy
+RED 101 762s  -p bae-shell --lib -- i18n cep acceptance::render_queue menu shortcuts recent_script audio_stop: 307 passed, 1 failed, 15 ignored
+test acceptance::menus::shortcuts_run_once_whichever_panel_has_focus ... FAILED
+test acceptance::menus::text_fields_keep_delete_undo_and_select_all ... ok
+test acceptance::menus::undo_and_history_names_are_chinese ... ok
+test acceptance::menus::undo_labels_name_the_variant_in_english ... ok
+thread 'acceptance::menus::shortcuts_run_once_whichever_panel_has_focus' (8224) panicked at crates\bae-shell\..\..\apps\bae\src\acceptance\mod.rs:1192:5:
+Cmd+Y opened no Solid Settings
+stack backtrace:
+   0: std::panicking::panic_handler
+test result: FAILED. 307 passed; 1 failed; 15 ignored; 0 measured; 279 filtered out; finished in 285.53s
+
+error: test failed, to rerun pass `-p bae-shell --lib`
+error: 1 target failed:
+    `-p bae-shell --lib`
+ok 55s  -p bae-platform: 55 passed, 0 failed, 0 ignored
+win-b: done, 23 minutes, 08:26 UTC
