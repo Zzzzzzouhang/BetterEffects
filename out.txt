@@ -1,0 +1,6 @@
+info: component rust-std for target x86_64-pc-windows-msvc is up to date
+test prores::encode::tests::every_profile_and_size_comes_back ... ok
+test prores::encode::tests::threads_do_not_change_the_frame ... ok
+test prores::encode::tests::a_frame_is_as_large_as_the_profile_says ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 5.93s
+done
