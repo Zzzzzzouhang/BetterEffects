@@ -465,8 +465,15 @@ impl FileAudio {
                     .then(|| crate::component::Sound::open(path));
                 match (component, native) {
                     (Some(Ok(reader)), _) => Reader::Component(Box::new(reader)),
-                    (_, Ok(reader)) => Reader::Native(Box::new(reader)),
+                    // In a stream of MPEG's own there are only some bytes too many between the
+                    // packets. In another file it is not sound at all, but noise.
+                    (_, Ok(reader)) if !reader.searched || in_mpeg_stream(path) => {
+                        Reader::Native(Box::new(reader))
+                    }
                     (Some(Err(error)), _) | (None, Err(error)) => return Err(error),
+                    (None, Ok(_)) => {
+                        return Err(MediaError::decode(path, "no sound that can be read"));
+                    }
                 }
             }
         };
@@ -505,6 +512,34 @@ impl AudioSource for FileAudio {
     }
 }
 
+/// Whether Symphonia found a stream of `kind` that is not what the file is. It searches a file
+/// of which it does not know the container (a transport stream, DTS, DV, Matroska) for a bare
+/// stream of AAC, MP3 or FLAC, and finds one with the container's own bytes in it, or by chance.
+fn found_by_chance(path: &std::path::Path, kind: &str) -> bool {
+    use std::io::Read;
+    let own: &[&str] = match kind {
+        "aac" => &["aac"],
+        "mp1" | "mp2" | "mp3" => &["mp3", "mp2", "mpa"],
+        "flac" => &["flac"],
+        _ => return false,
+    };
+    let ext = path.extension().unwrap_or_default();
+    if own.iter().any(|own| ext.eq_ignore_ascii_case(own)) {
+        return false;
+    }
+    // A file with another extension than its own begins with the stream, or with a tag.
+    let mut begin = [0; 4];
+    let read = std::fs::File::open(path).and_then(|mut file| file.read_exact(&mut begin));
+    let sync = begin[0] == 0xff && begin[1] & 0xe0 == 0xe0;
+    read.is_err() || !(sync || begin.starts_with(b"ID3") || &begin == b"fLaC")
+}
+
+fn in_mpeg_stream(path: &std::path::Path) -> bool {
+    let streams = ["ts", "mts", "m2ts", "m2t", "mpg", "mpeg", "vob"];
+    let ext = path.extension().unwrap_or_default();
+    streams.iter().any(|s| ext.eq_ignore_ascii_case(s))
+}
+
 /// An audio file decoded with symphonia: the first audio stream, random
 /// access by sample frame. Reading forward continues decoding; a jump back or
 /// far ahead seeks (sample accurate).
@@ -522,9 +557,7 @@ struct NativeAudio {
     at_end: bool,
     /// Encoder delay to drop (decoded frame `priming` is frame `delay`).
     priming: u64,
-    /// A movie of a kind Symphonia does not know (a transport stream), in which it searched for
-    /// a bare stream of AAC or MP3 and found one with the container's own bytes in it: only for
-    /// when nobody else can read it.
+    /// [`found_by_chance`]: only for when nobody else can read it.
     searched: bool,
     /// Silence before the sound, which begins later than the picture.
     delay: u64,
@@ -579,7 +612,7 @@ impl NativeAudio {
         // begin with (AE leaves it out too).
         let kind = format.format_info().short_name;
         let stream = kind == "aac";
-        let searched = matches!(kind, "aac" | "mp1" | "mp2" | "mp3") && !is_audio_file(path);
+        let searched = found_by_chance(path, kind);
         let trim = mp4_trim(path, info.sample_rate).unwrap_or(crate::mp4::AudioTrim {
             priming: if stream { AAC_PACKET } else { 0 },
             ..Default::default()
