@@ -1,0 +1,11 @@
+build: 0 after 438 s
+-rwxr-xr-x 2 runneradmin 197121 57376256 Dec 29 09:41 target/release/bae.exe
+#### space2
+Traceback (most recent call last):
+  File "D:\a\BetterEffects\BetterEffects\.github\wwalk.py", line 11, in <module>
+    os.makedirs(out, exist_ok=True)
+  File "<frozen os>", line 225, in makedirs
+OSError: [WinError 123] The filename, directory name, or volume label syntax is incorrect: 'D:\\a\\_temp\\out\\space2\r'
+warning: in the working copy of 'of', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'said.txt', LF will be replaced by CRLF the next time Git touches it
+fatal: invalid refspec 'out:refs/heads/tmp/sf-wout-space2?'
