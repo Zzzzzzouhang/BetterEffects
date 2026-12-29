@@ -1,0 +1,118 @@
+   Compiling symphonia-format-isomp4 v0.6.1
+   Compiling symphonia-codec-aac v0.6.1
+   Compiling symphonia-bundle-flac v0.6.1
+   Compiling symphonia-bundle-mp3 v0.6.1
+   Compiling symphonia-codec-pcm v0.6.1
+   Compiling zune-inflate v0.2.54
+   Compiling fdeflate v0.3.7
+   Compiling glam v0.34.3
+   Compiling pollster v0.4.0
+   Compiling dasp_sample v0.11.0
+   Compiling fastrand v2.5.0
+   Compiling bit_field v0.10.4
+   Compiling lebe v0.5.3
+   Compiling exr v1.74.3
+   Compiling tempfile v3.27.0
+   Compiling bae-gpu v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-gpu)
+   Compiling png v0.18.1
+   Compiling symphonia v0.6.1
+   Compiling bae-interop-psd v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-interop-psd)
+   Compiling sha2 v0.11.1
+   Compiling image v0.25.10
+   Compiling rtrb v0.4.1
+   Compiling bae-media v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-media)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8m 31s
+     Running tests\audio.rs (target\debug\build\bae-media/a84b7ef5a4b8a192\out\audio-a84b7ef5a4b8a192.exe)
+
+running 9 tests
+test decode_throughput ... ignored, benchmark: needs a long audio file (BAE_BENCH_AUDIO)
+test an_mp3_without_a_length_is_counted ... ok
+test sound_begins_where_the_movie_has_it ... ok
+test native_output_loops_and_stops_at_the_sample_boundary ... ok
+test waveform_from_file_matches_memory ... ok
+test wav_decodes_exactly_with_random_access ... ok
+test sound_that_loops_goes_on_at_the_next_sample ... ok
+test what_is_found_by_chance_is_not_played ... FAILED
+test sound_of_the_system_begins_where_the_movie_has_it ... ok
+
+failures:
+
+---- what_is_found_by_chance_is_not_played stdout ----
+
+thread 'what_is_found_by_chance_is_not_played' (3108) panicked at crates\bae-media\tests\audio.rs:546:9:
+assertion `left == right` failed: other.dts: Ok(FileAudio { info: AudioInfo { sample_rate: 16000, channels: 1, frame_count: Some(185472), codec: "system" }, .. })
+  left: true
+ right: false
+stack backtrace:
+   0: std::panicking::panic_handler
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\panicking.rs:676
+   1: core::panicking::panic_fmt
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\panicking.rs:80
+   2: core::panicking::assert_failed_inner
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\panicking.rs:447
+   3: core::panicking::assert_failed::<bool, bool>
+   4: audio::what_is_found_by_chance_is_not_played
+             at .\tests\audio.rs:546
+   5: audio::what_is_found_by_chance_is_not_played::closure$0
+             at .\tests\audio.rs:529
+   6: core::ops::function::FnOnce::call_once<audio::what_is_found_by_chance_is_not_played::closure_env$0,tuple$<> >
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\ops\function.rs:250
+   7: core::ops::function::FnOnce::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\ops\function.rs:250
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    what_is_found_by_chance_is_not_played
+
+test result: FAILED. 7 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+error: test failed, to rerun pass `-p bae-media --test audio`
+     Running tests\low_rate_sound.rs (target\debug\build\bae-media/1b13d7cc7ea2d027\out\low_rate_sound-1b13d7cc7ea2d027.exe)
+
+running 4 tests
+test parametric_stereo_has_both_channels ... ok
+test an_mp3_opens_behind_any_cover ... ok
+test he_aac_is_heard_whole ... ok
+test a_jump_reads_the_same_sound ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests\movie_audio.rs (target\debug\build\bae-media/77f8e9ea55bd53e0\out\movie_audio-77f8e9ea55bd53e0.exe)
+
+running 2 tests
+test movie_has_decodable_audio_aligned_with_ntsc_frames ... ok
+test a_movie_has_its_pictures_from_the_first ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+error: 1 target failed:
+    `-p bae-media --test audio`
+#### without the component
+a-dts.dts => picture: unsupported media format: tmp_formats\a-dts.dts || sound 48000 Hz 2 ch level 0.986
+a-mka.mka => picture: unsupported media format: tmp_formats\a-mka.mka || sound 48000 Hz 1 ch level 0.088
+long-mpeg1.mpg => picture: This media requires the optional FFmpeg decoder component. || sound 48000 Hz 2 ch level 0.088
+long-mpeg2.mpg => picture: This media requires the optional FFmpeg decoder component. || sound 48000 Hz 2 ch level 0.088
+long.flv => picture: This media requires the optional FFmpeg decoder component. || sound: cannot decode tmp_formats\long.flv: unsupported feature: core (probe): no suitable format reader found [says:  component false]
+long.mkv => picture: This media requires the optional FFmpeg decoder component. || sound 48000 Hz 1 ch level 0.086
+long.ts => picture: This media requires the optional FFmpeg decoder component. || sound 48000 Hz 1 ch level 0.088
+long.vob => picture: This media requires the optional FFmpeg decoder component. || sound: cannot decode tmp_formats\long.vob: unexpected end of file [says:  component false]
+m-dv.dv => picture: This media requires the optional FFmpeg decoder component. || sound 24000 Hz 2 ch level 1.077
+m-ffv1.mkv => picture: This media requires the optional FFmpeg decoder component. || sound 48000 Hz 1 ch level 0.088
+m-h264.m2ts => picture: This media requires the optional FFmpeg decoder component. || sound: cannot decode tmp_formats\m-h264.m2ts: unsupported feature: core (probe): no suitable format reader found [says:  component false]
+m-h264.ts => picture: This media requires the optional FFmpeg decoder component. || sound 48000 Hz 1 ch level 0.088
+m-mpeg2.vob => picture: This media requires the optional FFmpeg decoder component. || sound 44100 Hz 2 ch level -0.000
+#### with the component, after installing
+a-dts.dts => picture: unsupported media format: tmp_formats\a-dts.dts || sound 48000 Hz 2 ch level 0.986
+a-mka.mka => picture: unsupported media format: tmp_formats\a-mka.mka || sound 48000 Hz 1 ch level 0.088
+long-mpeg1.mpg => Movie mpeg1video 160x120 8 frames Some(499) alpha Opaque | mean 122 127 126 255 || sound 48000 Hz 2 ch level 0.088
+long-mpeg2.mpg => Movie mpeg2video 160x120 8 frames Some(500) alpha Opaque | mean 122 127 126 255 || sound 48000 Hz 2 ch level 0.088
+long.flv => Movie h264 160x120 8 frames Some(502) alpha Opaque | mean 122 127 126 255 || sound 48000 Hz 1 ch level 0.088
+long.mkv => Movie h264 160x120 8 frames Some(501) alpha Opaque | mean 122 127 126 255 || sound 48000 Hz 1 ch level 0.086
+long.ts => Movie h264 160x120 8 frames Some(500) alpha Opaque | mean 122 127 126 255 || sound 48000 Hz 1 ch level 0.088
+long.vob => Movie mpeg2video 160x120 8 frames Some(498) alpha Opaque | mean 122 127 126 255 || sound 48000 Hz 1 ch level 0.088
+m-dv.dv => Movie dvvideo 720x576 8 frames Some(12000) alpha Opaque | mean 123 126 125 255 || sound 24000 Hz 2 ch level 1.077
+m-ffv1.mkv => Movie ffv1 64x48 8 frames Some(25) alpha Opaque | mean 126 125 124 255 || sound 48000 Hz 1 ch level 0.088
+m-h264.m2ts => Movie h264 64x48 8 frames Some(25) alpha Opaque | mean 127 124 124 255 || sound 48000 Hz 1 ch level 0.088
+m-h264.ts => Movie h264 64x48 8 frames Some(25) alpha Opaque | mean 127 124 124 255 || sound 48000 Hz 1 ch level 0.088
+m-mpeg2.vob => Movie mpeg2video 64x48 8 frames Some(16) alpha Opaque | mean 126 124 123 255 || sound 48000 Hz 1 ch level 0.088
