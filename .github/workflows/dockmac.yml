@@ -1,0 +1,23 @@
+name: tmp slow dockmac
+on: { push: { branches: ['tmp/slow-dockmac'] } }
+permissions: { contents: write, actions: read }
+concurrency: { group: 'tmp/slow-dockmac', cancel-in-progress: true }
+jobs:
+  window:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          name=$(gh api repos/${{ github.repository }}/actions/runs/52477297051/artifacts --jq '[.artifacts[].name|select(test("darwin|mac")) | select(test("symbols|tests")|not)][0] // ""')
+          echo "package: ${name:-the released one}"
+          if [ -n "$name" ]; then gh run download 52477297051 -n "$name" -D got && mkdir -p package && cp "$(find got -name '*.dmg' | head -1)" package/; else gh release download v0.2.6 -p '*macos.dmg' -D package; fi
+          hdiutil attach -nobrowse -quiet -mountpoint /tmp/dmg package/*.dmg && cp -R /tmp/dmg/BAE.app /tmp/BAE.app && xattr -dr com.apple.quarantine /tmp/BAE.app || true
+          python3 -m venv /tmp/v && /tmp/v/bin/pip install --quiet pillow
+          mkdir -p out; /tmp/v/bin/python tools/mac/docked_panel.py /tmp/BAE.app out 2>&1 | tee out/log.txt; ls package >> out/log.txt; exit 0
+      - if: always()
+        run: |
+          mkdir -p r && cp out/*.png out/*.txt r/ 2>/dev/null || true
+          cd r && git init -q && git config user.email r@example.invalid && git config user.name result && git add . && git commit -qm result && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/tmp/result-slow-dockmac
