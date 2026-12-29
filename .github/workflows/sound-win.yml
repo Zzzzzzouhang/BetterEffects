@@ -1,0 +1,27 @@
+name: tmp sound output on Windows with a virtual device
+on: { push: { branches: ['tmp/sf-sound'] } }
+permissions: { contents: write }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0, CARGO_PROFILE_TEST_DEBUG: 0, CARGO_PROFILE_DEV_DEBUG: 0 }
+jobs:
+  sound:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: tmp/sf-src, fetch-depth: 1 }
+      - run: rustup toolchain install || rustup show
+        shell: bash
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: tmp-sf-windows, save-if: true }
+      - uses: LABSN/sound-ci-helpers@v1
+      - shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"; git rev-parse HEAD > "$RUNNER_TEMP/out/of"
+          { cargo test --locked -p bae-media --lib -- playback:: --nocapture 2>&1 | tail -30; for i in 1 2 3; do cargo test --locked -p bae-media --lib -- --ignored --nocapture whatever_the_systems_threads 2>&1 | grep -v Compiling | tail -14; done; cargo clippy --locked --no-deps -p bae-media --all-targets -- -D warnings 2>&1 | tail -40; } > "$RUNNER_TEMP/out/result.txt" || true
+          cat "$RUNNER_TEMP/out/result.txt"
+      - if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/out"; git init -q -b out; git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; git add -A; git commit -qm out
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY" out:refs/heads/tmp/sf-sound-out
+        env: { TOKEN: '${{ github.token }}' }
