@@ -1,0 +1,37 @@
+mac: of 0b96151f1a0c9b733a6db84f95c5b822ffee23c2 (Merge branch 'media/prores-export' into next/0.2.7 (#2811)), 06:45 UTC
+ok 394s clippy
+ok 358s  -p bae-aex-host -p bae-aex --lib: 185 passed, 0 failed, 5 ignored
+ok 32s  -p bae-aex-runner --bins --examples: 0 passed, 0 failed, 0 ignored
+ok 15s  -p bae-aex-runner --lib: 181 passed, 0 failed, 3 ignored
+ok 19s  -p bae-aex-runner --test stays --test unseen_idle --test idle --test suites: 6 passed, 0 failed, 1 ignored
+RED 101 417s  -p bae-media: 313 passed, 1 failed, 25 ignored
+test every_profile_is_read_with_its_alpha_tags_and_sound ... FAILED
+
+failures:
+
+thread 'every_profile_is_read_with_its_alpha_tags_and_sound' (93549) panicked at crates/bae-media/tests/prores_movie.rs:105:17:
+assertion `left == right` failed: prores422proxy
+  left: 0
+ right: 3
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
+error: test failed, to rerun pass `-p bae-media --test prores_movie`
+     Running tests/trim_movie.rs (target/debug/build/bae-media/d5a095bbcb23cb47/out/trim_movie-d5a095bbcb23cb47)
+
+running 7 tests
+error: 1 target failed:
+    `-p bae-media --test prores_movie`
+ok 417s  -p bae-render: 443 passed, 0 failed, 10 ignored
+ok 48s  -p bae-platform: 55 passed, 0 failed, 0 ignored
+ok 371s  -p bae-ui-motion --lib -- timeline close_ render_queue render_output ae_templates every_: 291 passed, 0 failed, 1 ignored
+ok 523s  -p bae-shell --lib -- acceptance::menus acceptance::render_queue plugin updates about: 68 passed, 0 failed, 2 ignored
+ok 108s  -p bae-interop-ae --test import: 124 passed, 0 failed, 0 ignored
+ok 2283s release build, bae is 43523728 bytes
+ok package
+| `BAE-0.2.5-aarch64-macos.dmg` | 25.52 MiB (26,756,135 B) | 20.00 MiB | -5.52 MiB (-27.6%) | over (not enforced) |
+| `BAE.app` (unpacked) | 45.32 MiB (47,518,790 B) | 44.00 MiB | -1.32 MiB (-3.0%) | over (not enforced) |
+| `bae` (app) | 41.51 MiB (43,523,728 B) | 42.00 MiB | +0.49 MiB (1.2%) | PASS |
+| Artifact | Size | Budget | Headroom | Result |
+ok what the package needs
+ok smoke: smoke test passed: 30 frames 1280×720 offscreen in 246.9 ms (8.23 ms/frame) on Apple Paravirtual device (Metal, integrated)
+mac: done, 83 minutes, 08:08 UTC

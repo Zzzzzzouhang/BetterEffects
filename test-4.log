@@ -1,0 +1,65 @@
+warning: constant `STRAIGHT` is never used
+  --> crates/bae-render/src/color_pass.rs:83:7
+   |
+83 | const STRAIGHT: u32 = 1 << 30;
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `INWARDS` is never used
+  --> crates/bae-render/src/color_pass.rs:84:7
+   |
+84 | const INWARDS: u32 = 1 << 31;
+   |       ^^^^^^^
+
+warning: method `for_one_frame` is never used
+   --> crates/bae-render/src/source.rs:213:19
+    |
+158 | impl GpuImage {
+    | ------------- method in this implementation
+...
+213 |     pub(crate) fn for_one_frame(mut self) -> Self {
+    |                   ^^^^^^^^^^^^^
+
+warning: field `revision` is never read
+  --> crates/bae-render/src/source_sound.rs:59:16
+   |
+57 | pub struct CompSound {
+   |            --------- field in this struct
+58 |     /// The state of the document it was read in, by whoever read it.
+59 |     pub(crate) revision: u64,
+   |                ^^^^^^^^
+
+warning: `bae-render` (lib) generated 4 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.26s
+     Running tests/idle.rs (target/debug/build/bae-aex-runner/37780bc7cdefe21c/out/idle-37780bc7cdefe21c)
+
+running 1 test
+test bae_goes_on_while_an_idle_hook_takes_long ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.78s
+
+     Running tests/stays.rs (target/debug/build/bae-aex-runner/a43cc13ce456646c/out/stays-a43cc13ce456646c)
+
+running 2 tests
+test a_crash_ends_it ... ok
+test it_is_called_while_bae_is_in_front ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.71s
+
+     Running tests/suites.rs (target/debug/build/bae-aex-runner/5a7db1a60aca9dcd/out/suites-5a7db1a60aca9dcd)
+
+running 4 tests
+test a_plugin_calls_the_other_effects_on_its_layer ... ok
+test what_suites_nobody_has_cost ... ignored, a measurement; needs After Effects
+test a_plugin_gets_the_suite_another_offers ... ok
+test layers_told_once_are_the_ones_told_whole ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.12s
+
+     Running tests/unseen_idle.rs (target/debug/build/bae-aex-runner/599e62f5e78e2468/out/unseen_idle-599e62f5e78e2468)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
