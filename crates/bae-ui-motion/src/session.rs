@@ -550,8 +550,9 @@ pub enum Pending {
         parents: Vec<PrimPath>,
         before: Vec<PrimPath>,
     },
-    /// Select the project items a command adds: those not in `before`.
-    NewItems { before: Vec<PrimPath> },
+    /// Select the project items a command adds: those not in `before`. `rename`: the one that
+    /// comes is shown with its name ready to be typed over.
+    NewItems { before: Vec<PrimPath>, rename: bool },
     /// Keep these keys selected although they do not exist yet: the selection
     /// already names where a queued command (a keyframe drag) puts them, and
     /// panels drawn before it runs must not drop them (#551).
@@ -1726,13 +1727,17 @@ impl Session {
                 }
                 continue;
             }
-            if let Pending::NewItems { before } = &what {
+            if let Pending::NewItems { before, rename } = &what {
                 let mut added = bae_motion::items::items(stage);
                 added.retain(|i| !before.contains(i));
                 // (Not what is in an added folder.)
                 let all = added.clone();
                 added.retain(|i| !i.ancestors().any(|a| a != *i && all.contains(&a)));
                 if !added.is_empty() {
+                    if *rename {
+                        self.rename_item = added.first().cloned();
+                        self.reveal_in_project.clone_from(&self.rename_item);
+                    }
                     self.selected_items = added;
                 } else if age < PENDING_FRAMES {
                     self.pending.push((what, age + 1));

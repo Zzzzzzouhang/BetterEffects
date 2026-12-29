@@ -5561,6 +5561,40 @@ fn project_panel_renames_the_item_another_panel_asks_for() {
     assert!(h.session().lock().rename_item.is_none());
 }
 
+/// A new folder is the item selected, and what is typed right after is its name (AE 26.2.1: by
+/// its key, the button and the menu, which are one action here). Made in a folder that is
+/// closed, it is seen.
+#[test]
+fn a_new_folder_waits_for_its_name() {
+    let mut h = Harness::new();
+    let outer = h.run("folder.create", json!({"name": "Shots"}))["path"].clone();
+    let outer = PrimPath::new(outer.as_str().unwrap()).unwrap();
+    for (parent, name) in [(None, "Plates"), (Some(outer.clone()), "Takes")] {
+        h.session().lock().selected_items = parent.iter().cloned().collect();
+        let mut project = ProjectPanel::default();
+        h.action(
+            &mut project,
+            Invocation::new(crate::render_queue::keys::TWIRL_CLOSED),
+        );
+        let asked = h.action(
+            &mut project,
+            Invocation::new(crate::actions::ids::NEW_FOLDER),
+        );
+        h.apply(asked);
+        h.frame("project", &mut project, Vec::new());
+        h.frame("project", &mut project, Vec::new());
+        assert!(project.is_renaming());
+        h.frame("project", &mut project, vec![Event::Text(name.into())]);
+        let named = h.frame("project", &mut project, vec![key(egui::Key::Enter)]);
+        assert_eq!(renamed_to(&named).as_deref(), Some(name));
+        h.apply(named);
+        let made = h.session().lock().selected_items.clone();
+        assert_eq!(made.len(), 1);
+        assert_eq!(query::display_name_of(&h.stage, &made[0]), name);
+        assert_eq!(made[0].parent().filter(|p| !p.is_root()), parent);
+    }
+}
+
 /// File ▸ New ▸ New Folder goes into the selected folder; Layer ▸ Open Layer
 /// shows the Layer panel, Open Layer Source a pre-comp's composition.
 #[test]
