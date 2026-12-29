@@ -398,14 +398,14 @@ def _(d):
     d.hand.drag(d.row("Picture"), d.row("Folder"))
 
 
-def from_explorer(d, to):
-    """Drags the one file of a folder's window in the Explorer to `to`."""
-    subprocess.Popen(["explorer.exe", os.path.join(d.folder, "drop")])
+def from_explorer(d, to, folder="drop", name="dropped"):
+    """Drags a file of a folder's window in the Explorer to `to`."""
+    subprocess.Popen(["explorer.exe", os.path.join(d.folder, folder)])
     explorer = until(lambda: U.FindWindowW("CabinetWClass", None), 30, "window of the Explorer")
     U.MoveWindow(explorer, 1100, 100, 780, 420, True)
     U.SetWindowPos(explorer, -1, 0, 0, 0, 0, 3)
     time.sleep(2)
-    seen = until(lambda: [r for r in Panels(explorer).read() if r[0].startswith("dropped")], 20, "file in the Explorer")
+    seen = until(lambda: [r for r in Panels(explorer).read() if r[0].startswith(name)], 20, "file in the Explorer")
     _, left, top, right, bottom = seen[-1]
     try:
         d.hand.drag(((left + right) / 2, (top + bottom) / 2), to, hold=1.0)
@@ -429,6 +429,22 @@ def _(d):
 @case("project", "a file dragged from the Explorer into the timeline", "an item and a layer", "project:(Layer")
 def _(d):
     from_explorer(d, d.layer("Red"))
+
+
+@case("project", "one of three numbered pictures dragged from the Explorer into the composition", "a still as long as the comp", "project:(Layer")
+def _(d):
+    from_explorer(d, d.comp(200, 150), "numbered", "shot_0002")
+    d.settle(3)
+    said = d.script(FIND + 'var l = c.layer(1); l.name + (l.source.mainSource.isStill ? " is a still" : " is a film") + ", " + l.inPoint + " to " + l.outPoint;')
+    assert "shot_0002.png is a still, 0 to 4" in said, said[:200]
+
+
+@case("project", "New Folder clicked and a name typed", "the new folder has that name", "project:item Clips in", undos=2)
+def _(d):
+    d.hand.click(d.middle("^New Folder$", (0, 680, 330, 740)))
+    d.settle()
+    write("Clips")
+    press("Enter")
 
 
 @case("project", "a comp double-clicked", "opens in the viewer and the timeline", "selection:Second",
@@ -459,6 +475,23 @@ def _(d):
     left, top, right, bottom = d.bar("Blue")
     y = (top + bottom) / 2
     d.hand.drag((right - 2, y), (right - 70, y))
+
+
+@case("timeline", "the end of one of the layers in a frame dragged", "all of them end sooner")
+def _(d):
+    def ends():
+        found = re.search(r"ends(( [\d.]+)+)", d.script(FIND.split("\n")[0] + 'var s = "ends"; for (var i = 1; i <= c.numLayers; i++) s += " " + c.layer(i).outPoint.toFixed(2); s;'))
+        return [float(x) for x in found[1].split()]
+
+    left, top, right, bottom = d.bar("Blue")
+    y, low = (top + bottom) / 2, d.rect("^Timeline Layer List$")[3] - 8 * d.bae.scale()
+    d.hand.drag((right + 60, low), (right - 40, min(d.bar(n)[1] for n in ("Blue", "Words", "Red", "Green")) + 4))
+    d.settle()
+    was = ends()
+    d.hand.drag((right - 2, y), (right - 70, y))
+    d.settle(3)
+    sooner = [round(a - b, 2) for a, b in zip(was, ends())]
+    assert sooner[0] > 0 and len(set(sooner)) == 1, f"sooner by {sooner} s"
 
 
 @case("timeline", "a layer dragged above another", "their order changes")
@@ -936,6 +969,16 @@ OFTEN = {
 }
 
 
+# (The last: its comps stay in the project.)
+@case("timeline", "Ctrl+W with three comps open", "closes the one in front", "panels",
+      select='var n = ["Behind", "Front"]; for (var i = 0; i < 2; i++) app.project.items.addComp(n[i], 200, 100, 1, 2, 25).openInViewer()')
+def _(d):
+    d.hand.click(d.middle("^Timeline Front$", TIMELINE))
+    press("Ctrl+W")
+    d.settle(3)
+    assert d.rects("^Timeline Behind$") and d.rects("^Timeline MOUSE$") and not d.rects("^Timeline Front$"), "not just the one in front"
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser()
@@ -953,6 +996,9 @@ def main():
     picture = os.path.join(out, "picture.png")
     Image.new("RGB", (120, 90), (255, 140, 0)).save(picture)
     Image.new("RGB", (64, 64), (0, 200, 200)).save(os.path.join(out, "drop", "dropped.png"))
+    os.makedirs(os.path.join(out, "numbered"), exist_ok=True)
+    for i in (1, 2, 3):
+        Image.new("RGB", (64, 64), (60 * i, 200, 0)).save(os.path.join(out, "numbered", f"shot_000{i}.png"))
     # (Without a graphics card it would draw frames for the memory for minutes, whenever nothing happens.)
     bae = Bae(os.path.abspath(a.exe), out, {"previews.cache_frames_when_idle": False}, "info,bae::clicks=debug,bae::viewer::input=debug")
     until(bae.endpoint, 60, "endpoint")
