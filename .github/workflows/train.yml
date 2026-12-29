@@ -1,0 +1,85 @@
+name: train 3
+on: { push: { branches: ['tmp/train-3'] } }
+permissions: { contents: write, actions: read }
+concurrency: { group: train-3, cancel-in-progress: true }
+# (The same as in ci.yml, or its build cache would not fit.)
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  CARGO_INCREMENTAL: 0
+defaults: { run: { shell: bash } }
+jobs:
+  part:
+    name: ${{ matrix.part }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 170
+    env:
+      CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUNNER: python ${{ github.workspace }}/tools/ci/rerun_warp_crash.py
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: linux, os: ubuntu-latest, target: x86_64-unknown-linux-gnu, ref: '${{ github.sha }}' }
+          - { part: win-a, os: windows-latest, target: x86_64-pc-windows-msvc, ref: '${{ github.sha }}' }
+          - { part: win-b, os: windows-latest, target: x86_64-pc-windows-msvc, ref: '${{ github.sha }}' }
+          - { part: win-package, os: windows-latest, target: x86_64-pc-windows-msvc, ref: '${{ github.sha }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ matrix.ref }}' }
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.sha }}', path: train-kit, sparse-checkout: tools/train }
+      - run: mv train-kit/tools/train "$RUNNER_TEMP/kit" && rm -rf train-kit && (rustup toolchain install || rustup show)
+      - if: matrix.part == 'linux'
+        run: sudo apt-get update -q && sudo apt-get install -y -q libasound2-dev libfontconfig1-dev pkg-config mesa-vulkan-drivers > /dev/null
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: '${{ matrix.target }}-build', save-if: false }
+      - name: go
+        env: { BAE_GPU_VALIDATION: "${{ matrix.os == 'windows-latest' && '0' || '' }}" }
+        run: bash "$RUNNER_TEMP/kit/train.sh" ${{ matrix.part }}
+      - name: tell
+        if: always()
+        env: { TOKEN: '${{ github.token }}' }
+        run: bash "$RUNNER_TEMP/kit/tell.sh" "3-${{ matrix.part }}"
+      - if: always() && (matrix.part == 'mac' || matrix.part == 'win-package')
+        uses: actions/upload-artifact@v4
+        with: { name: 'bae-${{ matrix.target }}', path: "target/dist/*.zip\ntarget/dist/*.dmg\nsize-report.json", if-no-files-found: warn, retention-days: 14 }
+      - if: always() && (matrix.part == 'mac' || matrix.part == 'win-package')
+        uses: actions/upload-artifact@v4
+        with: { name: 'bae-symbols-${{ matrix.target }}', path: target/symbols, if-no-files-found: warn, retention-days: 14 }
+  windows-package-is-there:
+    # (The real windows need the Windows package only, not the Mac.)
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    outputs: { ok: '${{ steps.w.outputs.ok }}' }
+    steps:
+      - id: w
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for i in $(seq 170); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[]|select(.name=="bae-x86_64-pc-windows-msvc")]|length') || n=0
+            [ "$n" = 1 ] && { echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; }
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[]|select(.name=="win-package" and .status=="completed")]|length')" = 1 ] && [ $i -gt 5 ] && { echo "no package"; exit 1; }
+            sleep 60
+          done
+  window:
+    name: window / ${{ matrix.test }}
+    needs: windows-package-is-there
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { test: [press_keys, paste_keys, use_mouse, import_from_ae] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: bae-x86_64-pc-windows-msvc, path: package }
+      - shell: pwsh
+        run: |
+          $zip = (Get-ChildItem package -Recurse -Filter 'BAE-*-x86_64-windows.zip')[0].FullName
+          Expand-Archive -LiteralPath $zip -DestinationPath program
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          pip install pillow comtypes --quiet
+          $env:BAE_PACKAGE = $zip
+          python tools/windows/run_all.py program/bae.exe out ${{ matrix.test }}
+          exit $LASTEXITCODE
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'window-tests-${{ matrix.test }}', path: "out/**/*.png\nout/**/*.txt", if-no-files-found: warn, retention-days: 14 }

@@ -1,0 +1,1 @@
+-p bae-actions -p bae-aex -p bae-aex-host -p bae-aex-runner -p bae-catalog -p bae-gpu -p bae-host -p bae-interop-ae -p bae-ipc -p bae-market -p bae-media -p bae-platform -p bae-plugin -p bae-prefs -p bae-render -p bae-script -p bae-shell -p bae-ui -p bae-ui-market -p bae-ui-motion -p bae-update -p xtask -p bae-import -p bae-model -p bae-motion 

@@ -1,0 +1,9 @@
+# #2883 numbered pictures, #2820 sound after another device, #2795 alphabetical sequences, the test of #2882; of #2880, #2881 the whole of the shell's acceptance (places in the timeline are written down there); #2890 trims of several layers, #2891 new folders, #2892 Ctrl+Insert
+l a m | -p bae-media --lib -- sequence:: playback
+a m | -p bae-media --test prores_movie
+l a m | -p bae-interop-ae
+l a m | -p bae-import
+l a m | -p bae-model --lib -- asset
+a m | -p bae-motion --lib -- import
+a m | -p bae-ui-motion --lib -- numbered_pictures close timeline import alphabetical folder
+b m | -p bae-shell --lib
