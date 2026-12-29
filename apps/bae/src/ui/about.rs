@@ -1,19 +1,28 @@
 //! Preferences ▸ About, which Help ▸ About BAE… opens as well: what BAE is, its version, who
 //! makes it, and where both are on the web ([`bae_platform::links`] has the project's
-//! addresses, [`MAKER`] the maker's own pages).
+//! addresses, [`PAGES`] the maker's).
 
 use bae_platform::links;
 use bae_ui::a11y::Accessible as _;
-use bae_ui::dialog;
 use bae_ui::icons::{self, Icon};
 use bae_ui::settings::HostPage;
 use bae_ui::theme::{self, color};
+use bae_ui::{dialog, widgets};
 use egui::{Color32, Pos2, Rect, Sense, Stroke, TextureHandle, Ui, pos2, vec2};
 
 use crate::i18n::tr;
 
-/// A link with a card of its own: what it is called (for [`tr`]), its address, its sign.
-type Link = (&'static str, &'static str, Sign);
+/// Who makes BAE, by the names they go by in public, in the Chinese program and in others:
+/// these two and no other. Then what their site calls itself.
+const MAKER: [&str; 2] = ["爱学习的LLLL", "FELIXDAD"];
+const STUDIO: &str = "RimLight Studio";
+/// What they say to everybody, in their words ([`ZH`] has them as they wrote them).
+/// From the next version after New Year's Day on without the New Year in it, in both.
+const WISH: &str = "Stay passionate, stay curious, stay humble. I wish everyone good health, and a happy New Year.";
+
+/// A link with a card of its own: what it is called and what is written below (both for [`tr`];
+/// nothing: the address), where it leads, its sign.
+type Link = (&'static str, &'static str, &'static str, Sign);
 
 enum Sign {
     Icon(Icon),
@@ -21,16 +30,17 @@ enum Sign {
 }
 use Sign::{Icon as Drawn, Letter};
 
-/// The maker's own pages. One more place is one more line here, and nothing else.
-#[rustfmt::skip] // (One link a line.)
-const MAKER: &[Link] = &[
-    ("Website", links::SITE, Drawn(Icon::Home)),
-    ("Bilibili", "https://space.bilibili.com/18607843", Letter("B")),
+/// The maker's own pages. One more place is one more line here.
+#[rustfmt::skip]
+const PAGES: &[Link] = &[
+    ("GitHub", MAKER[1], "https://github.com/FELIXDAD", Letter("G")),
+    ("Bilibili", "UID 18607843", "https://space.bilibili.com/18607843", Letter("B")),
+    ("Website", "", links::SITE, Drawn(Icon::Home)),
 ];
 #[rustfmt::skip]
 const PROJECT: &[Link] = &[
-    ("GitHub Repository", links::REPOSITORY, Drawn(Icon::Flowchart)),
-    ("Video Introduction (in Chinese)", links::VIDEO, Drawn(Icon::PlayCircle)),
+    ("Repository", "", links::REPOSITORY, Drawn(Icon::Flowchart)),
+    ("Video Introduction (in Chinese)", "", links::VIDEO, Drawn(Icon::PlayCircle)),
 ];
 
 /// The page's id in Preferences.
@@ -48,7 +58,7 @@ const GROUP_NAME: &str = "BAE Users Group 1 (in Chinese)";
 const GROUP_SIZE: f32 = 180.0;
 const ICON_SIZE: f32 = 84.0;
 /// A card is at least this wide, and this high.
-const CARD: egui::Vec2 = vec2(230.0, 52.0);
+const CARD: egui::Vec2 = vec2(168.0, 52.0);
 /// Between the cards.
 const GAP: f32 = 8.0;
 const HOW_TO_REPORT: &str = "Opens GitHub with BAE's version, the system and the graphics card filled in. Nothing is sent before you submit it there.";
@@ -79,9 +89,14 @@ pub const ZH: &[(&str, &str)] = &[
     ("Version", "版本"),
     ("License", "许可证"),
     ("Runs on", "系统"),
-    ("Website", "作者主页"),
+    (
+        WISH,
+        "保持热爱，保持好学，保持谦虚，最后祝大家有个好的身体，元旦快乐",
+    ),
+    ("Website", "个人网站"),
     ("Bilibili", "B 站主页"),
-    ("GitHub Repository", "GitHub 仓库"),
+    ("UID 18607843", MAKER[0]),
+    ("Repository", "GitHub 仓库"),
     ("Open Log Folder", "打开日志文件夹"),
     (
         HOW_TO_REPORT,
@@ -153,7 +168,8 @@ fn plate(hovered: bool) -> (Color32, Stroke) {
 }
 
 /// What GitHub's front page has under a project's name: a word and, on blue, what it is.
-fn badge(ui: &mut Ui, word: &str, what: &str, sense: Sense) -> egui::Response {
+/// `label`: all of it for who does not see it.
+fn badge(ui: &mut Ui, word: &str, what: &str, label: &str, sense: Sense) -> egui::Response {
     const SIDE: f32 = 7.0;
     let text = |text: &str, ink| {
         let text = text.to_owned();
@@ -163,7 +179,7 @@ fn badge(ui: &mut Ui, word: &str, what: &str, sense: Sense) -> egui::Response {
     let split = left.size().x + 2.0 * SIDE;
     let size = vec2(split + right.size().x + 2.0 * SIDE, 20.0);
     let (rect, resp) = ui.allocate_exact_size(size, sense);
-    let resp = resp.labeled(egui::WidgetType::Link, &format!("{word}: {what}"));
+    let resp = resp.labeled(egui::WidgetType::Link, label);
     let (first, second) = rect.split_left_right_at_x(rect.left() + split);
     let round = |west, east| egui::CornerRadius {
         nw: west,
@@ -190,10 +206,53 @@ fn badge(ui: &mut Ui, word: &str, what: &str, sense: Sense) -> egui::Response {
     resp
 }
 
-/// The cards of `links`, two side by side where there is room.
+/// Who makes it: the name, the studio, and what they say.
+fn maker(ui: &mut Ui) {
+    let chinese = bae_ui::i18n::lang() == bae_ui::Lang::Zh;
+    ui.horizontal(|ui| {
+        rim_light(ui, 40.0);
+        ui.add_space(2.0);
+        ui.vertical(|ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                let name = MAKER[usize::from(!chinese)];
+                let name = egui::RichText::new(name).font(bold(ui, 14.0));
+                ui.label(name.color(color::TEXT_STRONG));
+                ui.label(dim(STUDIO));
+            });
+            ui.add(egui::Label::new(dim(tr(WISH)).font(theme::small())).wrap());
+        });
+    });
+}
+
+/// A ball in the dark with a light behind its edge.
+fn rim_light(ui: &mut Ui, side: f32) {
+    const STEPS: i32 = 40;
+    let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(side), Sense::hover());
+    let (middle, r) = (rect.center(), side / 2.0 - 1.5);
+    let p = ui.painter();
+    p.circle_filled(middle, side / 2.0, color::FIELD);
+    let at = |i: i32| {
+        // From the left over the top to the right, brightest at the upper right.
+        let turn = i as f32 / STEPS as f32;
+        let angle = std::f32::consts::PI * (1.05 + 1.1 * turn);
+        middle + vec2(angle.cos(), angle.sin()) * r
+    };
+    for i in 0..STEPS {
+        let far = (i as f32 / STEPS as f32 - 0.62).abs() / 0.62;
+        let light = (1.0 - far).max(0.0).powi(2);
+        let ink = theme::lerp(color::FIELD, color::ACCENT_HOVER, light);
+        p.line_segment([at(i), at(i + 1)], Stroke::new(1.0 + 2.0 * light, ink));
+    }
+}
+
+/// The cards of `links`, up to three side by side where there is room.
 fn cards(ui: &mut Ui, links: &[Link]) {
     let room = ui.available_width();
-    let columns = if room < 2.0 * CARD.x + GAP { 1 } else { 2 };
+    let fit = (((room + GAP) / (CARD.x + GAP)) as usize).clamp(1, 3);
+    // (Full rows where that is possible.)
+    let full = (2..=fit).rev().find(|n| links.len().is_multiple_of(*n));
+    let columns = full.unwrap_or(fit);
     let width = ((room - GAP * (columns as f32 - 1.0)) / columns as f32).floor();
     ui.spacing_mut().item_spacing = egui::Vec2::splat(GAP);
     for row in links.chunks(columns) {
@@ -205,8 +264,8 @@ fn cards(ui: &mut Ui, links: &[Link]) {
     }
 }
 
-/// One link: its sign, its name with the address below, and an arrow that says it leads out.
-fn card(ui: &mut Ui, width: f32, (name, address, sign): &Link) {
+/// One link: its sign, its name with a line below, and an arrow that says it leads out.
+fn card(ui: &mut Ui, width: f32, (name, below, address, sign): &Link) {
     let (rect, resp) = ui.allocate_exact_size(vec2(width, CARD.y), Sense::click());
     let resp = resp.labeled(egui::WidgetType::Link, tr(name));
     let hovered = resp.hovered();
@@ -246,11 +305,15 @@ fn card(ui: &mut Ui, width: f32, (name, address, sign): &Link) {
         p.layout_job(job)
     };
     let name = line(tr(name), large, color::TEXT_STRONG);
-    let place = line(short(address), theme::small(), color::TEXT_DIM);
+    let place = match *below {
+        "" => short(address),
+        below => tr(below),
+    };
+    let place = line(place, theme::small(), color::TEXT_DIM);
     let top = middle - (name.size().y + 2.0 + place.size().y) / 2.0;
-    let below = top + name.size().y + 2.0;
+    let second = top + name.size().y + 2.0;
     p.galley(pos2(left, top), name, Color32::PLACEHOLDER);
-    p.galley(pos2(left, below), place, Color32::PLACEHOLDER);
+    p.galley(pos2(left, second), place, Color32::PLACEHOLDER);
     let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
     if resp.on_hover_text(*address).clicked() {
         open(address);
@@ -271,7 +334,10 @@ impl About {
         ui.add(egui::Label::new(dim(tr(INDEPENDENT)).font(theme::small())).wrap());
 
         heading(ui, tr("Author"));
-        ui.scope(|ui| cards(ui, MAKER));
+        ui.add_space(2.0);
+        maker(ui);
+        ui.add_space(2.0);
+        ui.scope(|ui| cards(ui, PAGES));
 
         heading(ui, tr("Project"));
         ui.scope(|ui| cards(ui, PROJECT));
@@ -322,20 +388,24 @@ impl About {
         ui.add_space(2.0);
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = 6.0;
-            let version = badge(ui, tr("Version"), bae_platform::VERSION, Sense::click());
-            let all = format!(
-                "{}\n{}",
-                super::workspace::about_version(),
-                tr("Click to copy")
+            let all = super::workspace::about_version();
+            let version = badge(
+                ui,
+                tr("Version"),
+                bae_platform::VERSION,
+                &all,
+                Sense::click(),
             );
-            if version.on_hover_text(all).clicked() {
+            if (version.on_hover_text(format!("{all}\n{}", tr("Click to copy")))).clicked() {
                 self.copy(ui, "version", bae_platform::version_line());
             }
-            let license = badge(ui, tr("License"), "Apache-2.0", Sense::click());
+            let label = tr("License: {license}").replace("{license}", "Apache-2.0");
+            let license = badge(ui, tr("License"), "Apache-2.0", &label, Sense::click());
             if license.on_hover_text(links::LICENSE).clicked() {
                 open(links::LICENSE);
             }
-            badge(ui, tr("Runs on"), "macOS · Windows", Sense::hover());
+            let systems = "macOS · Windows";
+            badge(ui, tr("Runs on"), systems, systems, Sense::hover());
             self.say_copied(ui, "version");
         });
         ui.add_space(4.0);
@@ -346,8 +416,12 @@ impl About {
             if dialog::button(ui, tr("What's New"), 0.0).clicked() {
                 open(&links::github_downloads(Some(bae_platform::VERSION)));
             }
-            ui.add_space(4.0);
-            super::downloads::links(ui, None);
+            for place in super::downloads::places(None) {
+                ui.add_space(4.0);
+                if widgets::link(ui, tr(place.name)).clicked() {
+                    open(&place.page);
+                }
+            }
         });
     }
 
@@ -486,7 +560,7 @@ mod tests {
             h.run_steps(3);
         };
         let places = crate::ui::downloads::places(None);
-        let license = format!("{}: Apache-2.0", tr("License"));
+        let license = tr("License: {license}").replace("{license}", "Apache-2.0");
         for (label, address) in [
             (license.as_str(), links::LICENSE.to_owned()),
             (
@@ -497,10 +571,10 @@ mod tests {
         ]
         .into_iter()
         .chain(
-            [MAKER, PROJECT]
+            [PAGES, PROJECT]
                 .into_iter()
                 .flatten()
-                .map(|(name, address, _)| (tr(name), (*address).to_owned())),
+                .map(|(name, _, address, _)| (tr(name), (*address).to_owned())),
         )
         .chain(places.into_iter().map(|place| (tr(place.name), place.page)))
         {

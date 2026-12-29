@@ -407,6 +407,7 @@ const ZH: &[(&str, &str)] = &[
     // About window
     ("debug", "调试版"),
     ("release", "发布版"),
+    ("License: {license}", "许可证：{license}"),
     ("English", "English"),
     // File commands and their dialogs
     ("Open Project", "打开项目"),
