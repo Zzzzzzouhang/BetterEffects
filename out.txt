@@ -1,0 +1,75 @@
+-rwxr-xr-x 1 runneradmin 197121 51905536 Dec 29 07:21 p/bae/bae.exe
+bae 0.2.5 (x86_64-windows, release)
+made: ient_Ramp", "/comps/Main/layers/disc", "/assets/solids/disc", "/comps/Main/layers/disc/masks", "/comps/Main/layers/disc/masks/Mask_1", "/comps/Main/layers/back/masks", "/comps/Main/layers/back/masks/Mask_1", "/comps/Main/layers/ProRes_4444_test", "/assets/tone_wav", "/comps/Main/layers/tone_wav", "/project"], "ok": true, "output": {"name": "script", "result": "SAYS 4"}, "saved": true, "sublayers": ["agent/prores"]}}}
+prores-proxy: exit 0, 1072614 bytes, 8.1 s "throughput": {
+    "fps": 1.9373163097216255,
+    "mb_per_s": 0.20779228528486018
+   
+prores-lt: exit 0, 1391491 bytes, 4.6 s "throughput": {
+    "fps": 2.270006669733597,
+    "mb_per_s": 0.3158612130634162
+   
+prores422: exit 0, 1713151 bytes, 4.7 s "throughput": {
+    "fps": 2.213932128766809,
+    "mb_per_s": 0.37927203387723524
+   
+prores: exit 0, 2315935 bytes, 4.6 s "throughput": {
+    "fps": 2.251305689760891,
+    "mb_per_s": 0.5213796595611557
+   
+prores4444-straight: exit 0, 11148593 bytes, 4.5 s "throughput": {
+    "fps": 2.3093422083509787,
+    "mb_per_s": 2.5745833242306766
+   
+prores4444-premultiplied: exit 0, 10911960 bytes, 4.6 s "throughput": {
+    "fps": 2.265927533190287,
+    "mb_per_s": 2.472562903167989
+   
+prores4444-background: exit 0, 3028399 bytes, 4.5 s "throughput": {
+    "fps": 2.2950812072026165,
+    "mb_per_s": 0.6950339009887738
+   
+prores4444-xq-straight: exit 0, 11700107 bytes, 4.6 s "throughput": {
+    "fps": 2.2362985287682697,
+    "mb_per_s": 2.6164851563784297
+   
+png-straight: exit 0, 29010488 bytes, 4.6 s "throughput": {
+    "fps": 2.2672967363374457,
+    "mb_per_s": 6.577538476195662
+   
+png-background: exit 0, 22231313 bytes, 4.6 s "throughput": {
+    "fps": 2.2388169804506726,
+    "mb_per_s": 4.9771841042113785
+   
+total 92756
+drwxr-xr-x 1 runneradmin 197121        0 Dec 29 07:25 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec 29 07:25 ..
+-rw-r--r-- 1 runneradmin 197121  2227281 Dec 29 07:25 png-background_0000.png
+-rw-r--r-- 1 runneradmin 197121  2226692 Dec 29 07:25 png-background_0001.png
+-rw-r--r-- 1 runneradmin 197121  2225625 Dec 29 07:25 png-background_0002.png
+-rw-r--r-- 1 runneradmin 197121  2224683 Dec 29 07:25 png-background_0003.png
+-rw-r--r-- 1 runneradmin 197121  2223282 Dec 29 07:25 png-background_0004.png
+-rw-r--r-- 1 runneradmin 197121  2221810 Dec 29 07:25 png-background_0005.png
+-rw-r--r-- 1 runneradmin 197121  2220037 Dec 29 07:25 png-background_0006.png
+-rw-r--r-- 1 runneradmin 197121  2220577 Dec 29 07:25 png-background_0007.png
+-rw-r--r-- 1 runneradmin 197121  2220621 Dec 29 07:25 png-background_0008.png
+-rw-r--r-- 1 runneradmin 197121  2220705 Dec 29 07:25 png-background_0009.png
+-rw-r--r-- 1 runneradmin 197121  2905577 Dec 29 07:25 png-straight_0000.png
+-rw-r--r-- 1 runneradmin 197121  2905177 Dec 29 07:25 png-straight_0001.png
+-rw-r--r-- 1 runneradmin 197121  2904791 Dec 29 07:25 png-straight_0002.png
+-rw-r--r-- 1 runneradmin 197121  2903115 Dec 29 07:25 png-straight_0003.png
+-rw-r--r-- 1 runneradmin 197121  2900346 Dec 29 07:25 png-straight_0004.png
+-rw-r--r-- 1 runneradmin 197121  2899206 Dec 29 07:25 png-straight_0005.png
+-rw-r--r-- 1 runneradmin 197121  2896996 Dec 29 07:25 png-straight_0006.png
+-rw-r--r-- 1 runneradmin 197121  2897578 Dec 29 07:25 png-straight_0007.png
+-rw-r--r-- 1 runneradmin 197121  2897681 Dec 29 07:25 png-straight_0008.png
+-rw-r--r-- 1 runneradmin 197121  2900021 Dec 29 07:25 png-straight_0009.png
+-rw-r--r-- 1 runneradmin 197121  1391491 Dec 29 07:24 prores-lt.mov
+-rw-r--r-- 1 runneradmin 197121  1072614 Dec 29 07:24 prores-proxy.mov
+-rw-r--r-- 1 runneradmin 197121  2315935 Dec 29 07:25 prores.mov
+-rw-r--r-- 1 runneradmin 197121  1713151 Dec 29 07:25 prores422.mov
+-rw-r--r-- 1 runneradmin 197121  3028399 Dec 29 07:25 prores4444-background.mov
+-rw-r--r-- 1 runneradmin 197121 10911960 Dec 29 07:25 prores4444-premultiplied.mov
+-rw-r--r-- 1 runneradmin 197121 11148593 Dec 29 07:25 prores4444-straight.mov
+-rw-r--r-- 1 runneradmin 197121 11700107 Dec 29 07:25 prores4444-xq-straight.mov
+-rw-r--r-- 1 runneradmin 197121   384044 Dec 29 07:24 tone.wav

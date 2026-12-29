@@ -1,0 +1,2 @@
+export PYTHONUTF8=1; mkdir p; gh run download 52466815192 -R FELIXDAD/BetterEffects -n bae-x86_64-pc-windows-msvc -D p; for z in $(find p -name '*.zip'); do 7z x -y -op/bae "$z" > /dev/null; done; B=$(find p/bae -iname 'bae.exe' | head -1); ls -la "$B"; [ -f "$B" ] || exit 9; "$B" --version
+mkdir -p "$ART"; python -u zz_prores_export.py "$B" "$ART/movies" 10 2>&1 | cut -c1-700; rm -rf "$ART/movies/home" "$ART/movies/ProRes.bae"; cp -R zz_win5090 "$ART/win5090"; ls -la "$ART/movies"; true
