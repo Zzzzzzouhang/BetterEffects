@@ -1,0 +1,42 @@
+window -8 -8 1928 1040 in front: True
+prepared after 13 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [2.66, 3.29, 2.72] s
+== Ctrl+Y 1 Project
+   Ctrl+Y 1, the focus in Project: Solid Settings after 0.6 s
+   (5 s)
+== Ctrl+Y 1 Timeline
+   Ctrl+Y 1, the focus in Timeline: Solid Settings after 1.9 s
+   (8 s)
+== Ctrl+Y 1 Composition
+   went wrong: AssertionError('the blue layer is not to be seen')
+   (1 s)
+== Ctrl+Y 1 Composition's tab
+   Ctrl+Y 1, the focus in Composition's tab: Solid Settings after 0.8 s
+   (6 s)
+== Ctrl+Y 2 Project
+   Ctrl+Y 2, the focus in Project: Solid Settings after 0.7 s
+   (5 s)
+== Ctrl+Y 2 Timeline
+   Ctrl+Y 2, the focus in Timeline: Solid Settings after 0.8 s
+   (7 s)
+== Ctrl+Y 2 Composition
+   went wrong: AssertionError('the blue layer is not to be seen')
+   (1 s)
+== Ctrl+Y 2 Composition's tab
+   Ctrl+Y 2, the focus in Composition's tab: Solid Settings after 0.7 s
+   (6 s)
+== Ctrl+Y 3 Project
+   Ctrl+Y 3, the focus in Project: Solid Settings after 0.3 s
+   (5 s)
+== Ctrl+Y 3 Timeline
+   Ctrl+Y 3, the focus in Timeline: Solid Settings after 0.5 s
+   (7 s)
+== Ctrl+Y 3 Composition
+   went wrong: AssertionError('the blue layer is not to be seen')
+   (1 s)
+== Ctrl+Y 3 Composition's tab
+   Ctrl+Y 3, the focus in Composition's tab: Solid Settings after 1.2 s
+   (7 s)
+solids and layers now: Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
