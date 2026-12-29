@@ -113,13 +113,9 @@ fn version_line_and_about() {
     settle(&mut h);
     // The page of Preferences, with what Help ▸ Check for Updates… does on it too.
     assert!(h.state().workspace.preferences_open());
-    for (word, what) in [
-        ("Version", bae_platform::VERSION),
-        ("License", "Apache-2.0"),
-    ] {
-        let badge = format!("{}: {what}", bae_ui::tr(word));
-        assert!(h.query_by_label(&badge).is_some(), "no {badge:?} in About");
-    }
+    let license = bae_ui::tr("License: {license}").replace("{license}", "Apache-2.0");
+    assert!(h.query_by_label(&license).is_some());
+    assert!(find_text(&h, bae_platform::VERSION).is_some());
     let _ = bae_platform::take_launches();
     let repository = "github.com/FELIXDAD/BetterEffects";
     let at = find_text(&h, repository).unwrap();
