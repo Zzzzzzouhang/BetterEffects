@@ -1,0 +1,20 @@
+name: tmp fallback windows
+on: { push: { branches: ['tmp/fb-live'] } }
+permissions: { contents: write, actions: read }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0, CARGO_PROFILE_RELEASE_LTO: 'false', CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16' }
+jobs:
+  live:
+    runs-on: windows-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools-only, persist-credentials: false, sparse-checkout: tools }
+      - uses: actions/checkout@v4
+        with: { ref: tmp/fb-src, path: repo, persist-credentials: false, fetch-depth: 1 }
+      - shell: bash
+        run: cd repo && rustup toolchain install || rustup show; cp ../tools-only/live.py ../live.py; pip install pillow comtypes numpy --quiet
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: 'tmp-win-build-bae', save-if: false, workspaces: repo }
+      - shell: pwsh
+        env: { TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}', PYTHONUTF8: '1' }
+        run: python -u live.py
