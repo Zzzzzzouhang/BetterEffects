@@ -1,0 +1,32 @@
+window -8 -8 1928 1040 in front: True
+prepared after 14 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [2.5, 2.67, 2.16] s
+== stopped, Space held and the picture dragged
+   it stood before, stands after the drag; time 0.0 to 0.0
+   (27 s)
+== playing, Space held and the picture dragged
+   it played before, plays after the drag; time 0.04 to 0.68
+   Space once: it stops
+   (38 s)
+== Ctrl+' (the grid) held three times: each time once
+   the grid's key held 1: the picture changed
+   the grid's key held 2: the picture changed
+   the grid's key held 3: the picture changed
+   (15 s)
+== Page Down held
+   Page Down, held for 10: 10 frames
+   (3 s)
+scene: {"changed":["/comps/MOUSE","/Folder","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/comps
+== the Puppet tools over a layer
+the comp: [542.0, 177.5, 1.0]
+   Position: the pointer is the sign for what cannot be done
+   Starch: the pointer is the sign for what cannot be done
+   Bend: the pointer is the sign for what cannot be done
+   Advanced: the pointer is the sign for what cannot be done
+   Overlap: the pointer is the sign for what cannot be done
+   (17 s)
+== the import window's acceptable files
+   listed: 1 ['a']
+   (10 s)
