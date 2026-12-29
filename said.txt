@@ -1,0 +1,30 @@
+outputs [['{0.0.0.00000000}.{74d6bd84-25a3-4613-a418-9b8a1c19f6a8}', 'False', 'CABLE In 16 Ch (VB-Audio Virtual Cable)'], ['{0.0.0.00000000}.{ee7ddc37-7f2f-440b-9277-84dd30804f8b}', 'True', 'Speakers (VB-Audio Virtual Cable)']]
+window -8 -8 1928 1040 in front: True
+{"changed":["/assets","/assets/tone_wav","/comps","/comps/Tone","/comps/Tone/layers","/comps/Tone/layers/tone_wav"],"ok":true,"output":{"name":"script","result":"tone.wav true 150"},"sublayers":["root
+prepared after 25 s
+window -8 -8 1928 1040 in front: True
+NumLock 1
+  2.1 s play (numpad ., sound only) (done 2.2)
+ 16.0 s another default output (done 17.3)
+ 26.0 s the first is the default again (done 27.4)
+ 36.1 s the output is switched off (done 38.2)
+ 46.0 s and on again (done 49.6)
+ 56.0 s stopped (numpad ., sound only) (done 56.1)
+ 58.5 s played again (numpad ., sound only) (done 58.7)
+   held: [('cpal_wasapi_out', 0)]
+ 66.0 s the device's thread is held: no sound, no error (done 66.1)
+heard 1599 pieces of 50 ms
+    0.1 to   2.3 s SILENT
+    2.4 to  17.4 s sound
+   17.4 to  17.5 s SILENT
+   17.6 to  28.1 s sound
+   28.2 to  28.2 s SILENT
+   28.3 to  49.7 s sound
+   49.8 to  49.9 s SILENT
+   50.0 to  56.2 s sound
+   56.3 to  58.7 s SILENT
+   58.7 to  66.2 s sound
+   66.3 to  69.4 s SILENT
+   69.5 to  80.0 s sound
+log: 2026-12-29T09:39:37.292713Z  WARN bae_media::playback: Audio device callback error=The stream configuration is no longer valid and must be rebuilt.
+log: 2026-12-29T09:40:29.219925Z  WARN bae_media::playback: The audio device does not ask for sound any more
