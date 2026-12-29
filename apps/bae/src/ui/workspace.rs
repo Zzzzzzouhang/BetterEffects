@@ -1152,6 +1152,7 @@ impl Workspace {
                 session.refresh_output_devices();
             }
             self.audio_page_visible = audio_page;
+            session.keep_sound();
             let mut s = session.lock();
             s.sync_playback(doc.stage());
             let now = std::time::Instant::now();

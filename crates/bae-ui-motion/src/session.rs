@@ -1084,6 +1084,18 @@ impl SharedSession {
         };
         shared.lock().output_devices = Arc::new(devices);
         let mut config = shared.lock().output_config.clone();
+        // One that does not follow the default device by itself, and is that still.
+        let named = {
+            let s = shared.lock();
+            let output = s.output.as_ref().filter(|output| !output.device_lost());
+            output.and_then(|output| output.by_name().cloned())
+        };
+        if config.device_id == "system_default"
+            && named.is_some_and(|device| bae_media::playback::is_default(&device))
+        {
+            shared.lock().opening_audio = false;
+            return Ok(());
+        }
         drop(shared);
         loop {
             let device = bae_media::playback::AudioOutput::open_with(&config);
@@ -1103,6 +1115,7 @@ impl SharedSession {
                     let previous = s.output.replace(output);
                     s.mix_revision = None;
                     s.retry_audio_after = None;
+                    s.no_sound_said = false;
                     drop(s);
                     drop(previous);
                     Ok(())
@@ -1166,7 +1179,8 @@ impl SharedSession {
     }
 
     /// Opens the output device on its own thread (OS negotiation may block). It
-    /// needs no GPU. Does nothing while a device is open or opening.
+    /// needs no GPU. Does nothing while a device is open or opening, unless the sound may
+    /// have to go to another one ([`plays_on`]).
     pub(crate) fn start_audio(&self) {
         self.start_audio_for(None);
     }
@@ -1176,11 +1190,7 @@ impl SharedSession {
     fn start_audio_for(&self, heard: Option<bae_ui::Actions>) {
         {
             let mut s = self.lock();
-            if s.opening_audio
-                || s.output
-                    .as_ref()
-                    .is_some_and(|output| !output.device_lost())
-            {
+            if s.opening_audio || s.output.as_ref().is_some_and(plays_on) {
                 return;
             }
             s.opening_audio = true;
@@ -1217,7 +1227,10 @@ impl SharedSession {
     pub(crate) fn retry_audio_for(&self, cx: &bae_ui::PanelContext<'_>, info: &CompInfo) {
         let silent = {
             let s = self.lock();
-            s.is_playing() || s.no_sound_said || s.output.is_some() || !s.preview_options().audio
+            s.is_playing()
+                || s.no_sound_said
+                || s.output.as_ref().is_some_and(plays_on)
+                || !s.preview_options().audio
         };
         let heard = cx.resources.get::<bae_ui::Actions>().filter(|_| !silent);
         let files = crate::footage_status::found(cx.resources);
@@ -1241,16 +1254,36 @@ impl SharedSession {
             match s.retry_audio_after {
                 Some(at) => Instant::now() >= at,
                 // Never opened or lost: open it now rather than wait for a failure.
-                None => s
-                    .output
-                    .as_ref()
-                    .is_none_or(bae_media::playback::AudioOutput::device_lost),
+                None => !s.output.as_ref().is_some_and(plays_on),
             }
         };
         if needed {
             self.start_audio_for(heard);
         }
     }
+
+    /// Every frame: the device of a preview that plays went away (a headset switched off,
+    /// another one plugged in). It is opened again, and the sound comes back by itself.
+    pub fn keep_sound(&self) {
+        let gone = {
+            let s = self.lock();
+            let lost = bae_media::playback::AudioOutput::device_lost;
+            // (Without any device there is nothing to try every two seconds.)
+            s.is_playing()
+                && s.output
+                    .as_ref()
+                    .map_or(!s.output_devices.outputs.is_empty(), lost)
+        };
+        if gone {
+            self.retry_audio();
+        }
+    }
+}
+
+/// Whether the sound goes where it should: the device is there, and is the default one if that
+/// was asked for (one opened by its name does not follow it: looked at each time).
+fn plays_on(output: &bae_media::playback::AudioOutput) -> bool {
+    !output.device_lost() && output.by_name().is_none()
 }
 
 /// Module setup already started the device. As the first warm-up task this

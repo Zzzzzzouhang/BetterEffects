@@ -202,6 +202,12 @@ impl Default for OutputConfig {
     }
 }
 
+/// Whether `device` is the system's default output now. Asks the system: not on the UI thread.
+pub fn is_default(device: &cpal::DeviceId) -> bool {
+    let now = cpal::default_host().default_output_device();
+    now.and_then(|now| now.id().ok()).as_ref() == Some(device)
+}
+
 /// Device with a reusable decoding/mixing thread.
 pub struct AudioOutput {
     stream: cpal::Stream,
@@ -211,6 +217,7 @@ pub struct AudioOutput {
     device_name: String,
     channels: u16,
     buffer_frames: Option<u32>,
+    by_name: Option<cpal::DeviceId>,
 }
 impl std::fmt::Debug for AudioOutput {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -231,12 +238,42 @@ impl AudioOutput {
         let host = cpal::default_host();
         // A saved device that is gone (unplugged, renamed) plays on the
         // system's default output instead of going silent.
-        let device = (request.device_id != "system_default")
+        let chosen = (request.device_id != "system_default")
             .then(|| request.device_id.parse().ok())
             .flatten()
-            .and_then(|id| host.device_by_id(&id))
-            .or_else(|| host.default_output_device())
+            .and_then(|id| host.device_by_id(&id));
+        if let Some(device) = chosen {
+            return Self::open_device(&device, request.latency_ms);
+        }
+        let device = host
+            .default_output_device()
             .ok_or("Audio output device unavailable")?;
+        // Windows opens "the default device" on a thread of its own pool, and cannot for as
+        // long as one of those is a COM single-threaded apartment (`RPC_E_CHANGED_MODE`,
+        // #2820), which cpal makes of the thread it is told on that a device went. By its
+        // name the same device is opened without that thread.
+        let error = match Self::open_device(&device, request.latency_ms) {
+            Err(error) if cfg!(windows) => error,
+            opened => return opened,
+        };
+        let id = device.id().ok();
+        let named = id.and_then(|id| Some((host.device_by_id(&id)?, id)));
+        let Some((device, id)) = named else {
+            return Err(error);
+        };
+        tracing::warn!(%error, "The default audio output is opened by its name");
+        let mut output = Self::open_device(&device, request.latency_ms)?;
+        output.by_name = Some(id);
+        Ok(output)
+    }
+
+    /// The default device that had to be opened by its name: the sound stays there when
+    /// another one becomes the default ([`is_default`]).
+    pub fn by_name(&self) -> Option<&cpal::DeviceId> {
+        self.by_name.as_ref()
+    }
+
+    fn open_device(device: &cpal::Device, latency_ms: u32) -> Result<Self, String> {
         let config = device.default_output_config().map_err(|e| e.to_string())?;
         let rate = config.sample_rate();
         let channels = config.channels();
@@ -245,12 +282,12 @@ impl AudioOutput {
             .map(|d| d.name().to_owned())
             .unwrap_or_default();
         let requested_frames =
-            (u64::from(rate) * u64::from(request.latency_ms.clamp(1, 500))).div_ceil(1000) as u32;
+            (u64::from(rate) * u64::from(latency_ms.clamp(1, 500))).div_ceil(1000) as u32;
         let mut stream_config = config.config();
         // Audio Hardware > Latency caps the device buffer (AE): the device's
         // own buffer unless the setting asks for less, so the default never
         // plays later than the device would by itself.
-        let device_frames = default_buffer_frames(&device, &stream_config, config.sample_format());
+        let device_frames = default_buffer_frames(device, &stream_config, config.sample_format());
         let mut frames = device_frames.unwrap_or(requested_frames);
         if let cpal::SupportedBufferSize::Range { min, max } = *config.buffer_size()
             && device_frames.is_none_or(|d| requested_frames < d)
@@ -272,7 +309,7 @@ impl AudioOutput {
         };
         macro_rules! build {
             ($t:ty) => {
-                stream::<$t>(&device, stream_config, sink)
+                stream::<$t>(device, stream_config, sink)
             };
         }
         let stream = match config.sample_format() {
@@ -301,6 +338,7 @@ impl AudioOutput {
             device_name,
             channels,
             buffer_frames,
+            by_name: None,
         })
     }
 
@@ -549,6 +587,31 @@ mod tests {
             sink.pull(&mut stereo, 2, 10_000_000);
             assert_eq!(stereo, expected);
         }
+    }
+
+    /// Windows does not open "the default device" while a thread of the system's pool is
+    /// single-threaded (#2820): it is opened by its name then. In a process of its own, whose
+    /// pool stays like that; nothing without an output device.
+    #[cfg(windows)]
+    #[test]
+    #[ignore = "leaves the process's thread pool single-threaded, needs an output device"]
+    fn the_default_output_opens_whatever_the_systems_threads_are() {
+        use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
+        use windows::Win32::System::Threading::{
+            PTP_CALLBACK_INSTANCE, TrySubmitThreadpoolCallback,
+        };
+        unsafe extern "system" fn single(_: PTP_CALLBACK_INSTANCE, _: *mut std::ffi::c_void) {
+            // SAFETY: no reserved pointer; never undone, as cpal does it.
+            let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        let before = AudioOutput::open().expect("an output device");
+        assert_eq!(before.by_name(), None);
+        // SAFETY: a callback without context.
+        unsafe { TrySubmitThreadpoolCallback(Some(single), None, None) }.unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        let after = AudioOutput::open().unwrap();
+        assert!(is_default(after.by_name().expect("opened by its name")));
     }
 
     /// Cued: silent, the sound from before the seek gives its place in the

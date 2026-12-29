@@ -67,6 +67,9 @@ objc2-core-video = { workspace = true, features = ["CVBase", "CVBuffer", "CVImag
 objc2-video-toolbox = { workspace = true, features = ["VTCompressionProperties", "VTCompressionSession", "VTDecompressionSession", "VTErrors", "VTVideoEncoderList", "objc2-core-media", "objc2-core-video"] }
 objc2-metal = { workspace = true, features = ["MTLDevice", "MTLPixelFormat", "MTLResource", "MTLTexture", "MTLTypes"] }
 
+[target.'cfg(windows)'.dev-dependencies]
+windows = { workspace = true, features = ["Win32_System_Threading"] }
+
 # Test fixtures: movies are written with AVAssetWriter (no binary files in git).
 [target.'cfg(target_vendor = "apple")'.dev-dependencies]
 objc2-av-foundation = { workspace = true, features = ["AVAssetWriter", "AVAssetWriterInput", "AVMediaFormat", "AVVideoSettings", "objc2-core-media", "objc2-core-video"] }
