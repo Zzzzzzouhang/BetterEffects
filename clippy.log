@@ -1,0 +1,132 @@
+    Updating crates.io index
+error[E0433]: cannot find module or crate `rfd` in this scope
+   --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:825:13
+    |
+825 |             rfd::MessageDialog::new()
+    |             ^^^ use of unresolved module or unlinked crate `rfd`
+    |
+    = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+   --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:854:13
+    |
+854 |             rfd::MessageDialog::new()
+    |             ^^^ use of unresolved module or unlinked crate `rfd`
+    |
+    = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2836:34
+     |
+2836 |                 let mut dialog = rfd::FileDialog::new();
+     |                                  ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2852:38
+     |
+2852 |                     let mut dialog = rfd::FileDialog::new();
+     |                                      ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2905:34
+     |
+2905 |                 let mut dialog = rfd::FileDialog::new();
+     |                                  ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2925:26
+     |
+2925 |         let mut dialog = rfd::FileDialog::new().add_filter(tr("BAE Skin"), &["toml"]);
+     |                          ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2948:26
+     |
+2948 |         let mut dialog = rfd::FileDialog::new()
+     |                          ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error: unused import: `muda::ContextMenu as _`
+  --> crates/bae-shell/../../apps/bae/src/shell/native_menus.rs:86:9
+   |
+86 |     use muda::ContextMenu as _;
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-D unused-imports` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused import: `RawWindowHandle`
+  --> crates/bae-shell/../../apps/bae/src/shell/native_menus.rs:87:53
+   |
+87 |     use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+   |                                                     ^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `platform` in this scope
+ --> crates/bae-shell/../../apps/bae/src/shell/cep_cut.rs:9:5
+  |
+9 |     platform::apply(webview, size, holes, inert);
+  |     ^^^^^^^^ use of unresolved module or unlinked crate `platform`
+  |
+  = help: if you wanted to use a crate named `platform`, use `cargo add platform` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `platform` in this scope
+  --> crates/bae-shell/../../apps/bae/src/shell/cep_cut.rs:14:5
+   |
+14 |     platform::forget(webview);
+   |     ^^^^^^^^ use of unresolved module or unlinked crate `platform`
+   |
+   = help: if you wanted to use a crate named `platform`, use `cargo add platform` to add it to your `Cargo.toml`
+
+error[E0277]: the size for values of type `[u8]` cannot be known at compilation time
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2909:43
+     |
+2909 |                 dialog.pick_folder().map(|f| folders::with(draft, &f))
+     |                                           ^ doesn't have a size known at compile-time
+     |
+     = help: within `std::path::Path`, the trait `std::marker::Sized` is not implemented for `[u8]`
+note: required because it appears within the type `std::path::Path`
+    --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/path.rs:2357:11
+     = note: all function arguments must have a statically known size
+
+error[E0433]: cannot find module or crate `caps_lock` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:4059:33
+     |
+4059 |             locks.set_caps_lock(caps_lock::on());
+     |                                 ^^^^^^^^^ use of unresolved module or unlinked crate `caps_lock`
+     |
+help: to make use of source file crates/bae-shell/../../apps/bae/src/shell/caps_lock.rs, use `mod caps_lock` in this file to declare the module
+    -->  crates/bae-shell/../../apps/bae/src/main.rs:13:1
+     |
+  13 + mod caps_lock;
+     |
+
+error[E0433]: cannot find module or crate `wry` in this scope
+ --> crates/bae-shell/../../apps/bae/src/shell/cep_cut.rs:8:24
+  |
+8 | pub fn apply(webview: &wry::WebView, size: [f64; 2], holes: &[[f64; 4]], inert: bool) {
+  |                        ^^^ use of unresolved module or unlinked crate `wry`
+  |
+  = help: if you wanted to use a crate named `wry`, use `cargo add wry` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `wry` in this scope
+  --> crates/bae-shell/../../apps/bae/src/shell/cep_cut.rs:13:25
+   |
+13 | pub fn forget(webview: &wry::WebView) {
+   |                         ^^^ use of unresolved module or unlinked crate `wry`
+   |
+   = help: if you wanted to use a crate named `wry`, use `cargo add wry` to add it to your `Cargo.toml`
+
+Some errors have detailed explanations: E0277, E0433.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `bae-shell` (lib) due to 15 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `bae-shell` (lib test) due to 15 previous errors

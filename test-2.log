@@ -1,0 +1,124 @@
+warning: constant `STRAIGHT` is never used
+  --> crates/bae-render/src/color_pass.rs:83:7
+   |
+83 | const STRAIGHT: u32 = 1 << 30;
+   |       ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `INWARDS` is never used
+  --> crates/bae-render/src/color_pass.rs:84:7
+   |
+84 | const INWARDS: u32 = 1 << 31;
+   |       ^^^^^^^
+
+warning: method `for_one_frame` is never used
+   --> crates/bae-render/src/source.rs:213:19
+    |
+158 | impl GpuImage {
+    | ------------- method in this implementation
+...
+213 |     pub(crate) fn for_one_frame(mut self) -> Self {
+    |                   ^^^^^^^^^^^^^
+
+warning: field `revision` is never read
+  --> crates/bae-render/src/source_sound.rs:59:16
+   |
+57 | pub struct CompSound {
+   |            --------- field in this struct
+58 |     /// The state of the document it was read in, by whoever read it.
+59 |     pub(crate) revision: u64,
+   |                ^^^^^^^^
+
+warning: `bae-render` (lib) generated 4 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 48s
+     Running unittests src/lib.rs (target/debug/build/bae-market/aea659f7cb496400/out/bae_market-aea659f7cb496400)
+
+running 10 tests
+test ask::tests::only_code_is_asked_for ... ok
+test catalog::tests::it_is_searched_in_both_languages ... ok
+test ask::tests::an_approval_is_for_these_files_and_permissions ... ok
+test files::tests::a_package_has_nothing_that_runs_by_itself ... ok
+test files::tests::names_are_ones_every_system_has ... ok
+test github::tests::a_repository_is_the_same_in_any_case ... ok
+test github::tests::a_tag_names_a_version_or_does_not ... ok
+test github::tests::people_write_repositories_in_many_ways ... ok
+test catalog::tests::what_is_not_for_this_bae_is_not_offered ... ok
+test catalog::tests::a_catalog_is_read_only_as_it_was_signed ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/github.rs (target/debug/build/bae-market/ede6f56e92735f5d/out/github-ede6f56e92735f5d)
+
+running 7 tests
+test github_still_answers_that_way ... ignored, asks github.com
+test the_market_and_whoever_was_first_keep_their_ids ... ok
+test a_repository_that_is_somebody_elses_now_is_not_followed_unasked ... ok
+test a_release_without_a_package_is_installed_from_its_source ... ok
+test what_is_not_there_is_said_so ... ok
+test a_script_is_approved_from_one_repository ... ok
+test the_newest_release_is_installed_and_updated_from_the_same_repository ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests/installing.rs (target/debug/build/bae-market/e7a3d2081105cbf1/out/installing-e7a3d2081105cbf1)
+
+running 9 tests
+test a_new_version_that_does_not_load_leaves_the_old_one ... ok
+test a_package_is_the_same_as_folder_and_as_file ... ok
+test an_effect_that_may_never_end_is_not_installed ... ok
+test a_script_is_installed_only_as_it_was_approved ... ok
+test what_a_user_put_there_by_hand_is_theirs ... ok
+test nothing_is_installed_that_the_fingerprint_does_not_have ... ok
+test a_running_bae_has_what_is_installed_updated_disabled_and_removed ... ok
+test the_command_line_does_the_same ... ok
+test what_does_not_belong_into_a_plug_in_is_not_installed ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/market.rs (target/debug/build/bae-market/395e4bd8926a2437/out/market-395e4bd8926a2437)
+
+running 8 tests
+test a_script_from_the_market_waits_for_the_users_approval ... ok
+test a_package_its_author_has_is_found_beside_the_catalog_when_they_are_away ... ok
+test a_plug_in_is_listed_found_installed_and_updated ... ok
+test harmful_ones_are_stopped_where_they_are ... ok
+test what_came_with_bae_needs_no_net ... ok
+test what_is_not_what_was_listed_is_not_installed ... ok
+test what_draws_the_same_comes_by_itself_until_the_user_goes_back ... ok
+test a_second_address_that_is_away_holds_nothing_up ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+
+     Running tests/ours.rs (target/debug/build/bae-market/57a0d0b3cfd2db42/out/ours-57a0d0b3cfd2db42)
+
+running 2 tests
+test what_bae_comes_with_was_signed ... ok
+test our_own_plug_ins_are_complete ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/lib.rs (target/debug/build/bae-ui-market/296b3cb1a8732cb5/out/bae_ui_market-296b3cb1a8732cb5)
+
+running 6 tests
+test service::tests::a_small_picture_is_the_mean_of_the_large_one ... ok
+test tests::a_plug_in_is_searched_for_and_looked_at ... ok
+test tests::a_repository_that_is_not_in_the_market_is_installed_from ... ok
+test tests::without_a_connection_there_is_what_bae_came_with ... ok
+test tests::one_click_installs_and_what_carries_code_is_asked_about ... ok
+test tests::new_versions_come_by_themselves_when_nothing_goes_on ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.39s
+
+   Doc-tests bae_market
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests bae_ui_market
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

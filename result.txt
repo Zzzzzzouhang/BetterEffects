@@ -1,0 +1,95 @@
+linux: of 9f8dc0890206dce6cb60928cd671f3e26fd36fc7 (tmp: train 1l of next/0.2.7), 06:38 UTC
+ok fmt
+ok tools/ci: Ran 25 tests in 0.416s
+ok tools/git: Ran 8 tests in 1.925s
+ok tools/merge-train: Ran 70 tests in 11.157s
+ok tools/progress-web: Ran 15 tests in 7.763s
+RED 101 273s clippy
+error[E0433]: cannot find module or crate `rfd` in this scope
+   --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:825:13
+    |
+825 |             rfd::MessageDialog::new()
+    |             ^^^ use of unresolved module or unlinked crate `rfd`
+    |
+    = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+   --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:854:13
+    |
+854 |             rfd::MessageDialog::new()
+    |             ^^^ use of unresolved module or unlinked crate `rfd`
+    |
+    = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2836:34
+     |
+2836 |                 let mut dialog = rfd::FileDialog::new();
+     |                                  ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2852:38
+     |
+2852 |                     let mut dialog = rfd::FileDialog::new();
+     |                                      ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2905:34
+     |
+2905 |                 let mut dialog = rfd::FileDialog::new();
+     |                                  ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2925:26
+     |
+2925 |         let mut dialog = rfd::FileDialog::new().add_filter(tr("BAE Skin"), &["toml"]);
+     |                          ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2948:26
+     |
+2948 |         let mut dialog = rfd::FileDialog::new()
+     |                          ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error: unused import: `muda::ContextMenu as _`
+  --> crates/bae-shell/../../apps/bae/src/shell/native_menus.rs:86:9
+   |
+86 |     use muda::ContextMenu as _;
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-D unused-imports` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused import: `RawWindowHandle`
+  --> crates/bae-shell/../../apps/bae/src/shell/native_menus.rs:87:53
+   |
+87 |     use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+   |                                                     ^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `platform` in this scope
+ --> crates/bae-shell/../../apps/bae/src/shell/cep_cut.rs:9:5
+  |
+9 |     platform::apply(webview, size, holes, inert);
+  |     ^^^^^^^^ use of unresolved module or unlinked crate `platform`
+  |
+  = help: if you wanted to use a crate named `platform`, use `cargo add platform` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `platform` in this scope
+ok 289s  -p bae-prefs -p bae-platform -p bae-update -p bae-host -p bae-catalog -p bae-actions -p bae-ipc: 135 passed, 0 failed, 0 ignored
+ok 113s  -p bae-market -p bae-ui-market: 41 passed, 0 failed, 1 ignored
+ok 41s  -p xtask -- market dist: 15 passed, 0 failed, 0 ignored
+ok 151s  -p bae-interop-ae: 329 passed, 0 failed, 0 ignored
+ok 141s  -p bae-script: 120 passed, 0 failed, 1 ignored
+ok 143s  -p bae-media --features bae-gpu/vulkan -- --skip he_aac --skip a_jump_reads_the_same_sound --skip parametric_stereo_has_both_channels: 245 passed, 0 failed, 15 ignored
+ok 105s  -p bae-plugin --lib --test market_effects --features bae-gpu/vulkan: 33 passed, 0 failed, 1 ignored
+linux: done, 21 minutes, 07:00 UTC
