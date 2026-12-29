@@ -1,0 +1,2 @@
+export PYTHONUTF8=1; mkdir p; gh run download 52466815192 -R FELIXDAD/BetterEffects -n bae-x86_64-pc-windows-msvc -D p; for z in $(find p -name '*.zip'); do 7z x -y -op/bae "$z" > /dev/null; done; B=$(find p/bae -iname 'bae.exe' | head -1); ls -la "$B"; [ -f "$B" ] || exit 9; "$B" --version
+mkdir -p "$ART"; python -u zz_numbered.py "$B" "$ART/n" 48 2>&1 | cut -c1-500; rm -rf "$ART/n/home" "$ART/n/Numbers.bae"; ls -la "$ART/n"; true

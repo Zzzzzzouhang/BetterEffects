@@ -1,0 +1,12 @@
+-rwxr-xr-x 1 runneradmin 197121 51905536 Dec 29 07:21 p/bae/bae.exe
+bae 0.2.5 (x86_64-windows, release)
+made: /bit_3", "/comps/Main/layers/bit_4", "/assets/solids/bit_4", "/comps/Main/layers/bit_5", "/assets/solids/bit_5", "/comps/Main/layers/0", "/project"], "ok": true, "output": {"name": "script", "result": "SAYS 9"}, "saved": true, "sublayers": ["agent/numbers"]}}}
+numbers-prores: exit 0, 7113807 bytes 
+numbers-prores4444: exit 0, 11062389 bytes 
+numbers-prores-proxy: exit 0, 3420310 bytes 
+total 21096
+drwxr-xr-x 1 runneradmin 197121        0 Dec 29 07:33 .
+drwxr-xr-x 1 runneradmin 197121        0 Dec 29 07:33 ..
+-rw-r--r-- 1 runneradmin 197121  3420310 Dec 29 07:33 numbers-prores-proxy.mov
+-rw-r--r-- 1 runneradmin 197121  7113807 Dec 29 07:33 numbers-prores.mov
+-rw-r--r-- 1 runneradmin 197121 11062389 Dec 29 07:33 numbers-prores4444.mov
