@@ -1,0 +1,411 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 03s
+     Running unittests src/lib.rs (target/debug/build/bae-media/53c83ae58c180f3e/out/bae_media-53c83ae58c180f3e)
+
+running 201 tests
+test audio::tests::sample_time_is_exact ... ok
+test audio::tests::memory_source_reads_ranges ... ok
+test audio_fx::automated_level_ticks_every_32_samples_across_producer_buffers ... ok
+test audio::tests::waveform_peaks_and_levels ... ok
+test audio_fx::delay::impulse_and_feedback_arrive_at_the_requested_samples ... ok
+test audio_fx::distortion::bitcrusher_holds_the_quantized_stereo_sample ... ok
+test audio_fx::dynamics::tests::linked_compression_and_gate_hold ... ok
+test audio_fx::modulation::tests::chorus_returns_delayed_impulse_in_phase_or_inverted ... ok
+test audio_fx::filter::high_and_low_pass_separate_dc ... ok
+test audio_fx::modulation::tests::zero_depth_preserves_audio_and_full_tremolo_tracks_the_lfo ... ok
+test audio_fx::reverse::backwards_reverses_the_source_clock_and_can_swap_stereo ... ok
+test audio_fx::stereo::channel_pan_can_exchange_and_invert_the_inputs ... ok
+test audio_fx::reverb::stereo_impulse_has_a_decaying_diffuse_tail ... ok
+test cache::tests::keys_separate_variants ... ok
+test audio_fx::eq::displayed_band_response_matches_filtered_audio ... ok
+test audio_fx::eq::bass_and_treble_shelve_the_low_and_high_ends ... ok
+test cache::tests::source_ids_track_content ... ok
+test cache::tests::pictures_that_turn_out_small_make_room_for_the_others ... ok
+test cache::tests::frames_decoded_ahead_stay_until_they_are_shown ... ok
+test compact::tests::eight_bits_stay_eight_bits ... ok
+test cache::tests::pictures_made_ready_give_way_to_those_being_drawn ... ok
+test component::admission::tests::decoder_budget_checks_current_usage_and_simultaneous_opens ... ok
+test component::admission::tests::decoder_budget_requires_sustained_software_advantage ... ok
+test component::admission::tests::decoder_budget_tracks_stream_surfaces_and_pixel_format ... ok
+test compact::tests::a_part_is_as_good_as_the_picture ... ok
+test cache::tests::the_pictures_of_a_frame_stay_while_it_is_drawn_again ... ok
+test compact::tests::what_is_empty_around_a_picture_is_cut_off ... ok
+test component::queue::tests::decoder_budget_queue_skips_nearby_frames_but_not_across_interrupts ... ok
+test component::queue::tests::pictures_without_times_follow_one_another ... ignored, needs the decoder component in a BAE_HOME of its own
+test component::queue::tests::software_goes_on_at_the_frame_that_failed ... ignored, needs the decoder component in a BAE_HOME of its own
+test component::sound::tests::sound_begins_where_the_movie_has_it ... ignored, needs the optional decoder in a private BAE_HOME
+test conform::tests::cache_reopens_pcm_and_clean_only_removes_missing_originals ... ok
+test conform::tests::sound_read_differently_is_made_again ... ok
+test export::tests::conversions ... ok
+test export::tests::long_gop_codecs_default_to_a_keyframe_every_two_seconds ... ok
+test export::tests::sequence_patterns ... ok
+test export::tests::settings_validation ... ok
+test frame::tests::alpha_guess ... ok
+test frame::tests::where_a_picture_has_anything ... ok
+test gif::tests::one_picture_is_a_still_and_broken_files_keep_what_they_have ... ok
+test gif::tests::pictures_as_after_effects_draws_them ... ok
+test gif::tests::pictures_out_of_turn ... ok
+test gif::tests::rows_in_turns_and_a_palette_of_its_own ... ok
+test gif::tests::times_as_after_effects_counts_them ... ok
+test component::download::tests::a_cancel_keeps_what_is_there ... ok
+test gpu::tests::a_picture_s_margins_outlast_its_frame ... ok
+test gpu::tests::alpha_plans ... ok
+test gpu::tests::a_premultiplied_matte_colour_is_taken_out ... ok
+test gpu::tests::an_uploaded_frame_knows_its_margins ... ok
+test gpu::tests::downscaled_frames_average_their_pixels ... ok
+test gpu::tests::inverted_alpha_keeps_the_straight_colours ... ok
+test component::download::tests::a_broken_line_goes_on_where_it_stopped ... ok
+test gpu::tests::pictures_wait_until_the_card_took_those_before ... ok
+test library::pace::tests::a_full_link_gets_as_many_reads_as_it_can_answer ... ok
+test library::pace::tests::a_lucky_first_read_does_not_hold_the_others_back ... ok
+test library::pace::tests::a_scrub_reads_as_far_as_the_playhead_gets_meanwhile ... ok
+test library::pace::tests::latency_sizes_the_read_window_but_not_the_decode_window ... ok
+test library::pace::tests::reads_follow_the_order_of_the_renderer ... ok
+test library::pace::tests::scheduled_frames_follow_stretch_reverse_and_slow_footage ... ok
+test library::pace::tests::scrubs_and_jumps_stay_close ... ok
+test library::pace::tests::slower_parallel_reads_back_off_then_reprobe ... ok
+test library::tests::a_frame_given_up_and_wanted_again_is_read ... ok
+test library::tests::a_panicking_job_releases_the_frame_and_reservation ... ok
+test gpu::tests::yuv_on_the_gpu_matches_the_cpu_conversion ... ok
+test library::tests::an_interrupted_ffmpeg_still_reads_every_frame ... ignored, needs the decoder component and BAE_DECODER_SAMPLES (tests/decoder_component.rs)
+test library::tests::compressed_bytes_cannot_spend_the_decode_reservation ... ok
+test library::tests::an_interrupted_decoder_is_not_a_damaged_file ... ok
+test library::tests::decoder_budget_protects_visible_movies_and_reclaims_inactive_ones ... ok
+test library::tests::read_member_detaches_from_disk_and_skips_canceled_frames ... ok
+test library::tests::safe_join_refuses_escapes ... ok
+test gpu::tests::drawn_pictures_have_the_bits_of_computed_ones ... ok
+test library::tests::sequence_step_is_local_to_each_source_and_delivery ... ok
+test library::tests::source_keys_include_options ... ok
+test library::tests::spare_pixels_share_the_working_budget_and_drop_on_cancel ... ok
+test library::tests::truncated_jpeg_and_exr_do_not_stop_the_sequence ... ok
+test memory::tests::a_fifth_of_the_card_stays_free ... ok
+test memory::tests::decoders_leave_the_system_its_memory ... ok
+test library::tests::playback_queue_continues_after_a_truncated_frame ... ok
+test memory::tests::memory_comes_in_small_blocks_only_on_a_full_card ... ok
+test memory::tests::old_frames_get_a_quarter_of_the_limit_while_there_is_room ... ok
+test memory::tests::pictures_get_half_of_the_limit_and_give_way_over_it ... ok
+test memory::tests::the_scale_halves_over_the_limit_and_grows_back_slowly ... ok
+test meta::tests::asset_attributes_match_the_schema ... ok
+test meta::tests::chromaticities_are_recognized ... ok
+test meta::tests::cicp_round_trip ... ok
+test meta::tests::pixel_aspect ... ok
+test meta::tests::info_serializes ... ok
+test library::tests::sequence_batch_replaces_lookahead_and_respects_the_frame_budget ... ok
+test mix::guide_layers_are_heard_in_their_own_comp_only ... ok
+test mix::opening::tests::a_file_is_opened_when_it_is_heard ... ok
+test mix::opening::tests::first_sound ... ignored, a measurement
+test mix::opening::tests::one_broken_file_takes_no_other_with_it ... ok
+test mix::ahead::tests::it_reads_as_the_file_does ... ok
+test mix::replaced_media_brings_its_own_sound ... ok
+test mix::sinc::tests::downsampling_preserves_passband_and_rejects_aliases_in_both_directions ... ok
+test mix::solos_count_unless_told_not_to ... ok
+test mix::tone_on_a_silent_layer_plays_seeks_and_bypasses ... ok
+test mov_animation::tests::a_frame_is_read_from_the_file_once ... ok
+test mov_animation::tests::claimed_lengths_are_checked_against_the_file ... ok
+test mov_animation::tests::frames_decode_from_their_key_frame ... ok
+test mov_animation::tests::frames_read_ahead_are_the_right_ones ... ok
+test mov_animation::tests::half_a_prores_frame_looks_like_the_whole_one_made_smaller ... ok
+test mov_animation::tests::movies_carry_their_start_timecode ... ok
+test mov_animation::tests::png_movies_read_with_their_alpha ... ok
+test mov_animation::tests::prores_speed ... ignored, measurement: BAE_BENCH_VIDEO
+test mov_animation::tests::prores_without_alpha_is_the_same_from_its_planes ... ok
+test mov_animation::tests::run_length_coding_round_trips_runs_literals_and_alpha ... ok
+test mov_animation::tests::whole_and_ntsc_rates_get_exact_time_scales ... ok
+test mov_animation::tests::writes_animation_samples_and_pcm_sound_in_quicktime_atoms ... ok
+test movie_file::tests::a_failed_encoder_is_explained_by_a_size_no_encoder_takes ... ok
+test movie_file::tests::a_movie_that_cannot_be_closed_is_removed ... ok
+test movie_file::tests::a_read_only_file_is_refused_before_rendering ... ok
+test movie_file::tests::an_older_movie_stays_until_the_new_one_is_complete ... ok
+test movie_file::tests::frames_larger_than_h264_has_are_refused ... ok
+test movie_file::tests::what_an_encoder_without_an_answer_wrote_is_kept ... ok
+test mp4::tests::a_broken_movie_in_fragments_comes_to_an_end ... ok
+test mp4::tests::a_movies_picture_size_is_in_its_header ... ok
+test mp4::tests::a_sound_edit_starts_where_the_picture_does ... ok
+test mp4::tests::adobe_alpha_labels ... ok
+test mp4::tests::audio_tracks_skip_unrelated_video_even_across_small_reads ... ok
+test mp4::tests::edit_list_priming ... ok
+test mp4::tests::fixture_keyframes ... ok
+test mp4::tests::fragments_are_added_up ... ok
+test mp4::tests::h264_sps_depth_and_chroma ... ok
+test mp4::tests::hidden_tracks_are_not_extended_either ... ok
+test mp4::tests::itunes_gapless_info ... ok
+test mp4::tests::no_signal_or_garbage ... ok
+test mp4::tests::opaque_frames_and_others_share_one_description ... ok
+test mp4::tests::orientation_uses_video_matrix_in_both_track_header_versions ... ok
+test mp4::tests::raw_codec_checks_the_video_entry_not_the_file_name ... ok
+test mp4::tests::reorder_edit_starts_at_the_first_frame ... ok
+test mp4::tests::unclear_sample_tables_have_no_times ... ok
+test mp4::tests::video_sample_times_follow_ctts_and_edit ... ok
+test orientation::tests::orientation_handles_all_rotations_and_reflections ... ok
+test pcm::tests::layouts_and_codecs ... ok
+test pictures::tests::pictures_and_the_previews_frames_share_one_budget ... ok
+test playback::measure::overlapping_sound_has_no_gaps ... ignored, a measurement: takes minutes, and all cores
+test playback::tests::a_held_output_keeps_the_new_sound_and_lets_go_of_the_old ... ok
+test playback::tests::muted_monitor_keeps_consuming_pcm_and_recovers_its_gain ... ok
+test playback::tests::seek_discards_queued_audio_and_underruns_hold_the_dac_clock ... ok
+test mix::opening::tests::what_is_opened_ahead_is_all_that_is_heard ... ok
+test mix::joins::parts_of_a_sound_join ... ok
+test prores::encode::tests::every_profile_and_size_comes_back ... ok
+test prores::tests::alpha_runs_and_differences ... ok
+test prores::encode::tests::threads_do_not_change_the_frame ... ok
+test prores::tests::golomb_codes ... ok
+test prores::tests::half_the_size_is_the_mean_of_each_four_samples ... ok
+test prores::tests::idct_is_accurate_enough ... ok
+test prores::tests::prefixes_are_the_codes ... ok
+test prores::tests::untagged_sd_red_uses_bt601_but_an_explicit_matrix_wins ... ok
+test quicktime::tests::data_header_does_not_shift_large_movies ... ok
+test quicktime::tests::mux_preserves_b_frames_edits_and_offsets ... ok
+test sequence::tests::a_range_is_of_a_sequence_whatever_there_is ... ok
+test sequence::tests::detect_on_disk ... ok
+test sequence::tests::parse_names ... ok
+test sequence::tests::paths_and_pattern ... ok
+test sequence::tests::scan_groups_files ... ok
+test share::tests::a_helper_goes_over_to_a_picture_that_is_shown_sooner ... ok
+test share::tests::who_is_shown_soonest_gets_the_threads ... ok
+test small::tests::a_frame_gets_as_small_as_asked_for ... ok
+test small::tests::the_preview_of_a_document_is_found ... ok
+test still::dpx::tests::filled_bytes_and_words_preserve_samples_and_unlabeled_alpha ... ok
+test still::dpx::tests::packed_rgba_crosses_words_and_restarts_on_each_scanline ... ok
+test still::dpx::tests::reject_truncation_invalid_dimensions_and_unsupported_encodings ... ok
+test still::dpx::tests::rgb10_sequence_preserves_low_bits_and_presentation_order ... ok
+test still::dpx::tests::rgb12_and_rgb16_keep_precision_across_aligned_scanlines ... ok
+test still::dpx::tests::rgba8_respects_element_offset_padding_and_bottom_up_rows ... ok
+test still::finite::tests::broken_pixels_come_out_as_in_ae ... ok
+test still::hdr::tests::rgbe_environment_preserves_highlights ... ok
+test still::openexr::parallel_blocks_preserve_half_and_float_rows_and_reject_bad_data ... ok
+test still::openexr::tests::ranks_share_the_published_layer_prefix ... ok
+test still::openexr::zip_half_rows_overwrite_reused_pixels_including_partial_blocks ... ok
+test prores::tests::damaged_frames_do_no_harm ... ok
+test time::tests::media_frame_index_round_trip ... ok
+test time::tests::snap_measured_rates ... ok
+test time::tests::timecode_drop_frame ... ok
+test time::tests::timecode_non_drop ... ok
+test trim::tests::gop_lookup ... ok
+test trim::tests::passthrough_widens_to_gops ... ok
+test trim::tests::reencode_is_exact_and_handles_clamp ... ok
+test trim::tests::sequence_trim_copies_used_frames ... ok
+test visual_audio::tests::a_layer_sounds_to_plug_ins_as_in_ae ... ok
+test visual_audio::tests::a_sine_reads_like_ae ... ok
+test visual_audio::tests::long_windows_match_the_direct_transform ... ok
+test visual_audio::tests::waveform_blocks_keep_their_extremes ... ok
+test watched::tests::a_file_rewritten_in_place_counts_as_written ... ok
+test watched::tests::a_sleeping_computer_is_not_an_encoder_without_an_answer ... ok
+test still::tests::pictures_just_written_are_forgotten ... ok
+test watched::tests::slow_work_that_writes_is_waited_for ... ok
+test xmp::tests::finds_the_packet_in_any_bytes ... ok
+test yuv::tests::chroma_rows_sit_a_quarter_row_below_even_luma_rows ... ok
+test yuv::tests::half_float_conversion_matches_to_rgb ... ok
+test yuv::tests::limited_range_extremes_and_primaries ... ok
+test yuv::tests::nv12_and_p010_agree ... ok
+test watched::tests::work_that_writes_nothing_is_given_up ... ok
+test yuv::tests::p010_encoding_codes_and_round_trip ... ok
+test yuv::tests::untagged_matrix_follows_the_picture_size ... ok
+test yuv::tests::what_is_beyond_the_picture_does_not_show ... ok
+test yuv::tests::nv12_is_rounded_to_the_nearest_code ... ok
+test prores::encode::tests::a_frame_is_as_large_as_the_profile_says ... ok
+test component::download::tests::it_gives_up_on_a_dead_address ... ok
+
+test result: ok. 194 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 14.62s
+
+     Running tests/ae_hevc10.rs (target/debug/build/bae-media/648ec350076a85e4/out/ae_hevc10-648ec350076a85e4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ae_reference.rs (target/debug/build/bae-media/46a4a6038b55bb0b/out/ae_reference-46a4a6038b55bb0b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/animation_movie.rs (target/debug/build/bae-media/12abc92626d4c949/out/animation_movie-12abc92626d4c949)
+
+running 2 tests
+test animation_movies_need_a_mov_and_pcm_sound ... ok
+test animation_movie_reads_back_with_its_track_and_sound ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/audio.rs (target/debug/build/bae-media/77a4089d6a3e65a3/out/audio-77a4089d6a3e65a3)
+
+running 7 tests
+test decode_throughput ... ignored, benchmark: needs a long audio file (BAE_BENCH_AUDIO)
+test an_mp3_without_a_length_is_counted ... ok
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+test native_output_loops_and_stops_at_the_sample_boundary ... ok
+test sound_begins_where_the_movie_has_it ... ok
+test wav_decodes_exactly_with_random_access ... ok
+test waveform_from_file_matches_memory ... ok
+test sound_that_loops_goes_on_at_the_next_sample ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+     Running tests/decoder_component.rs (target/debug/build/bae-media/18c9a89ec65f956e/out/decoder_component-18c9a89ec65f956e)
+
+running 6 tests
+test component_decodes_additional_formats ... ignored, requires the additional decoder samples
+test component_decodes_video_seeks_and_sound ... ignored, uses the locally generated codec matrix and an offline component
+test decoder_planes_match_cpu ... ignored, requires a GPU and the generated decoder samples
+test h264_high_depth_survives_import ... ignored, requires generated 10-bit AVC samples and a decoder component on Windows
+test library_uses_movie_decoder_in_sequence_modes ... ignored, requires generated samples and an offline component
+test movie_decoder_selection_at_open ... ignored, requires generated samples; run with or without the component
+
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/decoder_throughput.rs (target/debug/build/bae-media/31af2a2daa3bb0b2/out/decoder_throughput-31af2a2daa3bb0b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/encode.rs (target/debug/build/bae-media/68f90fd21ac61241/out/encode-68f90fd21ac61241)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/export.rs (target/debug/build/bae-media/aa792849c7113edf/out/export-aa792849c7113edf)
+
+running 9 tests
+test png_sixteen_bit_rgb_is_premultiplied_over_black ... ok
+test png_sequence_round_trip_straight_alpha ... ok
+test png_compression_levels_are_lossless ... ok
+test sequence_write_error_keeps_earlier_frames ... ok
+test sequence_writer_threads_capped_by_memory ... ok
+test sequence_write_error_surfaces_and_abort_removes_files ... ok
+test exr_sequence_keeps_hdr_tags_and_timecode ... ok
+test sequence_writer_threads_stats_and_owned_frames ... ok
+test tiff_sequences_round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/gpu.rs (target/debug/build/bae-media/f096b257a9170bf5/out/gpu-f096b257a9170bf5)
+
+running 6 tests
+test exr_uploads_without_clamping ... ok
+test frame_cache_serves_repeats ... ok
+test lazy_exr_channels_are_charged_and_released_once ... ok
+test sixteen_bit_png_keeps_precision ... ok
+test straight_png_becomes_premultiplied_half_float ... ok
+test full_floats_are_those_of_the_file ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/images.rs (target/debug/build/bae-media/20b1399393413ea8/out/images-20b1399393413ea8)
+
+running 16 tests
+test a_png_that_was_just_written_is_not_decoded ... ok
+test a_picture_in_memory_is_the_one_in_its_file ... ok
+test a_single_nan_in_a_row_of_an_exr_is_found ... ok
+test exr_half_premultiplied_linear ... ok
+test exr_image_is_the_root_rgba_like_ae ... ok
+test a_jpeg_is_read_up_to_its_picture ... ok
+test format_is_sniffed_not_guessed_from_extension ... ok
+test float_tiff_pixels_are_finite ... ok
+test jpeg_decodes_to_rgba ... ok
+test image_sequence_with_gap ... ok
+test png_gray16_palette_and_tags ... ok
+test png_rgba8_straight_alpha ... ok
+test webp_lossless_with_alpha ... ok
+test tiff_depths_and_alpha_modes ... ok
+test b44_goes_through_the_tables_of_openexr ... ok
+test exr_pixels_are_finite_like_ae ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.22s
+
+     Running tests/library.rs (target/debug/build/bae-media/6e89d8990287a004/out/library-6e89d8990287a004)
+
+running 11 tests
+test alphabetical_sequences_decode_in_filename_order_without_frame_numbers ... ok
+test a_picture_from_memory_still_says_where_it_has_anything ... ok
+test a_sequence_that_loops_reads_on_with_its_first_files ... ok
+test gpu_frames_cache_and_invalidate ... ok
+test open_limit_closes_least_recently_used ... ok
+test preview_opens_on_demand_and_retains_timing_after_eviction ... ok
+test preview_retries_after_a_failed_file_is_replaced ... ok
+test time_mapping_hashes_and_end_hold ... ok
+test concurrent_requests_from_threads ... ok
+test a_frame_of_more_pictures_than_the_cache_holds_decodes_each_once ... ok
+test embedded_entries_resolve_to_extracted_files ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/low_rate_sound.rs (target/debug/build/bae-media/ab1777a325dc7d2d/out/low_rate_sound-ab1777a325dc7d2d)
+
+running 1 test
+test an_mp3_opens_behind_any_cover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.04s
+
+     Running tests/movie_audio.rs (target/debug/build/bae-media/18cd81a98d668bc7/out/movie_audio-18cd81a98d668bc7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/orientation.rs (target/debug/build/bae-media/c5bdcec730c3e2fd/out/orientation-c5bdcec730c3e2fd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/photoshop_layers.rs (target/debug/build/bae-media/8054c907bf06ed81/out/photoshop_layers-8054c907bf06ed81)
+
+running 2 tests
+test half_of_a_file_is_not_read ... ok
+test a_layer_that_is_gone_is_the_only_one ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/playback.rs (target/debug/build/bae-media/400d3a26c194960e/out/playback-400d3a26c194960e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/prores_movie.rs (target/debug/build/bae-media/8a23b0396749a8b2/out/prores_movie-8a23b0396749a8b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/trim_movie.rs (target/debug/build/bae-media/33ef31a2a7563c48/out/trim_movie-33ef31a2a7563c48)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/trim_sound.rs (target/debug/build/bae-media/e0b72915895e900c/out/trim_sound-e0b72915895e900c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/uneven_movies.rs (target/debug/build/bae-media/d3963c3ec4f03e3e/out/uneven_movies-d3963c3ec4f03e3e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/video.rs (target/debug/build/bae-media/206f164e3e453c26/out/video-206f164e3e453c26)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests bae_media
+
+running 2 tests
+test crates/bae-media/src/library.rs - library (line 26) ... ignored
+test crates/bae-media/src/lib.rs - (line 21) - compile ... ok
+
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.29s; merged doctests compilation took 0.29s

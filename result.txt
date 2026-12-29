@@ -1,0 +1,140 @@
+linux: of a0512ce1195bd873e1533254b88153fd9bb3e43c (tmp: train 2 of next/0.2.7), 06:46 UTC
+ok fmt
+ok tools/ci: Ran 25 tests in 0.070s
+ok tools/git: Ran 8 tests in 1.573s
+ok tools/merge-train: Ran 70 tests in 9.778s
+ok tools/progress-web: Ran 15 tests in 6.318s
+RED 101 227s clippy
+error[E0433]: cannot find module or crate `rfd` in this scope
+   --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:825:13
+    |
+825 |             rfd::MessageDialog::new()
+    |             ^^^ use of unresolved module or unlinked crate `rfd`
+    |
+    = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+   --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:854:13
+    |
+854 |             rfd::MessageDialog::new()
+    |             ^^^ use of unresolved module or unlinked crate `rfd`
+    |
+    = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2836:34
+     |
+2836 |                 let mut dialog = rfd::FileDialog::new();
+     |                                  ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2852:38
+     |
+2852 |                     let mut dialog = rfd::FileDialog::new();
+     |                                      ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2905:34
+     |
+2905 |                 let mut dialog = rfd::FileDialog::new();
+     |                                  ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2925:26
+     |
+2925 |         let mut dialog = rfd::FileDialog::new().add_filter(tr("BAE Skin"), &["toml"]);
+     |                          ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `rfd` in this scope
+    --> crates/bae-shell/../../apps/bae/src/shell/mod.rs:2948:26
+     |
+2948 |         let mut dialog = rfd::FileDialog::new()
+     |                          ^^^ use of unresolved module or unlinked crate `rfd`
+     |
+     = help: if you wanted to use a crate named `rfd`, use `cargo add rfd` to add it to your `Cargo.toml`
+
+error: unused import: `muda::ContextMenu as _`
+  --> crates/bae-shell/../../apps/bae/src/shell/native_menus.rs:86:9
+   |
+86 |     use muda::ContextMenu as _;
+   |         ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-D unused-imports` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused import: `RawWindowHandle`
+  --> crates/bae-shell/../../apps/bae/src/shell/native_menus.rs:87:53
+   |
+87 |     use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+   |                                                     ^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find module or crate `platform` in this scope
+ --> crates/bae-shell/../../apps/bae/src/shell/cep_cut.rs:9:5
+  |
+9 |     platform::apply(webview, size, holes, inert);
+  |     ^^^^^^^^ use of unresolved module or unlinked crate `platform`
+  |
+  = help: if you wanted to use a crate named `platform`, use `cargo add platform` to add it to your `Cargo.toml`
+
+error[E0433]: cannot find module or crate `platform` in this scope
+RED 101 189s  -p bae-aex-host -p bae-aex --lib: 170 passed, 5 failed, 5 ignored
+test effect::tests::a_frame_the_plugin_could_not_render_is_reported ... FAILED
+test effect::tests::baes_own_effect_comes_back_when_the_plugin_fails ... FAILED
+test effect::tests::data_between_keyframes_is_drawn_at_every_time ... ok
+test catalog::tests::early_exit_saves_project_effects_and_cache_hits_register_first ... ok
+test effect::tests::frame_memory_for_many_layers_is_given_back ... ok
+test effect::tests::the_same_image_at_other_times_is_known ... FAILED
+test effect::tests::the_warm_up_ramp_is_opaque_black_to_white ... ok
+test effect::tests::there_is_room_for_as_many_runners_as_the_memory_allows ... ok
+test effect::tests::time_is_counted_as_in_ae ... ok
+test gpu_frame::tests::frames_have_ae_s_rows ... FAILED
+test input_reuse::tests::an_input_the_plug_in_wrote_is_written_again ... ok
+test input_reuse::tests::the_same_input_is_written_once ... ok
+test catalog::tests::searching_again_touches_only_what_changed ... ok
+thread 'effect::tests::a_frame_the_plugin_could_not_render_is_reported' (16682) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+No wgpu backend feature that is implemented for the target platform was enabled. See `wgpu::Instance::enabled_backend_features()` for more information.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+thread 'effect::tests::baes_own_effect_comes_back_when_the_plugin_fails' (16694) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+No wgpu backend feature that is implemented for the target platform was enabled. See `wgpu::Instance::enabled_backend_features()` for more information.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+thread 'effect::tests::the_same_image_at_other_times_is_known' (16847) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+No wgpu backend feature that is implemented for the target platform was enabled. See `wgpu::Instance::enabled_backend_features()` for more information.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+thread 'gpu_frame::tests::frames_have_ae_s_rows' (16854) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+No wgpu backend feature that is implemented for the target platform was enabled. See `wgpu::Instance::enabled_backend_features()` for more information.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+test result: FAILED. 78 passed; 4 failed; 4 ignored; 0 measured; 0 filtered out; finished in 1.58s
+
+error: test failed, to rerun pass `-p bae-aex --lib`
+     Running unittests src/lib.rs (target/debug/build/bae-aex-host/6484491dcdd5f95b/out/bae_aex_host-6484491dcdd5f95b)
+
+running 94 tests
+test ipc::tests::a_frame_nobody_wants_is_given_up_after_the_first_seconds ... FAILED
+test ipc::tests::a_runner_that_exits_is_a_crash ... ok
+test ipc::tests::a_runner_s_error_output_is_read_as_it_comes ... ok
+test ipc::tests::a_hang_is_told_from_a_crash ... ok
+thread 'ipc::tests::a_frame_nobody_wants_is_given_up_after_the_first_seconds' (17278) panicked at crates/bae-aex-host/src/ipc.rs:3296:47:
+called `Result::unwrap()` on an `Err` value: Start("/tmp/bae-aex-host-17253/unwanted: Text file busy (os error 26)")
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+test result: FAILED. 92 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.16s
+
+error: test failed, to rerun pass `-p bae-aex-host --lib`
+error: 2 targets failed:
+    `-p bae-aex --lib`
+    `-p bae-aex-host --lib`
+ok 143s  -p bae-media --features bae-gpu/vulkan -- --skip he_aac --skip a_jump_reads_the_same_sound --skip parametric_stereo_has_both_channels: 248 passed, 0 failed, 15 ignored
+ok 23s  -p bae-platform: 53 passed, 0 failed, 0 ignored
+linux: done, 10 minutes, 06:56 UTC

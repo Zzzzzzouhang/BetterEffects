@@ -1,0 +1,90 @@
+2026-12-29 06:46:53 [train] PAUSE: dev aaaaaaa 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] dev ccccccc: full / macOS arm64 was cancelled; reran job 0
+2026-12-29 06:46:53 [train] dev ccccccc: full / Windows x64 was cancelled; reran job 1
+2026-12-29 06:46:53 [train] merge-train 自动恢复：dev bbbbbbb 的全量 CI 全绿（暂停原因是 dev aaaaaaa 红了）
+2026-12-29 06:46:53 [train] PAUSE: dev ddddddd 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] dev ccccccc: full / macOS arm64 was cancelled; reran job 0
+2026-12-29 06:46:53 [train] dev ccccccc: full / Windows x64 was cancelled; reran job 1
+.2026-12-29 06:46:53 [train] PAUSE: dev aaaaaaa 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] merge-train 自动恢复：dev bbbbbbb 的全量 CI 全绿（暂停原因是 dev aaaaaaa 红了）
+2026-12-29 06:46:53 [train] DRY-RUN would: auto-resume the queue and notify ['0c733f19']
+.2026-12-29 06:46:53 [train] PAUSE: dev aaaaaaa 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] dev ccccccc: full / Windows x64 was cancelled; reran job 1
+2026-12-29 06:46:53 [train] merge-train 自动恢复：dev bbbbbbb 的全量 CI 全绿（暂停原因是 dev aaaaaaa 红了）
+2026-12-29 06:46:53 [train] PAUSE: dev ddddddd 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] dev ccccccc: full / Windows x64 was cancelled; reran job 1
+.2026-12-29 06:46:53 [train] paused: 手动暂停 12-29 06:46：等 #123
+.2026-12-29 06:46:53 [train] PAUSE: dev aaaaaaa 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] paused: 手动暂停 12-29 06:46：人为暂停
+.2026-12-29 06:46:53 [train] PAUSE: dev aaaaaaa 的 CI 红了：full / macOS arm64=failure, full / Windows x64=failure
+2026-12-29 06:46:53 [train] merge-train 自动恢复：dev bbbbbbb 的全量 CI 全绿（暂停原因是 dev aaaaaaa 红了）
+..2026-12-29 06:46:53 [train] #7 full / macOS arm64 was cancelled on h1; reran job 101 (1/2)
+..2026-12-29 06:46:53 [train] #7 new → wait-ci: x
+.2026-12-29 06:46:53 [train] #7 full / macOS arm64 got no runner on h1 (GitHub capacity); reran job 201, not counted
+2026-12-29 06:46:53 [train] #7 full / macOS arm64 got no runner on h1 (GitHub capacity); reran job 202, not counted
+2026-12-29 06:46:53 [train] #7 full / macOS arm64 got no runner on h1 (GitHub capacity); reran job 203, not counted
+2026-12-29 06:46:53 [train] #7 full / macOS arm64 was cancelled on h1; reran job 204 (1/2)
+.2026-12-29 06:46:53 [train] #7 h1 → wait-ci: 等 CI
+.2026-12-29 06:46:53 [train] #7 rerun of full / macOS arm64 (job 101) not possible yet: busy
+2026-12-29 06:46:53 [train] #7 full / macOS arm64 was cancelled on h1; reran job 101 (1/2)
+....2026-12-29 06:46:53 [train] #7 nudge: required checks missing on d06ff0b; pushed an empty commit
+...2026-12-29 06:46:53 [train] scratch dir /tmp/mt-test-t64_m0t3/work is not a worktree of /tmp/mt-test-t64_m0t3/repo; recreating it
+....2026-12-29 06:46:53 [train] #2 (behind #1) h2 → merge: ok
+2026-12-29 06:46:53 [train] #2 已就绪，但和队首 #1 改了同样的文件或有依赖的 crate，不插队：crate 有依赖：fx 依赖 render
+2026-12-29 06:46:53 [train] #3 (behind #1) h3 → merge: ok
+2026-12-29 06:46:53 [train] #1 has waited 40 min at the front; merging ready #3 ahead of it
+...2026-12-29 06:46:53 [train] #2 (behind #1) h2 → merge: ok
+2026-12-29 06:46:53 [train] #1 has waited 40 min at the front; merging ready #2 ahead of it
+....2026-12-29 06:46:53 [train] dev ddddddd: full / macOS arm64 was cancelled; reran job 900
+2026-12-29 06:46:53 [train] dev ddddddd: full / macOS arm64 was cancelled; reran job 901
+..2026-12-29 06:46:53 [train] dev ddddddd: rerun of full / macOS arm64 (job 900) not possible yet: run in progress
+2026-12-29 06:46:53 [train] dev ddddddd: full / macOS arm64 was cancelled; reran job 900
+....2026-12-29 06:46:53 [train] #2 labelled merge-ready by colleague, not a leader: label removed
+....2026-12-29 06:46:54 [orca] orca worktree ps on MacMiniM4 failed: orca worktree ps timed out after 60s
+....2026-12-29 06:46:54 [train] #2 (behind #1) h2 → update: overlap
+2026-12-29 06:46:54 [train] #2 (behind #1) pre-updated; its CI runs while the head waits
+2026-12-29 06:46:54 [train] #3 (behind #1) h3 → update: overlap
+.2026-12-29 06:46:54 [train] #7 h1 → ci-failed: CI 没过
+2026-12-29 06:46:54 [train] FAIL #7: CI 没过
+..2026-12-29 06:46:54 [train] #7 h1 → merge: ok
+2026-12-29 06:46:54 [train] DRY-RUN would: gh pr merge 7 --merge --match-head-commit h1  (t)
+..2026-12-29 06:46:54 [train] #7 h1 → merge: ok
+2026-12-29 06:46:54 [train] MERGED #7 t → dev abc1234
+.2026-12-29 06:46:54 [train] #7 h1 → update: overlap a.rs
+2026-12-29 06:46:54 [train] #7 update-branch done; waiting for CI on the new head
+.2026-12-29 06:46:54 [train] #7 h1 → wait-mergeable: UNKNOWN
+.......2026-12-29 06:46:55 [train] RED: dev bbbbbbb 的全量 CI 失败（最近一次跑完的）：u2
+..2026-12-29 06:46:55 [train] #2 (behind #1) f7c905e → merge: ok
+2026-12-29 06:46:55 [train] #2 已就绪，但和队首 #1 改了同样的文件或有依赖的 crate，不插队：crates/fx/lib.rs
+2026-12-29 06:46:55 [train] #3 (behind #1) 07e1df9 → merge: ok
+2026-12-29 06:46:55 [train] #1 has waited 45 min at the front; merging ready #3 ahead of it
+2026-12-29 06:46:55 [train] #2 (behind #1) f7c905e → merge: ok
+2026-12-29 06:46:55 [train] #2 已就绪，但和队首 #1 改了同样的文件或有依赖的 crate，不插队：crates/fx/lib.rs
+2026-12-29 06:46:55 [train] #4 (behind #1) bf3da22 → merge: ok
+2026-12-29 06:46:55 [train] #1 has waited 45 min at the front; merging ready #4 ahead of it
+2026-12-29 06:46:55 [train] #2 (behind #1) f7c905e → merge: ok
+2026-12-29 06:46:55 [train] #2 已就绪，但和队首 #1 改了同样的文件或有依赖的 crate，不插队：crates/fx/lib.rs
+...2026-12-29 06:46:55 [train] #274 67ca782 → wait-ci: 等 CI
+2026-12-29 06:46:55 [train] #274 67ca782 → wait-ci: 等 CI
+2026-12-29 06:46:55 [train] #274 67ca782 → wait-ci: 等 CI
+2026-12-29 06:46:55 [train] #274 67ca782 → wait-ci: 等 CI
+2026-12-29 06:46:55 [train] #274 67ca782 → wait-ci: 等 CI
+2026-12-29 06:46:55 [train] #274 67ca782 → wait-ci: 等 CI
+.2026-12-29 06:46:55 [train] #7 h1 → wait-ci: 等 CI
+2026-12-29 06:46:55 [train] #7 h1 → wait-ci: 等 CI
+.2026-12-29 06:46:55 [train] #2 (behind #1) h2 → merge: ok
+2026-12-29 06:47:01 [train] #2 已就绪，但和队首 #1 改了同样的文件或有依赖的 crate，不插队：?（git merge-base origin/dev h1 failed (128): fatal: Not a valid object name h1）
+2026-12-29 06:47:01 [train] #3 (behind #1) h3 → merge: ok
+2026-12-29 06:47:01 [train] #3 已就绪，但和队首 #1 改了同样的文件或有依赖的 crate，不插队：?（git merge-base origin/dev h1 failed (128): fatal: Not a valid object name h1）
+2026-12-29 06:47:01 [train] #2 (behind #1) h2 → update: overlap
+2026-12-29 06:47:01 [train] #3 (behind #1) h3 → update: overlap
+.2026-12-29 06:47:02 [train] #7 nudge: required checks missing on 60af31a; ran update-branch
+.2026-12-29 06:47:02 [train] #7 nudge: required checks missing on 60af31a; pushed an empty commit
+..2026-12-29 06:47:02 [train] #2 (behind #1) h2 → wait-ci: y
+2026-12-29 06:47:02 [train] #3 (behind #1) h3 → merge: ok
+2026-12-29 06:47:02 [train] #1 has waited 31 min at the front; merging ready #3 ahead of it
+.
+----------------------------------------------------------------------
+Ran 70 tests in 9.778s
+
+OK
