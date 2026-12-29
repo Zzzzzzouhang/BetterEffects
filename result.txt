@@ -1,0 +1,8 @@
+linux: of de9c3360ad3fc13b746b075fc7fb4beb4d8d2523 (tmp: train 6 of next/0.2.7), 09:16 UTC
+ok fmt
+ok tools/ci: Ran 25 tests in 0.057s
+ok tools/git: Ran 8 tests in 1.142s
+ok tools/merge-train: Ran 70 tests in 8.414s
+ok tools/progress-web: Ran 15 tests in 5.771s
+ok 179s clippy
+linux: done, 3 minutes, 09:20 UTC
