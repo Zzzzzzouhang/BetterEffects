@@ -1,0 +1,31 @@
+name: tmp mac app
+on: { push: { branches: ['tmp/vc-mac'] } }
+permissions: { contents: read }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0, CARGO_PROFILE_RELEASE_LTO: 'off', CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 16, CARGO_PROFILE_RELEASE_DEBUG: 'false' }
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: rustup toolchain install || rustup show
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: tmp-vc-mac, cache-on-failure: true }
+      - run: |
+          set -o pipefail; git config user.name tmp; git config user.email tmp@example.com
+          git fetch -q origin next/0.2.7 ui/audio-levels-as-ae ui/number-units-as-ae expr/effect-layer-parameters render/text-as-the-shutter-opens ui/one-moment-in-all-comps
+          build() { cargo build --locked --release -p bae $2 2>&1 | tail -3 && ls -l target/release/bae | awk -v n="$1" '{print "SIZE", n, $5}'; }
+          git checkout -q --force origin/next/0.2.7; build before
+          add() { git merge -q --no-edit -X ours origin/$1; git log --oneline -1 origin/$1; }
+          add ui/audio-levels-as-ae; build levels; add ui/number-units-as-ae; build units; add expr/effect-layer-parameters; add render/text-as-the-shutter-opens; build four "-p bae-aex-runner"
+          mkdir out && cp target/release/bae target/release/bae-aex-runner out/ && tar czf bae-mac.tgz -C out .
+      - uses: actions/upload-artifact@v4
+        with: { name: bae-mac, path: bae-mac.tgz, retention-days: 2 }
+      - run: |
+          set -o pipefail; git config user.name tmp; git config user.email tmp@example.com; git fetch -q origin ui/one-moment-in-all-comps
+          git merge -q --no-edit -X ours origin/ui/one-moment-in-all-comps; git log --oneline -1 origin/ui/one-moment-in-all-comps
+          cargo build --locked --release -p bae 2>&1 | tail -15; ls -l target/release/bae | awk '{print "SIZE nested", $5}'
+          cp target/release/bae out/ && tar czf bae-all.tgz -C out .
+      - uses: actions/upload-artifact@v4
+        with: { name: bae-all, path: bae-all.tgz, retention-days: 2 }
