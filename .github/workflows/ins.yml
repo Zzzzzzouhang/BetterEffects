@@ -1,0 +1,23 @@
+name: tmp sound walk
+on: { push: { branches: ['tmp/sf-ins-old'] } }
+permissions: { contents: write, actions: read }
+jobs:
+  walk:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: '${{ github.token }}', PYTHONUTF8: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          case "v0.2.6" in v*) gh release download "v0.2.6" -p "BAE-0.2.6-x86_64-windows.zip" -D prog ;; *) gh run download "v0.2.6" -n "BAE-0.2.6-x86_64-windows.zip" -D prog ;; esac
+          cd prog; for z in *.zip; do [ -e "$z" ] && /c/Windows/System32/tar.exe -xf "$z"; done; find . -iname 'bae.exe'
+      - run: |
+          pwsh -c 'Set-DisplayResolution -Width 1920 -Height 1080 -Force; Install-Module AudioDeviceCmdlets -Force -Scope CurrentUser' | tr -d '\0'; pip install --quiet pillow comtypes numpy sounddevice
+          mkdir -p out; python .github/insertwalk.py "$(find prog -iname bae.exe | head -1)" out/walk > out/said.txt 2>&1; cat out/said.txt
+      - if: always()
+        run: |
+          mkdir -p push; cp out/said.txt push/; cp out/walk/*.png push/ 2>/dev/null; cd push; git init -q -b out; git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'; git add -A; git commit -qm out
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY" out:refs/heads/tmp/sf-ins-old-out
