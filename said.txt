@@ -1,0 +1,17 @@
+window -8 -8 1928 1040 in front: True
+{"changed":["/comps","/comps/New","/comps/New/layers","/comps/New/layers/Solid","/assets","/assets/solids","/assets/soli
+{"changed":[],"ok":true,"output":{"name":"script","result":"New"},"sublayers":[]
+prepared after 30 s
+window -8 -8 1928 1040 in front: True
+== NumLock wanted True is True
+Ctrl+Insert as the key itself numlock True: nothing comes
+Ctrl+Insert with the pad's scan code numlock True: a window comes: 'Output Movie To'
+Ctrl+Insert without a scan code numlock True: a window comes: 'Output Movie To'
+Ctrl+Numpad 0 numlock True: a window comes: 'Output Movie To'
+Ctrl+C numlock True: nothing comes
+== NumLock wanted False is False
+Ctrl+Insert as the key itself numlock False: nothing comes
+Ctrl+Insert with the pad's scan code numlock False: a window comes: 'Output Movie To'
+Ctrl+Insert without a scan code numlock False: a window comes: 'Output Movie To'
+Ctrl+Numpad 0 numlock False: a window comes: 'Output Movie To'
+Ctrl+C numlock False: nothing comes
