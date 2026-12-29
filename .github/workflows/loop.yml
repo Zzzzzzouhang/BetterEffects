@@ -1,0 +1,34 @@
+name: tmp small fixes linux loop
+on: { push: { branches: ['tmp/sf-loop-lin'] } }
+permissions: { contents: write }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 1, CARGO_PROFILE_TEST_DEBUG: line-tables-only, CARGO_PROFILE_DEV_DEBUG: line-tables-only }
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: tmp/sf-src, fetch-depth: 1 }
+      - run: rustup toolchain install || rustup show
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: tmp-sf-ubuntu }
+      - run: 'sudo apt-get update -q && sudo apt-get install -yq libasound2-dev libudev-dev pkg-config libwayland-dev libxkbcommon-dev libfontconfig1-dev libfreetype-dev fonts-liberation fonts-noto-cjk mesa-vulkan-drivers >/dev/null'
+      - name: checks what comes to tmp/sf-src
+        run: |
+          last=; begun=$SECONDS; changed=$SECONDS; O="$RUNNER_TEMP/out"
+          while [ $((SECONDS-begun)) -lt 5400 ] && [ $((SECONDS-changed)) -lt 1200 ]; do
+            now=$(git ls-remote origin refs/heads/tmp/sf-src | cut -f1)
+            if [ -n "$now" ] && [ "$now" != "$last" ]; then
+              last=$now
+              git fetch -q --depth 1 origin tmp/sf-out && [ "$(git show FETCH_HEAD:of)" = "$now" ] && continue
+              git fetch -q --depth 1 origin "$now" && git reset -q --hard "$now"
+              rm -rf "$O"; mkdir -p "$O"; echo "$now" > "$O/of"
+              bash .github/sf.sh "$O" > "$O/said.txt" 2>&1 || true
+              [ -f "$O/clippy.txt" ] && { tail -c 60000 "$O/clippy.txt" > "$O/x"; mv "$O/x" "$O/clippy.txt"; } || true
+              (cd "$O" && git init -q -b out && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add -A . && git commit -q -m "of $now" && git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY" out:refs/heads/tmp/sf-out)
+              rm -rf "$O/.git"; tail -5 "$O/said.txt"; echo "done $now after $((SECONDS-changed)) s"; changed=$SECONDS
+            fi
+            sleep 10
+          done
+        env: { TOKEN: '${{ github.token }}' }
