@@ -1,0 +1,307 @@
+prepared after 21 s
+window -8 -8 1928 1040 in front: True
+RESULT ok  Ctrl+O (opens a project) on the welcome page
+comps: ['/Eyes_1', '/Eyes_2']
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window names 222 things:
+    ('System', 0, 0, 22, 22)
+    ('System', 0, 0, 22, 22)
+    ('Minimize', 1779, 0, 1826, 22)
+    ('Restore', 1826, 0, 1872, 22)
+    ('Close', 1872, 0, 1920, 22)
+    ('Application', 0, 23, 1920, 42)
+    ('File', 0, 23, 32, 42)
+    ('Edit', 32, 23, 66, 42)
+    ('Composition', 66, 23, 149, 42)
+    ('Layer', 149, 23, 191, 42)
+    ('Effect', 191, 23, 235, 42)
+    ('Animation', 235, 23, 305, 42)
+    ('View', 305, 23, 344, 42)
+    ('Window', 344, 23, 402, 42)
+    ('Help', 402, 23, 441, 42)
+    ('Single-user editing', 1223, 52, 1344, 74)
+    ('Home', 12, 51, 36, 75)
+    ('Selection Tool', 44, 51, 68, 75)
+    ('Hand Tool', 69, 51, 93, 75)
+    ('Zoom Tool', 94, 51, 118, 75)
+    ('Orbit Around Cursor Tool', 126, 51, 150, 75)
+    ('Pan Under Cursor Tool', 151, 51, 175, 75)
+    ('Dolly Towards Cursor Tool', 176, 51, 200, 75)
+    ('Rotation Tool', 208, 51, 232, 75)
+    ('Pan Behind (Anchor Point) Tool', 233, 51, 257, 75)
+    ('Rectangle Tool', 265, 51, 289, 75)
+    ('Cube Tool', 290, 51, 314, 75)
+    ('Pen Tool', 315, 51, 339, 75)
+    ('Horizontal Type Tool', 340, 51, 364, 75)
+    ('Brush Tool', 372, 51, 396, 75)
+    ('Clone Stamp Tool', 397, 51, 421, 75)
+    ('Eraser Tool', 422, 51, 446, 75)
+    ('Object Matte Tool', 454, 51, 478, 75)
+    ('Puppet Position Pin Tool', 486, 51, 510, 75)
+    ('Local Axis Mode', 555, 51, 579, 75)
+    ('World Axis Mode', 581, 51, 605, 75)
+    ('View Axis Mode', 607, 51, 631, 75)
+    ('Snapping', 645, 54, 715, 72)
+    ('Snap to edges extended beyond layer bounds', 731, 51, 755, 75)
+    ('Snap to features inside collapsed compositions and text layers', 757, 51, 781, 75)
+    ('Default', 1370, 43, 1439, 83)
+    ('Review', 1452, 43, 1520, 83)
+    ('Learn', 1532, 43, 1592, 83)
+    ('Small Screen', 1605, 43, 1702, 83)
+    ('Standard', 1714, 43, 1792, 83)
+    ('Libraries', 1805, 43, 1880, 83)
+    ('Workspace Menu', 1886, 56, 1900, 70)
+    ('Resize Panels · Project / Composition MOUSE', 320, 84, 326, 731)
+    ('Resize Panels · Project / Timeline MOUSE', 0, 729, 1600, 735)
+    ('Resize Panels · Project / Preview', 1598, 84, 1604, 1032)
+    ('Resize Panels · Preview / Properties: No Selection', 1602, 136, 1920, 142)
+    ('Project', 8, 85, 74, 113)
+    ('Project · Close Panel', 1, 92, 10, 102)
+    ('Project · Panel Menu', 57, 88, 71, 106)
+    ('Effect Controls (none)', 86, 85, 226, 113)
+    ('Effect Controls (none) · Close Panel', 78, 92, 88, 102)
+    ('Project · Panel Group', 227, 85, 320, 113)
+    ('Project', 0, 0, 0, 0)
+    ('Search', 34, 225, 303, 245)
+    ('Project Columns · Name', 17, 256, 120, 276)
+    ('Project Columns · Label', 120, 256, 143, 276)
+    ('Project Columns · Type', 143, 256, 218, 276)
+    ('Project Columns · Size', 218, 256, 266, 276)
+    ('Project Columns · Frame Rate', 266, 256, 321, 276)
+    ('Column Width · Name', 116, 256, 123, 276)
+    ('Column Width · Label', 139, 256, 146, 276)
+    ('Column Width · Type', 214, 256, 221, 276)
+    ('Column Width · Size', 262, 256, 269, 276)
+    ('Eyes 1', 1, 276, 321, 295)
+    ('Eyes 2', 1, 295, 321, 314)
+    ('Picture', 1, 314, 321, 333)
+    ('solids', 1, 333, 321, 352)
+    ('Green', 1, 352, 321, 371)
+    ('Red', 1, 371, 321, 390)
+    ('Blue', 1, 390, 321, 409)
+    ('Folder', 1, 409, 321, 428)
+    ('MOUSE', 1, 428, 321, 447)
+    ('Project Items', 1, 447, 1036, 682)
+    ('Scroll Project Columns', 1, 673, 321, 683)
+    ('Interpret Footage', 2, 689, 24, 711)
+    ('New Folder', 25, 689, 47, 711)
+    ('New Composition', 49, 689, 71, 711)
+    ('Click to open Project Settings and adjust project render settings.', 72, 689, 94, 711)
+    ('Project Settings', 100, 693, 150, 707)
+    ('Delete', 152, 689, 174, 711)
+    ('Composition MOUSE', 332, 85, 521, 113)
+    ('Composition MOUSE · Close Panel', 333, 92, 343, 102)
+    ('Composition MOUSE · Lock', 370, 91, 381, 102)
+    ('Composition MOUSE · Panel Menu', 504, 88, 518, 106)
+    ('Composition MOUSE · Panel Group', 521, 85, 1598, 113)
+    ('Composition MOUSE', 0, 0, 0, 0)
+    ('Composition', 325, 149, 1599, 703)
+    ('Composition Navigator: MOUSE', 345, 117, 413, 141)
+    ('Magnification', 350, 707, 403, 726)
+    ('(100%)', 405, 707, 423, 726)
+    ('(Full)', 429, 708, 521, 725)
+    ('Fast Previews', 534, 707, 554, 727)
+    ('Toggle Transparency Grid', 558, 707, 578, 727)
+    ('Toggle Mask and Shape Path Visibility', 582, 707, 602, 727)
+    ('Region of Interest', 606, 707, 626, 727)
+    ('Choose grid and guide options', 630, 707, 650, 727)
+    ('Show Channel and Color Management Settings', 661, 707, 681, 727)
+    ('Reset Exposure', 685, 707, 705, 727)
+    ('Adjust Exposure', 709, 708, 734, 726)
+    ('Take Snapshot', 745, 707, 765, 727)
+    ('Show Snapshot', 769, 707, 789, 727)
+    ('Preview Time (Click to change Current Time)', 800, 707, 870, 726)
+    ('Timeline Eyes 1', 8, 734, 104, 762)
+    ('Timeline Eyes 1 · Close', 9, 741, 19, 751)
+    ('Timeline MOUSE', 116, 734, 219, 762)
+    ('Timeline MOUSE · Close', 118, 741, 128, 751)
+    ('Timeline MOUSE · Panel Menu', 203, 737, 217, 755)
+    ('Timeline MOUSE · Panel Group', 220, 734, 1598, 762)
+    ('Timeline MOUSE', 0, 0, 0, 0)
+    ('Timeline Layer Pane Width', 536, 762, 540, 1031)
+    ('Current Time', 14, 762, 98, 793)
+    ('Search', 128, 766, 369, 786)
+    ('Graph Editor', 504, 765, 524, 785)
+    ('Composition Mini-Flowchart', 408, 765, 428, 785)
+    ('Enable Motion Blur', 480, 765, 500, 785)
+    ('Enable Frame Blending', 456, 765, 476, 785)
+    ('Hide Shy Layers', 432, 765, 452, 785)
+    ('Draft 3D', 384, 765, 404, 785)
+    ('Timeline Columns', 1, 794, 536, 813)
+    ('Column Width · A/V Features', 66, 794, 72, 813)
+    ('Column Width · Label', 98, 794, 104, 813)
+    ('Column Width · #', 131, 794, 137, 813)
+    ('Column Width · Source Name', 264, 794, 270, 813)
+    ('Column Width · Switches', 401, 794, 407, 813)
+    ('Column Width · Parent & Link', 518, 794, 524, 813)
+    ('Time Navigator', 540, 763, 1579, 773)
+    ('Time Ruler', 538, 773, 1581, 808)
+    ('Work Area', 552, 791, 1567, 810)
+    ('Work Area Start', 540, 791, 552, 810)
+    ('Work Area End', 1567, 791, 1579, 810)
+    ('Comp Marker Bin', 1581, 793, 1599, 808)
+    ('Timeline Layer List', 1, 813, 533, 1012)
+    ('Time Graph', 538, 813, 1581, 1012)
+    ('Layer 1 “Blue” · Video', 6, 813, 21, 830)
+    ('Layer 1 “Blue” · Solo', 36, 813, 51, 830)
+    ('Layer 1 “Blue” · Lock', 51, 813, 66, 830)
+    ('Layer 1 “Blue” · Label', 84, 813, 101, 830)
+    ('Layer 1 “Blue” · Expand', 69, 813, 84, 830)
+    ('Layer 1 “Blue”', 136, 813, 265, 830)
+    ('Layer 1 “Blue” · Shy', 269, 813, 284, 830)
+    ('Layer 1 “Blue” · Collapse Transformations', 284, 813, 299, 830)
+    ('Layer 1 “Blue” · Motion Blur', 344, 813, 359, 830)
+    ('Layer 1 “Blue” · Adjustment Layer', 359, 813, 374, 830)
+    ('Layer 1 “Blue” · 3D Layer', 374, 813, 389, 830)
+    ('Layer 1 “Blue” · Quality and Sampling · Best', 299, 813, 314, 830)
+    ('Layer 1 “Blue” · Parent Pick Whip', 408, 813, 428, 830)
+    ('Layer 1 “Blue” · Parent & Link', 428, 814, 517, 832)
+    ('Layer 2 “Words” · Video', 6, 830, 21, 847)
+    ('Layer 2 “Words” · Solo', 36, 830, 51, 847)
+    ('Layer 2 “Words” · Lock', 51, 830, 66, 847)
+    ('Layer 2 “Words” · Label', 84, 830, 101, 847)
+    ('Layer 2 “Words” · Expand', 69, 830, 84, 847)
+    ('Layer 2 “Words”', 136, 830, 265, 847)
+    ('Layer 2 “Words” · Shy', 269, 830, 284, 847)
+    ('Layer 2 “Words” · Collapse Transformations', 284, 830, 299, 847)
+    ('Layer 2 “Words” · Motion Blur', 344, 830, 359, 847)
+    ('Layer 2 “Words” · Adjustment Layer', 359, 830, 374, 847)
+    ('Layer 2 “Words” · 3D Layer', 374, 830, 389, 847)
+    ('Layer 2 “Words” · Quality and Sampling · Best', 299, 830, 314, 847)
+    ('Layer 2 “Words” · Parent Pick Whip', 408, 830, 428, 847)
+    ('Layer 2 “Words” · Parent & Link', 428, 831, 517, 849)
+    ('Layer 3 “Red” · Video', 6, 847, 21, 864)
+    ('Layer 3 “Red” · Solo', 36, 847, 51, 864)
+    ('Layer 3 “Red” · Lock', 51, 847, 66, 864)
+    ('Layer 3 “Red” · Label', 84, 847, 101, 864)
+    ('Layer 3 “Red” · Expand', 69, 847, 84, 864)
+    ('Layer 3 “Red”', 136, 847, 265, 864)
+    ('Layer 3 “Red” · Shy', 269, 847, 284, 864)
+    ('Layer 3 “Red” · Collapse Transformations', 284, 847, 299, 864)
+    ('Layer 3 “Red” · Motion Blur', 344, 847, 359, 864)
+    ('Layer 3 “Red” · Adjustment Layer', 359, 847, 374, 864)
+    ('Layer 3 “Red” · 3D Layer', 374, 847, 389, 864)
+    ('Layer 3 “Red” · Effects', 314, 847, 329, 864)
+    ('Layer 3 “Red” · Quality and Sampling · Best', 299, 847, 314, 864)
+    ('Layer 3 “Red” · Parent Pick Whip', 408, 847, 428, 864)
+    ('Layer 3 “Red” · Parent & Link', 428, 848, 517, 866)
+    ('Layer 4 “Green” · Video', 6, 864, 21, 881)
+    ('Layer 4 “Green” · Solo', 36, 864, 51, 881)
+    ('Layer 4 “Green” · Lock', 51, 864, 66, 881)
+    ('Layer 4 “Green” · Label', 84, 864, 101, 881)
+    ('Layer 4 “Green” · Expand', 69, 864, 84, 881)
+    ('Layer 4 “Green”', 136, 864, 265, 881)
+    ('Layer 4 “Green” · Shy', 269, 864, 284, 881)
+    ('Layer 4 “Green” · Collapse Transformations', 284, 864, 299, 881)
+    ('Layer 4 “Green” · Motion Blur', 344, 864, 359, 881)
+    ('Layer 4 “Green” · Adjustment Layer', 359, 864, 374, 881)
+    ('Layer 4 “Green” · 3D Layer', 374, 864, 389, 881)
+    ('Layer 4 “Green” · Quality and Sampling · Best', 299, 864, 314, 881)
+    ('Layer 4 “Green” · Parent Pick Whip', 408, 864, 428, 881)
+    ('Layer 4 “Green” · Parent & Link', 428, 865, 517, 883)
+    ('Layer 1 “Blue” · Duration Bar', 645, 813, 1318, 829)
+    ('Layer 2 “Words” · Duration Bar', 543, 830, 1576, 846)
+    ('Layer 3 “Red” · Duration Bar', 543, 847, 1576, 863)
+    ('Layer 4 “Green” · Duration Bar', 543, 864, 1576, 880)
+    ('Expand or Collapse the Layer Switches pane', 7, 1014, 22, 1029)
+    ('Expand or Collapse the Transfer Controls pane', 26, 1014, 41, 1029)
+    ('Expand or Collapse the In/Out/Duration/Stretch panes', 45, 1014, 60, 1029)
+    ('Expand or Collapse the Render Time pane', 64, 1014, 79, 1029)
+    ('Toggle Switches / Modes', 271, 1013, 397, 1029)
+    ('Zoom', 557, 1014, 618, 1028)
+    ('Preview', 1610, 85, 1680, 113)
+    ('Preview · Close Panel', 1603, 92, 1612, 102)
+    ('Preview · Panel Menu', 1663, 88, 1677, 106)
+    ('Preview · Panel Group', 1680, 85, 1918, 113)
+    ('Preview', 0, 0, 0, 0)
+    ('First Frame', 1644, 113, 1662, 131)
+    ('Previous Frame', 1668, 113, 1686, 131)
+    ('Play/Stop', 1692, 113, 1710, 131)
+    ('Next Frame', 1716, 113, 1734, 131)
+    ('Last Frame', 1740, 113, 1758, 131)
+    ('Properties: No Selection', 1603, 141, 1919, 169)
+    ('Properties: No Selection · Panel Menu', 1884, 145, 1900, 161)
+    ('Properties: No Selection', 0, 0, 0, 0)
+    ('Resize Panels · Properties: No Selection', 1603, 186, 1901, 192)
+    ('Align', 1603, 189, 1919, 213)
+    ('Audio', 1603, 215, 1919, 239)
+    ('Effects & Presets', 1603, 241, 1919, 265)
+the window follows after [0.15, 0.13, 0.14] s
+BAE project: (unsaved)
+You: agent paste-keys, permission any-layer; you edit as the user: edits go to their edit target root and onto their undo stack (no proposal layer)
+Layer stack (strongest first): root [84 specs]
+Times: comps in comp frames; layer keyframes in layer frames (f = frame).
+
+Eyes_1 (Comp) "Eyes 1" 200x100 24fps 1s (24 frames) | ae_id: 1 @root; bg_color: rgba[0,0,0,1] @root; display_start_time: f0 @root; drop_frame: false @root; duration: f24 @root; frame_blending: false @root; frame_rate: 24fps @root; height: 100 @root; hide_shy_layers: false @root; label: 15 @root; motion_blur: false @root; motion_blur_adaptive_limit: 128 @root; motion_blur_samples: 16 @root; pixel_aspect: 1 @root; preserve_frame_rate: false @root; preserve_resolution: false @root; resolution: [1,1] @root; shutter_angle: 180 @root; shutter_phase: 0 @root; width: 200 @root; work_area_duration: f24 @root; work_area_start: f0 @root
+  layers (?)
+    Hello (Layer text) | ae_id: 14 @root; collapse_transformation: true @root; in_point: f0 @root; label: 1 @root; out_point: f24 @root; start_time: f0 @root; text:source: "Hello" @root; transform:position: [100,50,0] @root
+      animators (?)
+        动画制作工具_1 (TextAnimator) "动画制作工具 1" | animator:opacity: 50 @root; enabled: true @root; match_name: "ADBE Text Animator" @root
+          范围选择器_1 (TextSelector) "范围选择器 1" | enabled: true @root; match_name: "ADBE Text Selector" @root
+          摆动选择器_1 (TextSelector) "摆动选择器 1" | enabled: false @root; match_name: "ADBE Text Wiggly Selector" @root; selector_type: wiggly @root
+          表达式选择器_1 (TextSelector) "表达式选择器 1" | enabled: true @root; match_name: "ADBE Text Expressible Selector" @root; selector_type: expression @root
+        动画制作工具_2 (TextAnimator) "动画制作工具 2" | enabled: false @root; match_name: "ADBE Text Animator" @root
+    形状图层_1 (Layer shape) "形状图层 1" | ae_id: 13 @root; collapse_transformation: true @root; in_point: f0 @root; label: 8 @root; out_point: f24 @root; start_time: f0 @root; transform:position: [100,50,0] @root
+      contents (?)
+        组_1 (ShapeGroup) "组 1" | enabled: true @root; match_name: "ADBE Vector Group" @root
+          contents (?)
+            矩形路径_1 (Rect) "矩形路径 1" | enabled: true @root; match_name: "ADBE Vector Shape - Rect" @root
+            椭圆路径_1 (Ellipse) "椭圆路径 1" | enabled: false @root; match_name: "ADBE Vector Shape - Ellipse" @root
+            多边星形路径_1 (Star) "多边星形路径 1" | enabled: true @root; match_name: "ADBE Vector Shape - Star" @root
+            路径_1 (Path) "路径 1" | enabled: false @root; match_name: "ADBE Vector Shape - Group" @root; path: path(0 pts) @root
+            填充_1 (Fill) "填充 1" | enabled: true @root; match_name: "ADBE Vector Graphic - Fill" @root
+            描边_1 (Stroke) "描边 1" | enabled: false @root; match_name: "ADBE Vector Graphic - Stroke" @root
+            渐变填充_1 (GradientFill) "渐变填充 1" | enabled: true @root; match_name: "ADBE Vector Graphic - G-Fill" @root
+            渐变描边_1 (GradientStroke) "渐变描边 1" | enabled: false @root; match_name: "ADBE Vector Graphic - G-Stroke" @root
+            合并路径_1 (ShapeOperator) "合并路径 1" | enabled: true @root; match_name: "ADBE Vector Filter - Merge" @root; operator: merge @root
+            位移路径_1 (ShapeOperator) "位移路径 1" | enabled: false @root; match_name: "ADBE Vector Filter - Offset" @root; operator: offset @root
+            收缩和膨胀_1 (ShapeOperator) "收缩和膨胀 1" | enabled: true @root; match_name: "ADBE Vector Filter - PB" @root; operator: pucker_bloat @root
+            中继器_1 (ShapeOperator) "中继器 1" | enabled: false @root; match_name: "ADBE Vector Filter - Repeater" @root; operator: repeater @root
+            圆角_1 (ShapeOperator) "圆角 1" | enabled: true @root; match_name: "ADBE Vector Filter - RC" @root; operator: round_corners @root
+            修剪路径_1 (ShapeOperator) "修剪路径 1" | enabled: false @root; match_name: "ADBE Vector Filter - Trim" @root; operator: trim @root
+            扭转_1 (ShapeOperator) "扭转 1" | enabled: true @root; match_name: "ADBE Vector Filter - Twist" @root; operator: twist @root
+            摆动路径_1 (ShapeOperator) "摆动路径 1" | enabled: false @root; match_name: "ADBE Vector Filter - Roughen" @root; operator: wiggle_paths @root
+            摆动变换_1 (ShapeOperator) "摆动变换 1" | enabled: true @root; match_name: "ADBE Vector Filter - Wiggler" @root; operator: wiggle_transform @root
+            锯齿_1 (ShapeOperator) "锯齿 1" | enabled: false @root; match_name: "ADBE Vector Filter - Zigzag" @root; operator: zig_zag @root
+        组_2 (ShapeGroup) "组 2" | enabled: false @root; match_name: "ADBE Vector Group" @root
+Eyes_2 (Comp) "Eyes 2" 200x100 24fps 1s (24 frames) | ae_id: 15 @root; bg_color: rgba[0,0,0,1] @root; display_start_time: f0 @root; drop_frame: false @root; duration: f24 @root; frame_blending: false @root; frame_rate: 24fps @root; height: 100 @root; hide_shy_layers: false @root; label: 15 @root; motion_blur: false @root; motion_blur_adaptive_limit: 128 @root; motion_blur_samples: 16 @root; pixel_aspect: 1 @root; preserve_frame_rate: false @root; pr
+RESULT ok  project | an item dragged into the timeline | After Effects: a new layer where it is dropped | 1 undo | 8 s | project: ['-Layer stack (strongest first): root [84 specs]', '+Layer stack (strongest first): root [85 specs]', '+Picture (Layer footage) | ae_id: 40 @root; label: 3 @root; source: ->/assets/picture_png @root; transform:anchor_point: [60,45,0] @root; transform:position: [200,150,0] @root', '-{"changed":[],"ok":true,"output":{"name":"script","result":"\\nitem Eyes 1 in Root\\nitem Eyes 2 in Root\\nitem Picture in Root\\nitem solids in Root\\nitem Green in solids\\nitem Red in solids\\nitem Blue in solids\\nitem Folder in Root\\nitem MOUSE in Root\\norder 1 Blue parent -\\norder 2 Words parent -\\norder 3 Red parent -\\norder 4 Green parent -\\nwork area 0.00 to 4.00\\ncomp markers 0"},"sublay
+RESULT ok  project | a file dragged from the Explorer into the timeline | After Effects: an item and a layer | 1 undo | 15 s | project: ['-Layer stack (strongest first): root [84 specs]', '+Layer stack (strongest first): root [86 specs]', '+dropped_png (Asset) "dropped.png" | ae_id: 40 @root; file:mtime: 1798531557490 @root; file:original: "local:a08e7ada2d9e99aa/dropped.png" @root; file:size: 183 @root; has_audio: false @root; has_video: true @root; height: 64 @root; label: 5 @root; pixel_aspect: 1 @root; width: 64 @root', '+dropped_png (Layer footage) "dropped.png" | ae_id: 41 @root; label: 5 @root; source: ->/assets/dropped_png @root; transform:anchor_point: [32,32,0] @root; transform:position: [200,150,0] @root', '-{"changed":[],"ok":true,"output":{"name":"script","result":"\\nitem Eyes 1 in Root\\nitem Eyes 2 i
+RESULT ok  timeline | a layer's bar dragged | After Effects: the layer is later | 1 undo | 7 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f16 @root; label: 1 @root; out_point: f81 @root; source: ->/assets/solids/Blue @root; start_time: f6 @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root']; selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"laye
+RESULT ok  timeline | a layer's start dragged | After Effects: it starts later, its end stays | 1 undo | 7 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f17 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root']; selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/lay
+RESULT ok  timeline | a layer's end dragged | After Effects: it ends sooner | 1 undo | 7 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f68 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root']; selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/lay
+RESULT ok  timeline | the end of one of the layers in a frame dragged | After Effects: all of them end sooner | 1 undo | 16 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '-Words (Layer text) | ae_id: 37 @root; label: 1 @root; text:source: "Words" @root; transform:position: [30,240,0] @root', '-Red (Layer solid) | ae_id: 35 @root; label: 1 @root; out_point: f100 @root; source: ->/assets/solids/Red @root; transform:anchor_point: [50,40,0] @root; transform:position: 2 keys f25..f50 @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f68 @root; source: ->/assets/solids/Blue @root; transform:anchor
+RESULT ok  timeline | a layer dragged above another | After Effects: their order changes | 1 undo | 8 s | project: ['+Green (Layer solid) | ae_id: 32 @root; label: 1 @root; out_point: f100 @root; source: ->/assets/solids/Green @root; transform:anchor_point: [40,30,0] @root; transform:position: [300,230,0] @root', '+masks (Folder)', '+Mask_1 (Mask) "Mask 1" | color: rgba[0.702,0.78,0.702,1] @root; mode: add @root; path: path(4 pts) @root', '-Green (Layer solid) | ae_id: 32 @root; label: 1 @root; out_point: f100 @root; source: ->/assets/solids/Green @root; transform:anchor_point: [40,30,0] @root; transform:position: [300,230,0] @root', '-masks (Folder)', '-Mask_1 (Mask) "Mask 1" | color: rgba[0.702,0.78,0.702,1] @root; mode: add @root; path: path(4 pts) @root']; selection: ['-{"comp":"/comps/MOUSE
+RESULT ok  timeline | a keyframe dragged | After Effects: it is at another time | 1 undo | 9 s | project: ['-Red (Layer solid) | ae_id: 35 @root; label: 1 @root; out_point: f100 @root; source: ->/assets/solids/Red @root; transform:anchor_point: [50,40,0] @root; transform:position: 2 keys f25..f50 @root', '+Red (Layer solid) | ae_id: 35 @root; label: 1 @root; out_point: f100 @root; source: ->/assets/solids/Red @root; transform:anchor_point: [50,40,0] @root; transform:position: 2 keys f31..f50 @root']; selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Red"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[{"attr":"transform:position","frame":3
+RESULT ok  timeline | keyframes in a frame drawn with the mouse | After Effects: both are selected | - | 6 s | selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Red"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[{"attr":"transform:position","frame":25,"prim":"/comps/MOUSE/layers/Red"},{"attr":"transform:position","frame":50,"prim":"/comps/MOUSE/layers/Red"}],"layers":["/comps/MOUSE/layers/Red"],"project_items":["/assets/picture_png"],"properties":[{"attr":"transform:position","prim":"/comps/MOUSE/layers/Red"}],"time_seconds":0.6}']
+RESULT ok  timeline | the start of the work area dragged | After Effects: the work area starts later | 1 undo | 7 s | project: ['-MOUSE (Comp) 400x300 25fps 4s (100 frames) | ae_id: 31 @root; duration: f100 @root; frame_rate: 25fps @root; height: 300 @root; pixel_aspect: 1 @root; shutter_phase: 0 @root; width: 400 @root', '+MOUSE (Comp) 400x300 25fps 4s (100 frames) | ae_id: 31 @root; duration: f100 @root; frame_rate: 25fps @root; height: 300 @root; pixel_aspect: 1 @root; shutter_phase: 0 @root; width: 400 @root; work_area_duration: f88 @root; work_area_start: f12 @root', '-{"changed":[],"ok":true,"output":{"name":"script","result":"\\nitem Eyes 1 in Root\\nitem Eyes 2 in Root\\nitem Picture in Root\\nitem solids in Root\\nitem Green in solids\\nitem Red in solids\\nitem Blue in solids\\nitem Folder in Root
+RESULT ok  timeline | the end of the work area dragged from the end of the comp | After Effects: the work area ends sooner | 1 undo | 8 s | project: ['-MOUSE (Comp) 400x300 25fps 4s (100 frames) | ae_id: 31 @root; duration: f100 @root; frame_rate: 25fps @root; height: 300 @root; pixel_aspect: 1 @root; shutter_phase: 0 @root; width: 400 @root', '+MOUSE (Comp) 400x300 25fps 4s (100 frames) | ae_id: 31 @root; duration: f100 @root; frame_rate: 25fps @root; height: 300 @root; pixel_aspect: 1 @root; shutter_phase: 0 @root; width: 400 @root; work_area_duration: f88 @root; work_area_start: f0 @root', '-{"changed":[],"ok":true,"output":{"name":"script","result":"\\nitem Eyes 1 in Root\\nitem Eyes 2 in Root\\nitem Picture in Root\\nitem solids in Root\\nitem Green in solids\\nitem Red in solids\\nitem Blue in solids\\nitem Folder in Root\
+RESULT ok  timeline | the end of the work area dragged in the middle | After Effects: the work area ends sooner | 1 undo | 9 s | project: ['-MOUSE (Comp) 400x300 25fps 4s (100 frames) | ae_id: 31 @root; duration: f100 @root; frame_rate: 25fps @root; height: 300 @root; pixel_aspect: 1 @root; shutter_phase: 0 @root; width: 400 @root; work_area_duration: f63 @root; work_area_start: f0 @root', '+MOUSE (Comp) 400x300 25fps 4s (100 frames) | ae_id: 31 @root; duration: f100 @root; frame_rate: 25fps @root; height: 300 @root; pixel_aspect: 1 @root; shutter_phase: 0 @root; width: 400 @root; work_area_duration: f51 @root; work_area_start: f0 @root', '-{"changed":[],"ok":true,"output":{"name":"script","result":"\\nitem Eyes 1 in Root\\nitem Eyes 2 in Root\\nitem Picture in Root\\nitem solids in Root\\nitem Green in solids\\nitem 
+RESULT ok  timeline | the time dragged in the ruler | After Effects: the picture of that time | - | 7 s | selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":60,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":2.4}']
+RESULT ok  timeline | a stopwatch clicked | After Effects: a keyframe at this time | 1 undo | 9 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root; transform:scale: 1 key f15..f15 @root']
+the comp: [862.0, 356.0, 1.0]
+not as before after 1 times Ctrl+Z: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root; transform:rotation: expr "transform.rotation" @root']
+RESULT ok  timeline | a stopwatch clicked with Alt, an expression typed | After Effects: the expression drives it | 2 undo | 19 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root; transform:rotation: expr "time*45" @root']; selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Blue"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE
+RESULT ok  timeline | an eye clicked | After Effects: the layer is off | 1 undo | 5 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; enabled: false @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root']
+RESULT ok  timeline | Inverted clicked in a mask's row | After Effects: the mask is inverted | 1 undo | 9 s | project: ['-Mask_1 (Mask) "Mask 1" | color: rgba[0.702,0.78,0.702,1] @root; mode: add @root; path: path(4 pts) @root', '+Mask_1 (Mask) "Mask 1" | color: rgba[0.702,0.78,0.702,1] @root; inverted: true @root; mode: add @root; path: path(4 pts) @root']
+RESULT ok  timeline | the mode of a mask picked in its row | After Effects: the mask subtracts | 1 undo | 9 s | project: ['-Mask_1 (Mask) "Mask 1" | color: rgba[0.702,0.78,0.702,1] @root; mode: add @root; path: path(4 pts) @root', '+Mask_1 (Mask) "Mask 1" | color: rgba[0.702,0.78,0.702,1] @root; mode: subtract @root; path: path(4 pts) @root']
+RESULT ok  timeline | the pick whip dragged to a layer | After Effects: that is its parent | 1 undo | 8 s | project: ['-Words (Layer text) | ae_id: 37 @root; label: 1 @root; text:source: "Words" @root; transform:position: [30,240,0] @root', '+Words (Layer text) | ae_id: 37 @root; label: 1 @root; parent: ->/comps/MOUSE/layers/Blue @root; text:source: "Words" @root; transform:position: [-40,190,0] @root; transform:rotation: 0 @root; transform:scale: [100,100,100] @root', '-{"changed":[],"ok":true,"output":{"name":"script","result":"\\nitem Eyes 1 in Root\\nitem Eyes 2 in Root\\nitem Picture in Root\\nitem solids in Root\\nitem Green in solids\\nitem Red in solids\\nitem Blue in solids\\nitem Folder in Root\\nitem MOUSE in Root\\norder 1 Blue parent -\\norder 2 Words parent -\\norder 3 Red parent -\\
+the row of Opacity names: [('Layer 1 “Blue” · Opacity', 267, 830, 298, 848)]
+RESULT ok  timeline | a value dragged | After Effects: it follows the mouse | 1 undo | 10 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:opacity: 60 @root; transform:position: [100,80,0] @root']
+the row of Opacity names: [('Layer 1 “Blue” · Opacity', 267, 830, 298, 848)]
+RESULT ok  timeline | a value clicked and typed over | After Effects: the number typed | 1 undo | 12 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:opacity: 37 @root; transform:position: [100,80,0] @root']
+the layer's menu: ['3D Layer', 'Add to Essential Graphics', 'Anchor Point · Time-Vary Stopwatch', 'Anchor Point · X', 'Anchor Point · Y', 'Blending Mode ›', 'Camera ›', 'Create ›', 'Crop Comp to Selected Layer(s) Bounds', 'Effect Controls Blue', 'Effect Controls Blue · Close Panel', 'Effect ›', 'Environment Layer', 'Frame Blending ›', 'Guide Layer', 'Invert Selection', 'Keyframe Assistant ›', 'Layer Styles ›', 'Layer Transform', 'Markers ›', 'Mask and Shape Path ›', 'Mask ›', 'Opacity', 'Opacity · Time-Vary Stopwatch', 'Open ›', 'Position · Time-Vary Stopwatch', 'Position · X', 'Position · Y', 'Pre-compose...', 'Project · More Panels', 'Properties: Blue', 'Properties: Blue · Panel Menu', 'Quality ›', 'Rename', 'Reset', 'Resize Panels · Preview / Properties: Blue', 'Resize Panels · Properties: Blue', 'Reveal ›', 'Rotation · Degrees', 'Rotation · Revolutions', 'Rotation · Time-Vary Stopwatch', 'Scale · Constrain Proportions', 'Scale · Time-Vary Stopwatch', 'Scale · X', 'Scale · Y', 'Scene Edit Detection...', 'Select Children', 'Switches ›', 'Time ›', 'Track & Stabilize ›', 'Transform ›']
+RESULT ok  timeline | a layer clicked with the right button | After Effects: its menu | - | 5 s | selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Blue"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}']; panels: ['-Effect Controls (none)', '-Effect Controls (none) · Close Panel', '-Properties: No Selection', '-Properties: No Selection · Panel Menu', '-Resize Panels · Preview / Properties: No Selection', '-Resize Panels · Properties: No Selection']
+RESULT ok  timeline | a line of the right button's menu that lies over the Project panel | After Effects: the layers have it | 1 undo | 7 s | project: ['-Blue (Layer solid) | ae_id: 38 @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '+Blue (Layer solid) | ae_id: 38 @root; guide: true @root; in_point: f10 @root; label: 1 @root; out_point: f75 @root; source: ->/assets/solids/Blue @root; transform:anchor_point: [30,30,0] @root; transform:position: [100,80,0] @root', '-Green (Layer solid) | ae_id: 32 @root; label: 1 @root; out_point: f100 @root; source: ->/assets/solids/Green @root; transform:anchor_point: [40,30,0] @root; transform:position: [300,230,0] @root', '+Green (Layer solid) | ae_id: 32 @root;
+the menu is gone after 0.1 s
+RESULT ok  timeline | Esc in a menu of the right button | After Effects: closes it | - | 6 s | selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Blue"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}']
+the menu is gone after 0.0 s
+RESULT ok  timeline | a click beside a menu of the right button | After Effects: closes it | - | 7 s | selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Blue"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}']
+the panel names: ['Collapse', '* Animation Presets', 'Collapse', 'User Presets', 'Collapse', 'Color Correction', 'Tint', 'Find More in the Plug-in Market...', 'Resize Panels · Effects & Presets']
+RESULT ok  effects | an effect dragged onto a layer in the timeline | After Effects: that layer has it | 1 undo | 18 s | project: ['-Layer stack (strongest first): root [84 specs]', '+Layer stack (strongest first): root [86 specs]', '+effects (Folder)', '+Tint (Effect) | match_name: "ADBE Tint" @root; param:0001: rgba[0,0,0,0] @root; param:0002: rgba[1,1,1,0] @root; param:0003: 100 @root']; selection: ['-{"comp":"/comps/MOUSE","effects":[],"frame":15,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}', '+{"comp":"/comps/MOUSE","effects":["/comps/MOUSE/layers/Blue/effects/Tint"],"frame":15,"keyframes":[],"layers":["/comps/MOUSE/layers/Blue"],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.6}']
+RESULT ok  timeline | Ctrl+W with three comps open | After Effects: closes the one in front | - | 6 s | selection: ['-{"comp":"/comps/Front","effects":[],"frame":0,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.0}', '+{"comp":"/comps/Behind","effects":[],"frame":0,"keyframes":[],"layers":[],"project_items":["/assets/picture_png"],"properties":[],"time_seconds":0.0}']; panels: ['-Composition Front', '-Composition Front · Close Panel', '-Composition Front · Lock', '-Composition Front · Panel Group', '-Composition Front · Panel Menu', '-Composition Navigator: Front']
+RESULT failed: 0
+ D:\a\BetterEffects\BetterEffects\tools\windows\use_mouse.py:264: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  w, pixels = seen.size[0], list(seen.getdata())
+
