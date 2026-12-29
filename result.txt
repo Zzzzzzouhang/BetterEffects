@@ -1,0 +1,10 @@
+linux: of 546e782219dc7a609083e5ed215b7b9db141d3e2 (tmp: train 5 of next/0.2.7), 08:43 UTC
+ok fmt
+ok tools/ci: Ran 25 tests in 0.067s
+ok tools/git: Ran 8 tests in 1.540s
+ok tools/merge-train: Ran 70 tests in 7.658s
+ok tools/progress-web: Ran 15 tests in 4.275s
+ok 181s clippy
+ok 154s  -p bae-import: 8 passed, 0 failed, 1 ignored
+ok 66s  -p bae-model --lib -- asset: 12 passed, 0 failed, 0 ignored
+linux: done, 7 minutes, 08:50 UTC
