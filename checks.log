@@ -1,0 +1,15 @@
+/Users/runner/work/_temp/libraries/BAE.app/Contents/MacOS/bae: 25 libraries, all part of the system
+/Users/runner/work/_temp/libraries/BAE.app/Contents/MacOS/bae-aex-runner: 11 libraries, all part of the system
+419 names of the frameworks, since when is known of 224; for macOS 12.0
+bae: AudioHardwareDestroyProcessTap came with macOS 14.2: needed when it is called
+/Users/runner/work/_temp/libraries/BAE.app/Contents:
+_CodeSignature
+Info.plist
+MacOS
+Resources
+
+/Users/runner/work/_temp/libraries/BAE.app/Contents/Resources:
+bae.icns
+LICENSE
+market
+ThirdPartyNotices

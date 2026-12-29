@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 10s
+     Running unittests src/lib.rs (target/debug/build/bae-media/4c6e3a6852ae215b/out/bae_media-4c6e3a6852ae215b)
+
+running 12 tests
+test playback::measure::overlapping_sound_has_no_gaps ... ignored, a measurement: takes minutes, and all cores
+test playback::tests::a_held_output_keeps_the_new_sound_and_lets_go_of_the_old ... ok
+test playback::tests::muted_monitor_keeps_consuming_pcm_and_recovers_its_gain ... ok
+test playback::tests::seek_discards_queued_audio_and_underruns_hold_the_dac_clock ... ok
+test sequence::tests::a_neighbor_makes_a_series ... ok
+test sequence::tests::a_range_is_of_a_sequence_whatever_there_is ... ok
+test sequence::tests::detect_on_disk ... ok
+test sequence::tests::parse_names ... ok
+test sequence::tests::paths_and_pattern ... ok
+test sequence::tests::scan_groups_files ... ok
+test library::tests::playback_queue_continues_after_a_truncated_frame ... ok
+test apple::direct::tests::playback_without_a_reader_and_its_failure ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 205 filtered out; finished in 1.80s
+

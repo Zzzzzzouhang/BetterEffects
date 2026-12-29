@@ -1,0 +1,20 @@
+$ codesign --force --sign - target/dist/BAE-0.2.5-aarch64-macos/BAE.app/Contents/MacOS/bae: replacing existing signature
+$ codesign --force --sign - target/dist/BAE-0.2.5-aarch64-macos/BAE.app/Contents/MacOS/bae-aex-runner: replacing existing signature
+$ codesign --force --sign - target/dist/BAE-0.2.5-aarch64-macos/BAE.app: replacing existing signature
+$ codesign --verify --deep --strict --verbose=2 target/dist/BAE-0.2.5-aarch64-macos/BAE.app: valid on disk
+target/dist/BAE-0.2.5-aarch64-macos/BAE.app: satisfies its Designated Requirement
+$ hdiutil create -ov -format UDZO -volname BAE -srcfolder target/dist/BAE-0.2.5-aarch64-macos target/dist/BAE-0.2.5-aarch64-macos.dmg
+created: target/dist/BAE-0.2.5-aarch64-macos.dmg
+
+Packaged BAE 0.2.5 for aarch64-apple-darwin:
+  target/dist/BAE-0.2.5-aarch64-macos/BAE.app  (45.32 MiB)
+  target/dist/BAE-0.2.5-aarch64-macos.dmg  (25.52 MiB)
+  note: BAE.app is ad-hoc signed and not notarized; open it the first time with right-click > Open, or System Settings > Privacy & Security > Open Anyway.
+
+### BAE package: aarch64-apple-darwin
+
+| Artifact | Size | Budget | Headroom | Result |
+|---|---:|---:|---:|---|
+| `BAE.app` (unpacked) | 45.32 MiB (47,518,854 B) | 44.00 MiB | -1.32 MiB (-3.0%) | over (not enforced) |
+| `BAE-0.2.5-aarch64-macos.dmg` | 25.52 MiB (26,756,816 B) | 20.00 MiB | -5.52 MiB (-27.6%) | over (not enforced) |
+

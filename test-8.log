@@ -1,0 +1,818 @@
+warning: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `bae-shell` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6m 10s
+     Running unittests ../../apps/bae/src/main.rs (target/debug/build/bae-shell/ff82a1a7a0a1773e/out/bae_shell-ff82a1a7a0a1773e)
+
+running 743 tests
+test acceptance::a11y_focus::a_press_on_a_dropdown_ends_text_editing ... ok
+test acceptance::a11y_focus::a_press_on_a_search_field_takes_the_keyboard ... ok
+test acceptance::a11y_focus::a_press_on_a_timeline_layer_lets_return_rename_it ... ok
+test acceptance::ae_import::import_ae_project_from_the_file_menu ... ok
+test acceptance::a11y_focus::focus_on_the_current_time_opens_it_for_typing ... ok
+test acceptance::a11y_focus::a_press_or_focus_on_a_font_size_field_takes_the_keyboard ... ok
+test acceptance::ae_moves::a_project_nothing_was_changed_in_is_the_same_file ... ok
+test acceptance::ae_moves::a_deleted_comp_leaves_nothing_behind has been running for over 60 seconds
+test acceptance::ae_moves::items_dragged_into_a_folder_keep_what_ae_wrote has been running for over 60 seconds
+test acceptance::ae_moves::pre_composed_layers_keep_what_ae_wrote has been running for over 60 seconds
+test acceptance::ae_moves::items_dragged_into_a_folder_keep_what_ae_wrote ... ok
+test acceptance::ae_moves::what_refers_to_a_layer_finds_it_under_another_path ... ok
+test acceptance::ae_moves::a_deleted_comp_leaves_nothing_behind ... ok
+test acceptance::aex_examiner::the_examiner_is_answered_while_the_user_works ... ignored, tools/aex-examiner/run.py runs it
+test acceptance::another_project::every_way_to_another_project_keeps_what_was_set_up_at_the_start ... ok
+test acceptance::appearance_colors::composition_and_timeline_tabs_follow_the_item_label ... ok
+test acceptance::appearance_preferences::time_display_respects_project_units_and_alternate_line ... ok
+test acceptance::appearance_preferences::viewer_tab_swatches_and_hover_tips_follow_appearance ... ok
+test acceptance::audio_preferences::audio_page_shows_the_open_device_and_applies_channel_mapping ... ok
+test acceptance::audio_preferences::audio_preferences_select_a_native_device_and_reopen_it_at_the_requested_latency ... ok
+test acceptance::ae_moves::pre_composed_layers_keep_what_ae_wrote ... ok
+test acceptance::camera_preferences::number_keys_switch_between_camera_tools_and_composition_markers ... ok
+test acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once ... ok
+test acceptance::camera_tracker::animation_track_camera_applies_the_perspective_effect ... ok
+test acceptance::camera_tracker::marquee_and_context_actions_create_camera_keys_in_one_undo_step ... ok
+test acceptance::camera_preferences::wheel_and_drag_preferences_move_the_camera_in_the_chosen_direction ... ok
+test acceptance::cep::extensions_are_window_extensions_panels ... ok
+test acceptance::cep::page_keys_run_shortcuts ... ok
+test acceptance::cep::modal_dialog_extensions_open_as_modal_dialogs ... ok
+test acceptance::ae_pictures::every_new_layer_is_the_same_picture_from_its_aep ... ok
+test acceptance::classic_effects::hidden_classic_particles_and_photoshop_styles_apply_by_match_name ... ok
+test acceptance::collab_faces::faces_give_way_in_a_narrow_window ... ok
+test acceptance::collab_faces::the_others_show_as_faces_in_the_toolbar ... ok
+test acceptance::collab_faces::follow_keeps_the_view_on_them_until_the_user_moves ... ok
+test acceptance::comp_navigation::a_comps_tab_is_dragged_along_its_row ... ok
+test acceptance::comp_navigation::crowded_dock_selects_hidden_comps_from_overflow ... ok
+test acceptance::comp_navigation::composition_preferences_choose_the_pen_and_double_click_destination ... ok
+test acceptance::comp_navigation::double_clicking_a_movie_used_in_a_comp_opens_the_footage_panel ... ok
+test acceptance::comp_navigation::double_clicking_project_footage_opens_the_footage_panel ... ok
+test acceptance::comp_navigation::mini_flow_opens_at_the_pointer_over_other_panels_and_keeps_its_options ... ok
+test acceptance::comp_navigation::graph_drop_uses_the_ruler_frame_and_precomp_opens_at_its_source_frame ... ok
+test acceptance::comp_navigation::mini_flow_menu_fits_its_labels_and_flips_only_at_the_edge ... ok
+test acceptance::comp_navigation::mini_flow_tab_closes_then_reopens_over_each_panel_without_a_click ... ok
+test acceptance::comp_navigation::nested_comps_switch_close_and_reopen_in_one_dock_row ... ok
+test acceptance::comp_navigation::project_drop_inserts_one_undoable_precomp_and_blocks_cycles ... ok
+test acceptance::comp_navigation::select_then_slow_double_click_opens_the_comp ... ok
+test acceptance::corpus::every_project_opens_and_saves ... ignored, opens the projects BAE_CORPUS lists
+test acceptance::dialogs::a_project_can_do_without_the_gpu ... ok
+test acceptance::comp_navigation::spacebar_plays_the_footage_panel_when_it_has_focus ... ok
+test acceptance::comp_navigation::tab_menu_and_toolbar_navigate_direct_parents_and_children ... ok
+test acceptance::dialogs::cancel_escape_and_blocked_shortcuts ... ok
+test acceptance::dialogs::camera_and_light_settings_in_chinese ... ok
+test acceptance::dialogs::an_effects_color_swatch_opens_the_color_picker ... ok
+test acceptance::dialogs::color_picker_from_the_background_swatch ... ok
+test acceptance::dialogs::composition_settings_in_chinese ... ok
+test acceptance::dialogs::composition_settings_edits_the_open_comp_in_one_undo_step ... ok
+test acceptance::dialogs::import_with_cmd_i_and_by_dropping_files_on_the_project_panel ... ok
+test acceptance::dialogs::composition_settings_preview ... ok
+test acceptance::dialogs::new_composition_asks_for_settings_first ... ok
+test acceptance::dialogs::layer_settings_edits_the_selected_solid_in_one_undo_step ... ok
+test acceptance::dialogs::new_camera_and_light_ask_for_their_settings ... ok
+test acceptance::dialogs::new_solid_asks_for_solid_settings_first ... ok
+test acceptance::dialogs::precompose_moves_the_selected_layers_in_one_undo_step ... ok
+test acceptance::dialogs::solid_color_names_the_new_solid ... ok
+test acceptance::dialogs::the_toolbars_fill_swatch_opens_the_color_picker ... ok
+test acceptance::dialogs::solid_settings_in_chinese ... ok
+test acceptance::export_preferences::info_and_flowchart_show_the_active_render_when_enabled ... ok
+test acceptance::essential_graphics::a_published_property_gets_a_value_per_pre_comp_layer ... ok
+test acceptance::expression_coverage::preset_expressions_run_compiled ... ok
+test acceptance::export_preferences::wav_queue_respects_frame_ranges_with_short_and_long_audio_blocks ... ok
+test acceptance::expression_preferences::escape_discards_the_expression_draft_after_ime_input ... ok
+test acceptance::expression_preferences::expression_gutter_and_guides_follow_preferences_in_the_timeline ... ok
+test acceptance::export_preferences::output_preferences_apply_to_new_items_and_segment_image_sequences ... ok
+test acceptance::expression_preferences::expression_syntax_and_brace_colors_reach_the_timeline_text ... ok
+test acceptance::expression_preferences::expression_themes_save_and_delete_through_preferences ... ok
+test acceptance::expression_preferences::settings_sample_folds_and_restores_its_expression ... ok
+test acceptance::expression_preferences::timeline_shows_the_evaluated_expression_error_inline ... ok
+test acceptance::expression_preferences::expression_typing_honours_pairing_and_indentation_in_the_workbench ... ok
+test acceptance::files_flow::a_failed_replace_leaves_the_existing_project ... ok
+test acceptance::files_flow::a_new_comp_with_footage_effects_and_3d_text_saves_as_aep_and_reopens ... ok
+test acceptance::files_flow::a_broken_or_stale_view_record_falls_back_to_the_first_comp ... ok
+test acceptance::files_flow::a_baez_name_or_other_case_inside_an_existing_project_never_nests ... ok
+test acceptance::files_flow::a_packed_project_reopens_with_its_comps ... ok
+test acceptance::files_flow::a_replace_that_fails_during_the_swap_leaves_the_existing_project ... ok
+test acceptance::files_flow::closing_the_project_empties_the_comp_and_timeline_tabs ... ok
+test acceptance::files_flow::broken_files_are_explained_in_chinese_too ... ok
+test acceptance::files_flow::broken_files_are_reported_without_touching_the_open_project ... ok
+test acceptance::files_flow::cmd_s_while_renaming_saves_the_typed_name ... ok
+test acceptance::files_flow::declining_the_replace_while_quitting_keeps_the_app_open ... ok
+test acceptance::files_flow::opening_a_project_says_which_footage_is_missing ... ok
+test acceptance::files_flow::questions_and_errors_are_ae_alerts ... ok
+test acceptance::files_flow::finder_open_goes_through_the_open_flow ... ok
+test acceptance::files_flow::opening_another_project_asks_then_opens_it ... ok
+test acceptance::files_flow::read_only_folder_reports_and_keeps_the_changes ... ok
+test acceptance::files_flow::reopening_shows_the_comp_that_was_open ... ok
+test acceptance::files_flow::replace_texts_are_translated ... ok
+test acceptance::files_flow::render_queue_belongs_to_the_project ... ok
+test acceptance::files_flow::save_as_bae_and_baez_round_trip_exactly ... ok
+test acceptance::files_flow::save_as_into_an_existing_project_folder_replaces_it_after_asking ... ok
+test acceptance::files_flow::save_as_onto_the_open_projects_own_folder_saves_in_place ... ok
+test acceptance::files_flow::save_as_over_existing_projects_replaces_them ... ok
+test acceptance::files_flow::saving_to_a_full_disk_says_so ... ignored, manual (macOS): creates and ejects a 4 MB RAM disk
+test acceptance::files_flow::the_mac_save_panels_replace_question_is_not_asked_twice_but_nested_paths_still_are ... ok
+test acceptance::files_flow::save_errors_are_explained_in_chinese_too ... ok
+test acceptance::files_flow::reopening_restores_every_open_comp_its_time_and_the_active_one ... ok
+test acceptance::files_flow::untitled_project_save_at_the_question_asks_where ... ok
+test acceptance::first_use::first_use ... ignored, measurement
+test acceptance::files_flow::view_changes_do_not_mark_the_project_changed_or_add_undo_steps ... ok
+test acceptance::files_flow::unsaved_changes_question_on_close_quit_new_and_open ... ok
+test acceptance::i18n_retest::external_values_are_scoped_to_the_controls_that_display_them ... ok
+test acceptance::i18n_retest::names_stay_when_the_language_changes ... ok
+test acceptance::i18n_retest::pixel_units_are_chinese_in_the_chinese_ui ... ok
+test acceptance::i18n_retest::pixel_units_stay_px_in_the_english_ui ... ok
+test acceptance::i18n_retest::chinese_ui_names_new_items_in_chinese ... ok
+test acceptance::import_preferences::a_replacement_is_one_picture_or_its_sequence ... ok
+test acceptance::i18n_scan::chinese_ui_has_no_english_words ... ok
+test acceptance::import_preferences::alpha_guess::interpret_unlabeled_alpha_as_guess_reads_the_pixels ... ok
+test acceptance::i18n_retest::english_ui_names_new_items_in_english ... ok
+test acceptance::import_preferences::dropping_multiple_files_uses_the_selected_import_mode ... ok
+test acceptance::import_preferences::footage_replacement_reuses_or_resets_interpretation_and_ntsc_display ... ok
+test acceptance::import_preferences::layered_drops_use_canvas_or_layer_size_from_preferences ... ok
+test acceptance::import_preferences::alpha_guess::interpret_footages_guess_reads_the_pixels ... ok
+test acceptance::import_preferences::locate_footage::locate_in_the_ae_control_project ... ignored, requires a locally generated AE locate fixture
+test acceptance::import_preferences::locate_footage::locate_in_the_windows_menu_control_project ... ignored, requires the Windows AE native menu fixture
+test acceptance::import_preferences::locate_footage::locate_a_sequence_frame_restores_the_missing_sibling_as_one_edit ... ok
+test acceptance::import_preferences::media_cache_folders_and_clean_button_use_the_disk_page_draft ... ok
+test acceptance::import_preferences::alpha_guess::the_unlabeled_alpha_dialogs_guess_reads_the_pixels ... ok
+test acceptance::import_preferences::native_import_kind_reaches_the_layered_photoshop_import ... ok
+test acceptance::import_preferences::returning_to_the_app_reloads_only_the_selected_footage_types ... ok
+test acceptance::layer_creation_preferences::new_solids_follow_the_compositions_duration_and_position_preferences ... ok
+test acceptance::import_preferences::sequence_import_reports_missing_and_unreadable_frames_separately ... ok
+test acceptance::import_preferences::locate_footage::one_file_brings_the_others_back_on_another_computer ... ok
+test acceptance::layers::a_hidden_edit_can_be_moved_into_the_layer_that_hides_it ... ok
+test acceptance::layers::a_refused_edit_is_explained_in_the_status_bar ... ok
+test acceptance::layers::deleting_the_parent_of_a_locked_layer_is_not_silent ... ok
+test acceptance::layers::duplicate_and_split_need_a_selection ... ok
+test acceptance::layers::cmd_shift_x_trims_the_comp_to_the_work_area ... ok
+test acceptance::layers::arrange_duplicate_and_split ... ok
+test acceptance::layers::duplicate_several_layers_selects_all_copies_and_survives_undo ... ok
+test acceptance::layers::duplicate_and_split_select_the_new_layer ... ok
+test acceptance::layers::edit_in_that_layer_takes_over_a_proposal_above_that_layer ... ok
+test acceptance::layers::edit_in_that_layer_moves_every_hidden_edit_of_the_step ... ok
+test acceptance::layers::layer_items_are_greyed_out_and_shortcuts_do_nothing_without_a_comp ... ok
+test acceptance::layers::layer_shortcuts_follow_ae ... ok
+test acceptance::layers::every_layer_new_item_from_the_menu ... ok
+test acceptance::layers::locked_layers_and_parenting ... ok
+test acceptance::layers::lock_switch_with_undo_and_redo ... ok
+test acceptance::layers::new_composition_with_cmd_n_opens_it ... ok
+test acceptance::layers::locking_a_selected_layer_deselects_it ... ok
+test acceptance::layers::the_lock_notice_is_chinese_in_the_chinese_ui ... ok
+test acceptance::layers::locked_layers_copy_paste_and_duplicate ... ok
+test acceptance::layers::undoing_a_parent_delete_reparents_the_locked_child ... ok
+test acceptance::layers::viewer_clicks_go_through_a_locked_layer ... ok
+test acceptance::layers::split_four_times_in_a_row_cuts_the_newest_part_each_time ... ok
+test acceptance::layout::default_workspace_fits_common_screens_in_chinese ... ok
+test acceptance::layout::default_workspace_fits_common_screens ... ok
+test acceptance::layout::default_workspace_fits_scaled_windows_displays ... ok
+test acceptance::layout::default_workspace_fits_mac_retina_screens ... ok
+test acceptance::layout::keyboard_shortcuts_window_columns ... ok
+test acceptance::layout::keyboard_shortcuts_window_in_chinese_in_a_small_retina_window ... ok
+test acceptance::layout::narrow_windows_scroll_instead_of_clipping ... ok
+test acceptance::layout::render_queue_content_is_inset_from_the_panel_edges ... ok
+test acceptance::layout::default_workspace_fits_mac_retina_screens_in_chinese ... ok
+test acceptance::marker_label_preferences::marker_types_and_project_folders_take_their_configured_labels ... ok
+test acceptance::memory_preferences::disk_page_measures_the_selected_volume_before_confirming_the_folder ... ok
+test acceptance::liquify::liquify_tool_opens_the_viewer_and_a_stroke_undoes_once ... ok
+test acceptance::memory_preferences::memory_page_shows_machine_values_and_opens_both_reports ... ok
+test acceptance::media_panels::media_panels_edit_metadata_and_trim_footage_from_the_window_menu ... ok
+test acceptance::memory_preferences::purging_caches_asks_like_ae_first ... ok
+test acceptance::menus::chinese_ui_names_every_command_and_panel ... ok
+test acceptance::menus::chinese_window_items_and_render_messages ... ok
+test acceptance::menus::collaborate_has_no_sharing_or_disconnecting ... ok
+test acceptance::menus::ctrl_alt_shift_p_opens_the_most_recent_project ... ok
+test acceptance::menus::chinese_menus_use_ae_terms ... ok
+test acceptance::menus::every_menu_item_is_compared_with_ae ... ok
+test acceptance::menus::home_blocks_panel_keys_and_reports_modal ... ok
+test acceptance::menus::english_ui_has_no_chinese ... ok
+test acceptance::menus::menu_enabled_state_follows_the_selection ... ok
+test acceptance::menus::render_queue_hint_has_no_missing_glyphs ... ok
+test acceptance::menus::render_queue_hint_has_no_missing_glyphs_in_chinese ... ok
+test acceptance::menus::no_missing_glyphs_on_any_screen ... ok
+test acceptance::menus::shortcut_variant_rows_say_what_they_do ... ok
+test acceptance::menus::no_missing_glyphs_on_any_screen_in_chinese ... ok
+test acceptance::menus::shortcuts_that_open_something_close_home ... ok
+test acceptance::menus::system_shortcut_preference_swaps_minimize_and_queue ... ok
+test acceptance::menus::shortcuts_run_once_whichever_panel_has_focus ... FAILED
+test acceptance::menus::shortcuts_shown_in_menus_match_ae ... ok
+test acceptance::menus::text_fields_keep_delete_undo_and_select_all ... ok
+test acceptance::menus::undo_labels_name_the_variant_in_english ... ok
+test acceptance::menus::undo_and_history_names_are_chinese ... ok
+test acceptance::menus::undo_redo_and_shell_items_show_their_keymap_chords ... ok
+test acceptance::menus::user_names_in_other_scripts_and_emoji ... ok
+test acceptance::menus::window_render_queue_item_opens_and_closes_the_panel ... ok
+test acceptance::menus::window_panel_items_toggle_and_reopen_panels ... ok
+test acceptance::menus_over_panels::the_layer_menu_with_each_panel_in_front ... ok
+test acceptance::modal_text_edit::without_a_focused_field_the_edit_menu_waits_for_the_dialog ... ok
+test acceptance::modal_text_edit::edit_menu_text_commands_reach_a_field_in_a_modal_dialog ... ok
+test acceptance::one_undo::a_layer_locked_meanwhile_does_not_keep_the_others ... ok
+test acceptance::menus_over_panels::the_menu_of_a_layer_is_the_timelines_over_the_project_panel_too ... ok
+test acceptance::one_undo::a_stopwatch_answers_for_every_selected_layer_in_one_step ... ok
+test acceptance::one_undo::the_layer_selected_first_says_whether_keyframes_come_or_go ... ok
+test acceptance::panel_parity::builtin_preset_applies_keys_and_effect_controls_edit_the_instance ... ok
+test acceptance::panel_parity::effects_panel_selects_and_applies_on_double_click ... ok
+test acceptance::panel_parity::enter_commits_the_typed_number_and_tab_moves_on ... ok
+test acceptance::plugin_waits::a_plugin_that_waits_is_said_over_home ... ok
+test acceptance::preference_controls::a_native_menu_command_dismisses_home_and_runs_once ... ok
+test acceptance::preference_controls::grid_drag_previews_the_spacing_before_release_and_cancel_restores_it ... ok
+test acceptance::preference_controls::home_preference_controls_startup_and_new_project_opens_the_editor ... ok
+test acceptance::preference_controls::panel_coachmarks_can_be_dismissed_and_reset ... ok
+test acceptance::preference_controls::reset_all_requires_confirmation_then_dialog_commit ... ok
+test acceptance::preference_controls::transmit_stays_disabled_even_with_a_saved_enabled_value ... ok
+test acceptance::preview_preferences::idle_cache_waits_and_fills_the_selected_range_in_the_viewer ... ok
+test acceptance::preview_properties::preview_frame_rate_is_typed_up_to_999_fps ... ok
+test acceptance::preview_properties::preview_shortcuts_use_their_profiles_and_restore_the_workspace ... ok
+test acceptance::preview_properties::properties_font_size_previews_before_committing_the_drag ... ok
+test acceptance::preview_properties::shape_properties_follow_the_group_picked_in_layer_contents ... ok
+test acceptance::monkey::a_monkey_does_not_break_it ... ok
+test acceptance::preview_properties::space_playback_keeps_the_timeline_focused ... ok
+test acceptance::preview_switches::enabling_motion_blur_from_the_menu_can_enable_the_comp_in_one_undo_step ... ok
+test acceptance::project_keys::a_column_of_the_project_panel_is_dragged_wider ... ok
+test acceptance::project_keys::a_new_comp_a_new_layer_and_a_drop_bring_the_timeline_in_front ... ok
+test acceptance::project_keys::a_row_deep_in_folders_says_where_it_is ... ok
+test acceptance::project_keys::duplicate_in_the_render_queue_copies_the_render_item ... ok
+test acceptance::project_keys::duplicate_copies_the_items_and_selects_the_copies ... ok
+test acceptance::project_keys::select_all_label_and_the_clipboard_are_of_the_items ... ok
+test acceptance::project_playback::project_playback ... ignored, measurement: BAE_PLAY_PROJECT
+test acceptance::project_preferences::folders_use_the_defaults_only_when_created ... ok
+test acceptance::project_preferences::new_projects_use_an_untitled_copy_of_the_template ... ok
+test acceptance::project_preferences::opening_a_project_can_restore_its_saved_workspace ... ok
+test acceptance::random_projects::random_projects ... ignored, makes projects for as long as it is told to
+test acceptance::release_001::artwork_can_be_pasted_after_another_project_is_opened ... ok
+test acceptance::release_001::close_project_leaves_no_old_comp_name_in_the_panels ... ok
+test acceptance::release_001::cmd_modifier_c_and_v_run_their_commands_on_macos ... ok
+test acceptance::release_001::dialogs_handle_bad_numbers_names_escape_undo_and_reopen ... ok
+test acceptance::release_001::enter_is_ok_after_tab_to_a_swatch ... ok
+test acceptance::project_keys::no_command_of_layers_reaches_a_layer_from_another_panel ... ok
+test acceptance::one_undo::what_is_done_once_to_several_layers_is_undone_once ... ok
+test acceptance::release_001::layers_copy_cut_and_paste_like_ae ... ok
+test acceptance::release_001::menus_show_the_ae_shortcuts ... ok
+test acceptance::release_001::every_enabled_menu_item_does_something has been running for over 60 seconds
+test acceptance::release_001::every_implemented_ae_shortcut_runs_its_command_once has been running for over 60 seconds
+test acceptance::release_001::new_dialogs_and_tools_fifty_times_in_a_row has been running for over 60 seconds
+test acceptance::release_001::new_dialogs_and_tools_fifty_times_in_a_row ... ok
+test acceptance::release_001::new_layer_properties_survive_save_as_bae_and_baez ... ok
+test acceptance::release_001::new_ui_has_no_chinese_in_english ... ok
+test acceptance::release_001::new_ui_has_no_english_in_chinese ... ok
+test acceptance::release_001::render_queue_output_defaults_to_movies_on_macos ... ok
+test acceptance::release_001::every_enabled_menu_item_does_something ... ok
+test acceptance::release_001::undo_in_text_fields_skips_ime_composition ... ok
+test acceptance::render_autosave::starting_the_queue_saves_the_changed_project_when_enabled ... ok
+test acceptance::render_queue::a_folder_as_output_renders_into_the_folder ... ok
+test acceptance::release_001::viewer_tools_create_shapes_masks_paths_and_text ... ok
+test acceptance::render_queue::a_movie_on_a_full_disk_fails_cleanly ... ignored, manual (macOS): creates and ejects a 4 MB RAM disk
+test acceptance::render_queue::a_new_png_item_is_rgb_as_in_ae ... ok
+test acceptance::render_queue::a_movie_into_a_read_only_folder_fails_with_a_message ... ok
+test acceptance::render_queue::chinese_folders_get_the_comp_name_inside ... ok
+test acceptance::render_queue::a_single_frame_numbers_the_output_name ... ok
+test acceptance::render_queue::editing_while_rendering_and_several_items ... ok
+test acceptance::render_queue::empty_output_path_is_refused ... ok
+test acceptance::render_queue::frame_range_outside_the_comp ... ok
+test acceptance::render_queue::full_disk_fails_cleanly ... ignored, manual (macOS): creates and ejects a 4 MB RAM disk
+test acceptance::render_queue::invalid_output_paths_fail_with_a_message ... ok
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+test acceptance::render_queue::movies_from_the_render_queue_have_their_codec_frames_and_alpha ... ok
+test acceptance::render_queue::output_without_extension_gets_one ... ok
+test acceptance::render_queue::png_tiff_exr_with_ranges_into_tricky_paths ... ok
+test acceptance::render_queue::closing_the_project_while_rendering_stops_and_empties_the_queue ... ok
+test acceptance::render_queue::quitting_while_rendering_asks_and_closes_the_movie ... ok
+test acceptance::render_queue::ranges_are_limited_to_the_comp ... ok
+test acceptance::render_queue::show_in_finder_reveals_the_first_file ... ok
+test acceptance::render_queue::progress_of_a_limited_range_counts_the_frames_it_renders ... ok
+test acceptance::render_queue::stopping_a_movie_keeps_a_playable_file_of_the_rendered_frames ... ok
+test acceptance::render_queue::stop_keeps_the_rendered_frames_and_reports_n_of_m ... ok
+test acceptance::render_queue::the_end_of_a_render_is_said_until_it_is_seen ... ok
+test acceptance::render_queue::the_file_extension_matches_the_format ... ok
+test acceptance::render_queue::switching_formats_back_and_forth_keeps_the_name_and_fixes_the_extension ... ok
+test acceptance::render_queue::whitespace_output_is_refused_with_a_visible_message ... ok
+test acceptance::responsiveness::ui_frame_times_on_a_1000_layer_project ... ignored, benchmark: run in release with --ignored --nocapture
+test acceptance::responsiveness::ui_frame_times_on_a_heavy_project ... ignored, benchmark: run in release with --ignored --nocapture
+test acceptance::render_templates::draft_and_lossless_alpha_render_a_half_size_transparent_animation_movie ... ok
+test acceptance::says_why::a_command_nothing_takes_is_said_and_esc_is_not ... ok
+test acceptance::says_why::a_locked_layer_has_to_be_unlocked_and_selected ... ok
+test acceptance::says_why::a_paste_that_does_not_fit_says_so_and_copying_nothing_keeps_what_was_copied ... ok
+test acceptance::says_why::the_same_thing_is_said_once ... ok
+test acceptance::says_why::the_project_panel_speaks_of_its_items ... ok
+test acceptance::says_why::what_does_not_suit_the_selection_is_said ... ok
+test acceptance::says_why::what_is_missing_is_said ... ok
+test acceptance::script_services::a_menu_command_a_script_runs_is_part_of_its_undo_step ... ok
+test acceptance::script_services::a_script_goes_on_in_the_project_it_opens ... ok
+test acceptance::script_services::a_script_measures_visible_edges_through_sample_image ... ok
+test acceptance::script_services::a_script_of_the_user_renders_and_escape_stops_both ... ok
+test acceptance::script_services::a_script_of_the_user_says_that_it_runs_and_escape_stops_it ... ok
+test acceptance::script_services::a_script_saves_an_ae_project_and_hears_what_is_not_in_it ... ok
+test acceptance::script_services::a_script_that_replaces_a_changed_project_asks ... ok
+test acceptance::script_services::an_agent_hears_how_its_scripts_save_went ... ok
+test acceptance::script_services::a_script_waits_for_the_network_beside_the_ui ... ok
+test acceptance::script_services::jsx_import_and_save_use_the_active_document ... ok
+test acceptance::script_services::jsx_include_and_eval_file_run_other_scripts ... ok
+test acceptance::script_services::jsx_folder_settings_and_render_queue_use_application_state ... ok
+test acceptance::script_services::jsx_writes_need_the_preference ... ok
+test acceptance::script_services::jsx_render_waits_for_all_output_modules ... ok
+test acceptance::script_services::script_locale_follows_the_desktop_in_file_and_session_runs ... ok
+test acceptance::script_services::scheduled_tasks_call_the_functions_of_their_script ... ok
+test acceptance::script_services::scripts_copy_paste_groups_sample_shapes_and_close_before_quitting ... ok
+test acceptance::script_services::scripts_save_frames_sample_past_the_layer_and_quit ... ok
+test acceptance::script_services::scripts_read_the_timeline_selection_and_measure_layers ... ok
+test acceptance::script_services::scriptui_panel_controls_sit_at_their_bounds_with_icons_and_hover ... ok
+test acceptance::script_services::sessions_show_the_system_file_dialogs ... ok
+test acceptance::script_services::value_at_time_runs_expressions_with_sampled_pixels ... ok
+test acceptance::settings::cancel_keeps_the_stored_values ... ok
+test acceptance::settings::file_association_waits_for_the_default_app ... ok
+test acceptance::script_services::timeouts_run_functions_once ... ok
+test acceptance::settings::folders_are_listed_and_buttons_are_for_the_row_chosen ... ok
+test acceptance::settings::label_colors_and_color_theme_apply ... ok
+test acceptance::settings::language_switches_without_restart ... ok
+test acceptance::settings::shortcut_opens_startup_repair_ok_applies_levels_of_undo ... ok
+test acceptance::settings::the_start_does_not_wait_for_folders_that_were_added ... ok
+test acceptance::settings::solids_folder_default_matches_the_folder_bae_makes_in_chinese ... ok
+test acceptance::settings::transparency_settings_change_the_checkerboard_cells ... ok
+test acceptance::shape_anchor::shape_anchor_preference_follows_the_first_pen_path ... ok
+test acceptance::shortcut_sweep::digits_follow_the_focused_panel ... ok
+test acceptance::shape_anchor::shape_anchor_preference_sets_the_pivot_for_all_three_tools ... ok
+test acceptance::shortcut_sweep::menu_items_and_their_shortcuts_agree ... ok
+test acceptance::shortcuts_dialog::presets_save_as_copy_and_delete ... ok
+test acceptance::shortcuts_dialog::record_a_shortcut_resolve_the_conflict_and_keep_it_with_ok ... ok
+test acceptance::shortcuts_dialog::the_commands_menu_shows_a_panel_scope ... ok
+test acceptance::shortcuts_dialog::the_keyboard_holds_modifiers_lists_keys_and_takes_dropped_commands ... ok
+test acceptance::silent_commands::silent_commands_a_shape ... ignored, survey
+test acceptance::silent_commands::silent_commands_a_solid ... ignored, survey
+test acceptance::silent_commands::silent_commands_empty_comp ... ignored, survey
+test acceptance::silent_commands::silent_commands_no_comp ... ignored, survey
+test acceptance::silent_commands::silent_commands_nothing_selected ... ignored, survey
+test acceptance::silent_commands::silent_commands_text ... ignored, survey
+test acceptance::soak::long_playback ... ignored, by hand: half an hour
+test acceptance::soak::open_and_close ... ignored, by hand: some minutes
+test acceptance::startup::a_dropped_app_releases_its_session ... ok
+test acceptance::startup::a_question_at_the_start_is_over_home ... ok
+test acceptance::startup::accessible_names_are_chinese_in_the_chinese_ui ... ok
+test acceptance::startup::control_names_follow_a_rename ... ok
+test acceptance::startup::controls_have_accessibility_labels ... ok
+test acceptance::startup::controls_have_chinese_accessibility_labels ... ok
+test acceptance::startup::crash_repair_options_come_before_home ... ok
+test acceptance::startup::crash_repair_options_continue_with_enter_or_escape ... ok
+test acceptance::startup::crash_repair_options_in_chinese ... ok
+test acceptance::startup::crash_repair_options_open_the_recovery_copy ... ok
+test acceptance::startup::crash_repair_options_start_in_safe_mode ... ok
+test acceptance::startup::home_escape ... ok
+test acceptance::startup::home_has_ae_layout_and_no_role_chooser ... ok
+test acceptance::startup::home_new_file_starts_a_project ... ok
+test acceptance::startup::home_takes_clicks_and_shortcuts ... ok
+test acceptance::startup::inputs_are_named_apart_from_their_values ... ok
+test acceptance::startup::inputs_have_names_not_only_values ... ok
+test acceptance::startup::interactive_widgets_have_unique_names_in_chinese ... ok
+test acceptance::startup::interactive_widgets_have_unique_names_per_panel ... ok
+test acceptance::startup::layer_numbers_in_names_follow_reorder_and_delete ... ok
+test acceptance::startup::layers_with_the_same_name_still_have_distinct_control_names ... ok
+test acceptance::startup::main_controls_are_found_by_accessible_name ... ok
+test acceptance::startup::numbered_names_in_chinese ... ok
+test acceptance::startup::opening_or_importing_closes_home_for_good ... ok
+test acceptance::startup::render_queue_items_are_told_apart ... ok
+test acceptance::startup::render_queue_items_of_one_comp_stay_distinct_after_removing_one ... ok
+test acceptance::startup::same_kind_controls_can_be_told_apart ... ok
+test acceptance::startup::same_named_layers_are_told_apart_by_number ... ok
+test acceptance::startup::version_line_and_about ... ok
+test acceptance::stress::deep_undo_stack_round_trips ... ok
+test acceptance::stress::frame_time_with_many_layers ... ok
+test acceptance::stress::key_presses_piled_up_in_one_frame ... ok
+test acceptance::shortcut_sweep::every_ae_shortcut_runs_its_catalog_action has been running for over 60 seconds
+test acceptance::release_001::every_implemented_ae_shortcut_runs_its_command_once ... ok
+test acceptance::stress::same_frame_names_stay_unique_across_kinds_comps_and_renamed_layers ... ok
+test acceptance::switches_respond::a_click_that_changes_nothing_says_why ... ok
+test acceptance::stress::rapid_repeated_commands ... ok
+test acceptance::switches_respond::switches_and_text_answer_in_a_project_that_just_opened ... ok
+test acceptance::switches_respond::a_switch_answers_a_click_within_one_slow_pass ... ok
+test acceptance::switches_respond::switches_answer_in_a_window_without_the_keyboard ... ok
+test acceptance::switches_respond::switches_answer_while_the_project_is_shared ... ok
+test acceptance::switches_respond::the_type_tool_answers_a_click_within_one_slow_pass ... ok
+test acceptance::switches_respond::switches_and_text_answer_while_playing_and_right_after ... ok
+test acceptance::text_orientation::vertical_type_creates_ime_text_and_the_text_menu_converts_it ... ok
+test acceptance::timeline::a_typed_number_is_one_undo_step ... ok
+test acceptance::timeline::an_effect_from_the_right_click_menu_of_a_layer ... ok
+test acceptance::timeline::enter_on_a_focused_button_does_not_start_a_rename ... ok
+test acceptance::timeline::double_click_on_a_layer_name_opens_the_layer_panel ... ok
+test acceptance::timeline::enter_on_a_selected_timeline_layer_starts_rename ... ok
+test acceptance::timeline::enter_rename_then_ime_replaces_the_selected_name ... ok
+test acceptance::timeline::f4_and_shift_f4_toggle_timeline_columns_from_any_panel ... ok
+test acceptance::timeline::enter_renames_the_topmost_selected_layer ... ok
+test acceptance::timeline::numpad_enter_opens_the_layer_instead_of_renaming ... ok
+test acceptance::timeline::project_panel_enter_renames_the_selected_item ... ok
+test acceptance::timeline::locked_layers_are_skipped_by_clicks_ranges_select_all_and_delete ... ok
+test acceptance::timeline::rename_field_starts_with_the_whole_name_selected ... ok
+test acceptance::timeline::rename_commits_on_enter_and_click_away_and_esc_cancels ... ok
+test acceptance::timeline::selection_by_click_and_shift_click ... ok
+test acceptance::timeline::rename_with_ime_spaces_emoji_and_long_names ... ok
+test acceptance::timeline::shift_click_range_grows_shrinks_and_goes_upward ... ok
+test acceptance::timeline::space_in_a_text_field_types_and_does_not_play ... ok
+test acceptance::timeline::space_on_a_focused_button_presses_it_and_does_not_play ... ok
+test acceptance::timeline::space_with_nothing_focused_plays_and_stops ... ok
+test acceptance::timeline::stopwatch_off_removes_all_keyframes_and_undo_restores_them ... ok
+test acceptance::timeline::small_windows_show_and_scroll_the_timeline_rows ... ok
+test acceptance::timeline::stopwatch_option_shift_p_and_j_k ... ok
+test acceptance::timeline::timeline_right_click_menus ... ok
+test acceptance::timeline::the_right_click_menu_of_a_layer_marks_the_switches_that_are_on ... ok
+test acceptance::timeline::transport_keys_move_the_playhead_after_clicking_a_layer ... ok
+test acceptance::timeline_marquee::a_marquee_around_keyframes_selects_them_and_their_layer_not_the_bars ... ok
+test acceptance::timeline_marquee::a_marquee_from_the_empty_layer_list_reaches_over_the_bars ... ok
+test acceptance::timeline_marquee::a_marquee_from_the_empty_time_graph_selects_the_layers_whose_bars_it_covers ... ok
+test acceptance::timeline_marquee::shift_and_cmd_marquees_over_the_bars_add_and_toggle_layers ... ok
+test acceptance::tools::double_click_selection_and_rotation_tools_reset_the_selected_layers ... ok
+test acceptance::tools::ae_tool_shortcuts_choose_and_cycle_tools ... ok
+test acceptance::tools::holding_a_tool_key_is_temporary ... ok
+test acceptance::tools::esc_goes_back_to_the_last_3d_view_from_any_panel ... ok
+test acceptance::tools::shape_and_pen_tools_show_their_options ... ok
+test acceptance::tools::space_drag_pans_and_does_not_play ... ok
+test acceptance::tools::toolbar_buttons_flyouts_and_alt_click ... ok
+test acceptance::tools::toolbar_fill_and_stroke_edit_the_selected_shape_layers ... ok
+test acceptance::tools::tools_without_viewer_actions_do_nothing_there ... ok
+test acceptance::tools::zoom_tool_clicks_and_double_click_to_100_percent ... ok
+test acceptance::type_preferences::a_packages_own_fonts_are_not_missing ... ok
+test acceptance::type_preferences::character_menu_uses_preview_size_and_recent_font_count ... ok
+test acceptance::type_preferences::opening_a_project_reports_missing_fonts_only_when_enabled ... ok
+test acceptance::version_history::a_branch_is_made_merged_and_undone_through_the_ui ... ok
+test acceptance::version_history::one_conflict_keeps_the_other_side_in_the_merge_dialog ... ok
+test acceptance::version_history::one_layer_is_restored_through_the_ui ... ok
+test acceptance::version_history::others_show_by_the_name_they_go_by ... ok
+test acceptance::version_history::save_version_view_and_restore_through_the_ui ... ok
+test acceptance::version_history::the_hub_dialog_asks_for_address_project_and_token ... ok
+test acceptance::version_history::the_offline_merge_summary_shows_and_closes ... ok
+test acceptance::type_preferences::a_font_is_only_missing_once_all_are_known ... ok
+test acceptance::viewer_clicks::clicks_in_the_docked_viewer_select_and_open ... ok
+test acceptance::vision::content_aware_fill_generates_a_masked_sequence_and_undo_removes_it ... ok
+test acceptance::viewer_clicks::clicks_with_a_shaky_pointer_or_a_busy_frame ... ok
+test acceptance::vision::reference_frame_is_a_whole_filled_still_that_the_fill_follows ... ok
+test acceptance::vision::roto_brush_layer_strokes_and_undo ... ok
+test acceptance::window_import_from_ae::home_offers_the_import_until_it_is_told_not_to ... ok
+test acceptance::window_import_from_ae::imports_are_put_back_one_by_one ... ok
+test acceptance::window_import_from_ae::preferences_of_ae_are_taken_and_put_back ... ok
+test acceptance::window_import_from_ae::put_back_asks_before_changed_workspaces_go ... ok
+test acceptance::window_import_from_ae::shortcuts_of_ae_are_used_and_put_back ... ok
+test acceptance::window_import_from_ae::templates_and_recent_projects_are_added_and_taken_away ... ok
+test acceptance::vision::freeze_bakes_frames_and_unfreeze_keeps_the_seed_stroke ... ok
+test acceptance::window_workspaces::window_frame_io_opens_closes_and_restores_the_signed_out_panel ... ok
+test acceptance::window_import_from_ae::workspaces_of_ae_are_imported_and_put_back ... ok
+test ae_import::tests::imports_are_written_down_one_after_the_other ... ok
+test ae_import::tests::preferences_are_taken_and_put_back ... ok
+test ae_import::workspaces::tests::a_workspace_of_ae_is_laid_out_the_same ... ok
+test ae_import::workspaces::tests::the_panels_of_scripts_are_found_with_their_neighbours ... ok
+test ae_import::workspaces::tests::the_workspaces_of_an_ae_are_listed ... ok
+test agent_feed::tests::proposals_and_activity_are_mapped ... ok
+test agent_host::tests::agent_calls_edit_the_document_as_the_user ... ok
+test agent_host::tests::agents_cannot_change_a_read_only_shared_project ... ok
+test agent_host::tests::agents_make_switch_and_merge_branches ... ok
+test agent_host::tests::an_agent_call_puts_its_pointer_over_what_it_changed ... ok
+test agent_host::tests::endpoint_file_is_private_and_removed_on_stop ... ok
+test agent_render::tests::footage_beside_the_project_is_in_the_frames ... ok
+test agent_render::tests::frames_show_the_comp ... ok
+test agent_track::tests::a_read_only_agent_tracks_nothing ... ok
+test acceptance::window_workspaces::window_workspaces_switch_assign_and_save ... ok
+test autosave::tests::a_bae_project_is_offered_itself ... ok
+test autosave::tests::a_converted_project_is_copied_beside_the_file_it_is_from ... ok
+test autosave::tests::a_copy_nobody_opened_is_not_removed ... ok
+test autosave::tests::a_failed_copy_is_retried_soon ... ok
+test autosave::tests::a_folder_that_does_not_answer_is_not_asked_again ... ok
+test autosave::tests::a_lost_untitled_project_is_offered_and_its_copy_stays ... ok
+test autosave::tests::a_lower_maximum_removes_every_older_copy ... ok
+test autosave::tests::a_session_that_ends_normally_leaves_nothing ... ok
+test autosave::tests::at_every_step_of_a_rotation_the_copies_are_complete ... ok
+test autosave::tests::changes_given_up_are_not_offered ... ok
+test agent_track::tests::an_agent_follows_a_point_and_a_mask ... ok
+test autosave::tests::copies_go_to_this_computer_while_the_projects_folder_is_away ... ok
+test autosave::tests::cycles_through_versions_next_to_the_project ... ok
+test autosave::tests::names_taken_by_other_things_are_an_error ... ok
+test autosave::tests::projects_with_the_same_name_keep_their_own_copies ... ok
+test autosave::tests::reset_restarts_the_interval ... ok
+test autosave::tests::copies_of_an_earlier_version_are_offered_and_stay ... ok
+test autosave::tests::the_copy_of_a_crash_takes_the_place_of_the_last_auto_save ... ok
+test autosave::tests::the_same_state_is_copied_once ... ok
+test autosave::tests::tick_waits_for_the_interval_and_for_changes ... ok
+test autosave::tests::the_copy_of_an_ae_project_is_offered_when_it_is_opened ... ok
+test cep::tests::a_page_keeps_what_nothing_lies_over ... ok
+test cep::tests::host_calls_read_and_write_files ... ok
+test cep::tests::local_files_by_their_encoded_path ... ok
+test cep::tests::page_keys_are_window_keys ... ok
+test cep::tests::pages_are_served_from_their_bundle_only ... ok
+test cep::tests::pages_have_file_addresses_as_in_cep ... ok
+test cep::tests::what_pages_kept_is_moved_once ... ok
+test collab::tests::a_collaborators_agents_come_with_their_presence ... ok
+test collab::tests::a_current_hub_asks_nothing_before_a_new_branch ... ok
+test collab::tests::a_moving_pointer_goes_out_at_its_own_pace ... ok
+test collab::tests::a_project_folder_is_a_team_project_and_says_how_it_is_connected ... ok
+test collab::tests::agent_pointers_dwell_and_go ... ok
+test collab::tests::an_old_hub_is_told_and_asks_before_a_new_branch ... ok
+test collab::tests::every_kind_of_pointer_place_goes_through_presence ... ok
+test collab::tests::names_come_from_the_history_then_the_presence ... ok
+test autosave::tests::what_a_user_saved_from_a_copy_is_never_removed ... ok
+test collab::tests::opening_the_same_project_folder_is_editing_it_together ... ok
+test collab::tests::starting_to_edit_what_someone_else_edits_is_told_once ... ok
+test collab::tests::the_old_hub_texts_have_chinese ... ok
+test collab::tests::the_same_file_notices_have_chinese ... ok
+test collab::tests::the_toolbar_says_when_branches_do_not_reach_the_hub ... ok
+test document::aep::tests::a_change_that_does_not_fit_the_ae_file_is_saved ... ok
+test document::aep::tests::a_saved_aep_opens_with_the_same_paths ... ok
+test document::aep::tests::fonts_are_in_the_aep_by_their_postscript_names ... ok
+test document::aep::tests::new_solid_save_copy_and_format_switch ... ok
+test document::aep::tests::saving_an_old_aep_again_mends_its_keyframe_lists ... ok
+test document::aep::tests::what_was_not_read_of_an_ae_project_is_said_before_it_is_left ... ok
+test document::package_tests::a_template_s_embedded_files_still_go_with_the_project ... ok
+test document::package_tests::saving_a_package_writes_what_copying_its_files_wrote ... ok
+test collab::tests::opening_the_same_baez_is_editing_it_together ... ok
+test document::single_file_tests::a_baez_takes_its_footage_along ... ok
+test document::single_file_tests::a_project_closed_right_after_it_was_opened_leaves_nothing ... ok
+test document::single_file_tests::a_project_edited_together_is_all_in_its_file_when_it_is_closed ... ok
+test document::single_file_tests::a_save_of_a_project_closed_meanwhile_is_not_the_new_ones ... ok
+test document::single_file_tests::a_renamed_file_is_followed ... ok
+test document::single_file_tests::a_save_that_copies_footage_can_be_canceled ... ok
+test document::single_file_tests::a_save_waiting_for_another_goes_with_its_project ... ok
+test document::single_file_tests::a_save_right_after_the_file_was_renamed_goes_into_it ... ok
+test document::single_file_tests::an_agent_and_the_app_save_into_the_same_file ... ok
+test document::single_file_tests::an_old_folder_becomes_a_file_when_it_is_saved ... ok
+test document::single_file_tests::an_old_folder_someone_else_has_open_stays_one ... ok
+test document::single_file_tests::closing_a_project_of_ones_own_asks_and_dont_save_drops_the_changes ... ok
+test document::single_file_tests::copies_and_saves_in_the_background_take_footage_along ... ok
+test document::single_file_tests::editing_goes_on_while_the_project_is_saved ... ok
+test document::single_file_tests::edits_that_did_not_get_into_the_file_are_told_and_tried_again ... ok
+test document::single_file_tests::edits_the_link_did_not_take_are_saved_into_the_file ... ok
+test document::single_file_tests::changes_to_a_file_that_was_moved_away_are_asked_about ... ok
+test document::single_file_tests::unreadable_versions_stay_in_the_file ... ok
+test document::single_file_tests::unsaved_changes_are_back_after_a_crash ... ok
+test document::single_file_tests::versions_are_written_on_the_save_thread ... ok
+test document::single_file_tests::save_as_and_revert_leave_the_file_as_it_was_saved ... ok
+test document::stored::tests::a_damaged_history_is_not_written_over_and_comes_back ... ok
+test document::stored::tests::a_history_without_read_permission_is_not_written_over_and_comes_back ... ok
+test document::stored::tests::a_project_without_a_history_file_saves_its_first_version ... ok
+test document::stored::tests::an_empty_history_file_is_not_written_over_and_comes_back ... ok
+test document::single_file_tests::with_others_there_nothing_is_asked_and_nothing_taken_back ... ok
+test document::stored::tests::damaged_branches_are_not_written_over_and_come_back ... ok
+test document::tests::a_collaborator_on_another_branch_shows_only_the_branch ... ok
+test document::tests::a_collaborators_proposal_layer_arrives_on_top ... ok
+test document::tests::a_collaborators_sublayer_named_like_ours_but_for_case_is_not_shown_and_said_once ... ok
+test document::tests::a_dialogs_preview_stays_with_its_user ... ok
+test document::tests::a_hub_address_without_a_port_uses_the_hubs ... ok
+test document::tests::a_pointer_reaches_the_others_through_a_folder_and_a_hub ... ok
+test document::tests::a_project_listing_a_layer_under_two_spellings_opens_and_says_so ... ok
+test document::tests::a_project_saves_straight_to_a_share_without_a_full_sync ... ok
+test document::tests::a_read_project_opens_without_its_disk ... ok
+test document::tests::a_step_of_others_edits_leaves_room_to_show_it ... ok
+test document::tests::bae_roundtrip_and_errors_keep_the_open_project ... ok
+test document::tests::baez_open_save_and_save_as_keep_embedded_assets ... ok
+test document::tests::branches_are_saved_with_the_project ... ok
+test document::tests::a_collaborator_away_long_has_their_logs_cleaned_and_comes_back ... ok
+test document::tests::clear_undo_forgets_the_steps_and_the_history ... ok
+test document::tests::collaborators_see_where_each_other_works ... ok
+test document::tests::commands_and_undo_go_through_the_model ... ok
+test document::tests::dirty_follows_the_model_versions ... ok
+test document::tests::branches_reach_everyone_and_merge_with_one_undo ... ok
+test document::tests::joining_through_a_hub_takes_the_sharers_stack_and_path_mappings ... ok
+test document::tests::going_back_from_the_activity_reaches_everyone ... ok
+test document::tests::one_restored_layer_reaches_everyone_in_one_step ... ok
+test document::tests::one_edit_taken_back_alone_reaches_everyone ... ok
+test document::tests::restores_replay_nothing_on_the_ui_thread ... ok
+test document::tests::saving_a_template_copy_keeps_its_external_media ... ok
+test document::tests::others_see_what_someone_is_changing_until_they_stop ... ok
+test document::tests::shared_versions_reach_everyone_and_restore_in_one_step ... ok
+test document::tests::simultaneous_edits_are_told_to_both ... ok
+test document::tests::sublayers_made_while_sharing_through_a_hub_stack_the_same_for_both ... ok
+test document::tests::sublayers_made_while_sharing_a_folder_stack_the_same_for_both ... ok
+test document::tests::two_documents_share_a_project_through_a_hub ... ok
+test document::tests::two_documents_sharing_a_folder_see_each_others_edits ... ok
+test document::tests::versions_are_saved_with_the_project ... ok
+test document::tests::what_bae_does_by_itself_is_no_change_of_the_users ... ok
+test document::tests::the_names_people_go_by_reach_the_others ... ok
+test document::tests::working_online_does_not_join_an_empty_mount_point ... ok
+test emergency::tests::a_recovery_copy_is_replaced_by_a_complete_one ... ok
+test emergency::tests::the_recovery_copy_holds_the_project ... ok
+test document::tests::working_offline_then_online_summarizes_the_merge ... ok
+test expr_corpus::tests::math_is_counted_by_member_and_names_nothing_else ... ok
+test expr_corpus::tests::refusals_name_the_stage_and_token_kind_only ... ok
+test file_association::registration::tests::a_newer_bae_takes_over_from_an_older_one ... ok
+test file_association::registration::tests::one_open_with_entry_for_an_upgraded_project ... ok
+test file_association::registration::tests::only_a_program_that_is_gone_is_replaced ... ok
+test file_association::registration::tests::other_apps_stay ... ok
+test file_association::registration::tests::test_copies_do_not_stay_registered ... ok
+test file_association::registration::tests::the_first_start_registers_and_the_next_writes_nothing ... ok
+test file_association::registration::tests::the_older_program ... ok
+test file_association::tests::buttons_follow_the_default_app ... ok
+test file_association::tests::other_requests_are_not_run ... ok
+test file_association::tests::project_folders_name_their_class ... ok
+test files::tests::a_copy_for_an_older_after_effects_leaves_the_open_project_alone ... ok
+test files::tests::a_missing_template_falls_back_to_a_blank_project ... ok
+test files::tests::a_motion_graphics_template_opens_its_project ... ok
+test files::tests::a_project_of_an_older_after_effects_is_saved_to_another_file ... ok
+test files::tests::after_effects_projects_save_in_place_and_can_switch_to_bae ... ok
+test files::tests::alerts_ask_and_run_the_command_again ... ok
+test files::tests::an_ae_project_can_be_saved_without_what_it_cannot_have ... ok
+test files::tests::close_alert_and_quit_save_changes_in_place ... ok
+test files::tests::errors_are_alerts ... ok
+test files::tests::failures_are_reported_and_keep_the_project ... ok
+test files::tests::increment_and_save_and_revert ... ok
+test files::tests::project_extensions ... ok
+test files::tests::save_a_copy_keeps_the_open_project ... ok
+test files::tests::save_as_then_open_roundtrip ... ok
+test files::tests::save_targets_never_nest_projects ... ok
+test files::tests::stale_ae_save_refuses_to_close_or_replace_the_external_edit ... ok
+test files::tests::unsaved_changes_ask_before_the_project_goes_away ... ok
+test folders::tests::folders_are_added_and_removed ... ok
+test folders::tests::the_list_says_what_is_in_each_folder ... ok
+test i18n::tests::a_hidden_edit_offers_its_layer_only_when_the_user_may_write ... ok
+test i18n::tests::a_locked_layer_failure_names_the_layer ... ok
+test i18n::tests::edit_notices_name_the_agent_the_property_and_the_layer ... ok
+test i18n::tests::every_gpu_kind_has_chinese ... ok
+test i18n::tests::file_menu_and_dialog_strings_have_chinese ... ok
+test i18n::tests::table_has_unique_keys ... ok
+test illustrator_link::tests::a_comp_is_made_for_the_artwork ... ok
+test illustrator_link::tests::a_turn_and_its_frame_fit_into_one ... ok
+test illustrator_link::tests::artwork_from_before_is_not_taken_for_the_new_copy ... ok
+test illustrator_link::tests::only_the_panel_is_answered ... ok
+test illustrator_link::tests::the_user_gets_back_what_they_copied_last ... ok
+test illustrator_link::tests::who_was_in_the_way_is_said ... ok
+test last_line::tests::a_project_is_remembered_on_its_branch_and_forgotten_on_the_main_line ... ok
+test mcp_cli::tests::no_command_of_the_app_is_without_its_schema ... ok
+test misplaced::tests::files_in_the_wrong_place_are_told_once ... ok
+test pack_cli::tests::a_font_file_is_known_by_all_of_its_names ... ok
+test pack_cli::tests::a_package_with_trimmed_movies_sounds_as_the_project_did ... ok
+test pack_cli::tests::output_names ... ok
+test plugin_failures::tests::a_cause_comes_with_what_to_do ... ok
+test plugin_failures::tests::load_failures_are_one_line_and_one_box ... ok
+test plugin_failures::tests::the_box_names_a_few_and_counts_the_rest ... ok
+test plugin_failures::tests::the_box_names_what_a_plugin_lacks ... ok
+test plugin_waits::tests::a_plugin_that_waits_is_named_with_what_it_says ... ok
+test recent::tests::a_project_cut_off_in_its_upgrade_is_back ... ok
+test recent::tests::newest_first_once_each_at_most_kept ... ok
+test recent::tests::projects_are_added_by_their_time_and_removed ... ok
+test recent::tests::the_most_recent_project_opens ... ok
+test save_roundtrip::close_keyframes_with_equal_and_different_values_survive_save ... ok
+test save_roundtrip::ctrl_s_right_after_the_second_keyframe_writes_it ... ok
+test save_roundtrip::demo_project_reads_back_identically ... ok
+test save_roundtrip::edit_then_save::enter_and_save_in_one_frame_save_after_the_edit ... ok
+test save_roundtrip::edit_then_save::quit_waits_too_and_other_commands_are_not_held ... ok
+test save_roundtrip::edit_then_save::save_while_typing_commits_the_value_first ... ok
+test save_roundtrip::interpolation_and_ease_survive_save ... ok
+test save_roundtrip::two_position_keyframes_survive_save_as_bae_and_baez ... ok
+test save_roundtrip::ui_flow::alt_shift_p_twice_then_save_keeps_both_keyframes ... ok
+test save_roundtrip::ui_flow::space_types_in_text_fields_and_plays_otherwise ... ok
+test save_roundtrip::undo_and_redo_before_saving_keep_the_shown_keyframes ... ok
+test session::tests::the_newest_reports_since_the_session_are_kept ... ok
+test sharing_followups::a_folder_nobody_shares_that_cannot_be_written_is_edited_alone ... ok
+test acceptance::shortcut_sweep::every_ae_shortcut_runs_its_catalog_action ... ok
+test sharing_followups::a_selection_too_large_to_send_is_told ... ok
+test sharing_followups::sharing_an_empty_mount_point_makes_nothing_there ... ok
+test sharing_followups::the_toolbar_notes_follow_the_state ... ok
+test sharing_read_only::a_read_only_member_cannot_change_versions_or_branches ... ok
+test sharing_read_only::a_read_only_member_cannot_edit_undo_or_redo ... ok
+test sharing_followups::a_reconnect_that_never_catches_up_does_not_keep_the_notices_off ... ok
+test sharing_read_only::a_read_only_member_runs_scripts_that_only_read ... ok
+test sharing_read_only::a_read_only_member_makes_no_automatic_snapshots ... ok
+test sharing_read_only::a_read_only_project_says_so_and_greys_undo ... ok
+test sharing_safety::a_link_that_fails_to_close_is_told_and_leaves_the_project_unsaved ... ok
+test sharing_safety::a_playhead_back_where_it_was_sent_leaves_nothing_due ... ok
+test sharing_read_only::a_read_only_member_writes_no_name ... ok
+test sharing_safety::a_replaced_projects_link_is_waited_for_before_quitting ... ok
+test sharing_safety::an_edit_is_unsaved_until_the_hub_has_it ... ok
+test sharing_safety::a_project_nobody_edited_is_not_unsaved_while_the_hub_is_silent ... ok
+test sharing_safety::back_online_the_project_is_unsaved_only_with_offline_edits ... ok
+test sharing_safety::edits_a_hub_lost_count_as_arrived_only_once_it_has_them_again ... ok
+test sharing_safety::offline_edits_stay_unsaved_after_stop_sharing ... ok
+test sharing_safety::edits_after_the_folder_went_away_stay_unsaved_after_stop_sharing ... ok
+test sharing_safety::opening_another_project_asks_about_unsent_edits ... ok
+test sharing_safety::only_a_save_elsewhere_leaves_a_shared_folder ... ok
+test sharing_safety::quitting_after_stop_sharing_with_unsent_edits_asks ... ok
+test sharing_safety::quitting_with_edits_the_hub_did_not_confirm_asks ... ok
+test sharing_safety::save_as_from_the_question_keeps_the_unsent_edits ... ok
+test sharing_safety::replacing_another_project_leaves_the_shared_folder ... ok
+test sharing_safety::save_as_onto_a_baez_others_edit_is_refused ... ok
+test sharing_safety::save_as_onto_a_shared_folder_is_refused ... ok
+test emergency::tests::the_recovery_copy_is_on_this_computer_while_the_folder_is_away ... ok
+test sharing_safety::the_others_edits_arriving_after_working_offline_are_no_unsaved_change ... ok
+test sharing_safety::the_versions_are_judged_apart_from_the_project ... ok
+test sharing_safety::versions_not_synced_at_stop_sharing_stay_unsaved ... ok
+test shell::import_options::tests::photoshop_files_are_layered_and_every_format_is_acceptable ... ok
+test shell::import_options::tests::stills_offer_a_named_sequence_checked_when_one_of_a_series ... ok
+test shell::mac_cursor::tests::a_pointer_has_a_picture_for_every_display ... ok
+test shell::mac_cursor::tests::only_the_view_with_our_pointer_shows_it ... ok
+test shell::mac_quit::tests::macos_ends_bae_only_when_there_is_nothing_to_ask ... ok
+test shell::menu::tests::a_key_equivalent_with_other_modifiers_goes_to_the_ui ... ok
+test shell::menu::tests::ampersands_survive_the_native_menu ... ok
+test shell::menu::tests::chords_become_native_accelerators ... ok
+test shell::menu::tests::contributed_ids_are_namespaced ... ok
+test shell::menu::tests::items_show_keymap_shortcuts ... ok
+test shell::menu::tests::menu_bar_is_ae_with_bae_extras ... FAILED
+test shell::menu::tests::menu_ids_map_to_invocations ... ok
+test shell::menu::tests::open_recent_items_open_their_project ... ok
+test shell::menu::tests::switch_to_items_switch_to_their_line ... ok
+test shell::menu::tests::the_title_bar_follows_light_and_dark_workbenches ... ok
+test shell::menu::tests::undo_items_say_what_they_undo ... ok
+test sharing_safety::switching_to_a_branch_is_no_edit ... ok
+test shell::numpad::tests::a_sent_insert_is_not_the_numpads ... ok
+test shell::numpad::tests::ctrl_counts_right_after_a_click ... ok
+test shell::numpad::tests::numpad_enter_is_marked ... ok
+test shell::numpad::tests::numpad_presses_become_their_own_keys ... ok
+test shell::numpad::tests::queued_modifier_changes_count ... ok
+test shell::open_documents::tests::a_recent_project_has_to_be_there ... ok
+test shell::open_documents::tests::open_urls_reaches_the_sink ... ok
+test shell::menu::tests::windows_menus_get_ae_mnemonics ... ok
+test shell::redraws::tests::files_are_named_shortly ... ok
+test shell::redraws::tests::what_the_user_does_and_playback_are_not_said ... ok
+test shell::save_guard::tests::a_typed_name_that_becomes_a_project_picks_it ... ok
+test shell::save_guard::tests::after_the_dialog_is_up_any_way_into_a_project_picks_it ... ok
+test shell::save_guard::tests::new_names_and_files_stay_the_dialogs_answer ... ok
+test shell::redraws::tests::a_minute_of_pictures_nobody_asked_for_is_said_once ... ok
+test shell::save_guard::tests::walking_into_a_project_from_its_folder_picks_it ... ok
+test shell::save_guard::tests::the_first_navigation_and_plain_folders_are_let_through ... ok
+test shell::screen_tests::monitors_in_points ... ok
+test shell::upkeep::tests::what_takes_long_is_done_less_often_and_at_once_after_a_click ... ok
+test shell::win_keys::tests::a_shortcut_with_alt_opens_no_menu_and_the_other_letters_do ... ok
+test shell::win_keys::tests::alt_wheel_releases_to_the_editor_and_the_next_bare_alt_opens_the_menu ... ok
+test shell::win_keys::tests::ctrl_v_pastes_without_text_on_the_clipboard ... ok
+test shell::win_keys::tests::f10_without_alt_becomes_a_plain_key ... ok
+test shell::window_state::tests::round_trips_through_settings_file ... ok
+test ui::about::tests::every_button_of_the_page_does_what_it_says ... ok
+test ui::about::tests::the_picture_is_read ... ok
+test ui::clear_cache::tests::sizes_read_like_aes ... ok
+test ui::downloads::tests::without_the_site_there_is_github ... ok
+test ui::home::tests::dates_and_ages ... ok
+test shell::script_bindings::tests::installed_grid_actions_follow_the_plugin_lifetime_in_an_open_document ... ok
+test ui::renderer::tests::hdr_frames_show_through_the_ui ... ok
+test ui::renderer::tests::hdr_keeps_a_ui_texture_per_window_size ... ok
+test ui::renderer::tests::a_window_that_is_not_in_hdr_shows_float_frames_too ... ok
+test ui::renderer::tests::the_ui_keeps_its_colours_in_hdr ... ok
+test ui::step_notice::tests::what_failed_of_a_step_stays_until_the_next_step ... ok
+test ui::renderer::tests::offscreen_frames_follow_hdr_on_and_off ... ok
+test ui::workspace::notice_tests::the_corner_is_free_once_the_notice_is_gone ... ok
+test ui::workspace::notice_tests::a_notice_with_a_link_stays_longer_and_while_hovered ... ok
+test ui_text::every_shortcut_row_has_a_unique_name ... ok
+test ui_text::every_command_panel_and_action_has_a_chinese_name ... ok
+test ui_text::invisible_characters_draw_nothing ... ok
+test ui_text::invisible_characters_draw_nothing_when_a_font_maps_them ... ok
+test ui_text::ui_code_uses_the_menu_button_with_a_system_glyph ... ok
+test unlike_illustrator::tests::differences_are_one_line_and_one_box ... ok
+test updates::tests::a_copy_that_cannot_change_itself_says_where_to_get_it ... ok
+test updates::tests::a_new_version_is_offered_downloaded_and_installed ... ok
+test ui_text::ui_text_glyphs_are_in_the_ui_fonts ... ok
+test updates::tests::the_box_stays_in_its_corner ... ok
+test updates::tests::the_first_start_and_the_way_back_are_told ... ok
+test updates::tests::only_who_asks_hears_that_there_is_nothing ... ok
+test view_state::tests::no_record_or_missing_comps_open_the_first_comp ... ok
+test view_state::tests::an_ae_project_opens_with_the_comps_that_were_open ... ok
+test sharing_safety::save_as_while_shared_moves_the_project_off_the_old_link ... ok
+test view_state::tests::opening_a_project_keeps_the_session_and_its_audio_device ... ok
+test view_state::tests::saved_comps_and_times_come_back ... ok
+test view_state::tests::packing_keeps_the_open_comps ... ok
+test view_state::tests::the_plugins_a_project_uses_are_read_first ... ok
+
+failures:
+
+---- acceptance::menus::shortcuts_run_once_whichever_panel_has_focus stdout ----
+
+thread 'acceptance::menus::shortcuts_run_once_whichever_panel_has_focus' (175090) panicked at crates/bae-shell/../../apps/bae/src/acceptance/mod.rs:1192:5:
+Cmd+Y opened no Solid Settings
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+   2: new_solid
+             at ./../../apps/bae/src/acceptance/mod.rs:1192:5
+   3: shortcuts_run_once_whichever_panel_has_focus
+             at ./../../apps/bae/src/acceptance/menus.rs:434:9
+   4: {closure#0}
+             at ./../../apps/bae/src/acceptance/menus.rs:412:50
+   5: call_once<bae_shell::acceptance::menus::shortcuts_run_once_whichever_panel_has_focus::{closure_env#0}, ()>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+   6: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- shell::menu::tests::menu_bar_is_ae_with_bae_extras stdout ----
+
+thread 'shell::menu::tests::menu_bar_is_ae_with_bae_extras' (226238) panicked at crates/bae-shell/../../apps/bae/src/shell/menu.rs:1637:9:
+assertion `left == right` failed
+  left: ["History", "Agent Activity", "Proposals", "Collaborators", "Version History", "Activity Log", "Plug-in Market..."]
+ right: ["---", "History", "Agent Activity", "Proposals", "Collaborators", "Version History", "Activity Log"]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+   2: core::panicking::assert_failed_inner
+   3: assert_failed<[alloc::string::String], [&str; 7]>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:407:5
+   4: menu_bar_is_ae_with_bae_extras
+             at ./../../apps/bae/src/shell/menu.rs:1637:9
+   5: {closure#0}
+             at ./../../apps/bae/src/shell/menu.rs:1597:40
+   6: call_once<bae_shell::shell::menu::tests::menu_bar_is_ae_with_bae_extras::{closure_env#0}, ()>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+   7: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    acceptance::menus::shortcuts_run_once_whichever_panel_has_focus
+    shell::menu::tests::menu_bar_is_ae_with_bae_extras
+
+test result: FAILED. 721 passed; 2 failed; 20 ignored; 0 measured; 0 filtered out; finished in 714.78s
+
+error: test failed, to rerun pass `-p bae-shell --lib`
+error: 1 target failed:
+    `-p bae-shell --lib`

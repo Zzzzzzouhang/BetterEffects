@@ -1,0 +1,40 @@
+mac: of 4c55f801797f860561dc934570e022800b138e4e (Merge branch 'fix/copy-is-not-the-pad' into next/0.2.7), 07:26 UTC
+ok 460s clippy
+ok 252s  -p bae-media --lib -- sequence:: playback: 11 passed, 0 failed, 1 ignored
+ok 18s  -p bae-media --test prores_movie: 1 passed, 0 failed, 2 ignored
+ok 153s  -p bae-interop-ae: 329 passed, 0 failed, 0 ignored
+ok 260s  -p bae-import: 8 passed, 0 failed, 1 ignored
+ok 83s  -p bae-model --lib -- asset: 12 passed, 0 failed, 0 ignored
+ok 112s  -p bae-motion --lib -- import: 0 passed, 0 failed, 0 ignored
+ok 296s  -p bae-ui-motion --lib -- numbered_pictures close timeline import alphabetical folder: 240 passed, 0 failed, 1 ignored
+RED 101 1088s  -p bae-shell --lib: 721 passed, 2 failed, 20 ignored
+test acceptance::menus::shortcuts_run_once_whichever_panel_has_focus ... FAILED
+test acceptance::menus::shortcuts_shown_in_menus_match_ae ... ok
+test acceptance::menus::text_fields_keep_delete_undo_and_select_all ... ok
+test acceptance::menus::undo_labels_name_the_variant_in_english ... ok
+test shell::menu::tests::menu_bar_is_ae_with_bae_extras ... FAILED
+test shell::menu::tests::menu_ids_map_to_invocations ... ok
+test shell::menu::tests::open_recent_items_open_their_project ... ok
+test shell::menu::tests::switch_to_items_switch_to_their_line ... ok
+thread 'acceptance::menus::shortcuts_run_once_whichever_panel_has_focus' (175090) panicked at crates/bae-shell/../../apps/bae/src/acceptance/mod.rs:1192:5:
+Cmd+Y opened no Solid Settings
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+thread 'shell::menu::tests::menu_bar_is_ae_with_bae_extras' (226238) panicked at crates/bae-shell/../../apps/bae/src/shell/menu.rs:1637:9:
+assertion `left == right` failed
+  left: ["History", "Agent Activity", "Proposals", "Collaborators", "Version History", "Activity Log", "Plug-in Market..."]
+ right: ["---", "History", "Agent Activity", "Proposals", "Collaborators", "Version History", "Activity Log"]
+test result: FAILED. 721 passed; 2 failed; 20 ignored; 0 measured; 0 filtered out; finished in 714.78s
+
+error: test failed, to rerun pass `-p bae-shell --lib`
+error: 1 target failed:
+    `-p bae-shell --lib`
+ok 2357s release build, bae is 43523792 bytes
+ok package
+| `BAE-0.2.5-aarch64-macos.dmg` | 25.52 MiB (26,756,816 B) | 20.00 MiB | -5.52 MiB (-27.6%) | over (not enforced) |
+| `BAE.app` (unpacked) | 45.32 MiB (47,518,854 B) | 44.00 MiB | -1.32 MiB (-3.0%) | over (not enforced) |
+| `bae` (app) | 41.51 MiB (43,523,792 B) | 42.00 MiB | +0.49 MiB (1.2%) | PASS |
+| Artifact | Size | Budget | Headroom | Result |
+ok what the package needs
+ok smoke: smoke test passed: 30 frames 1280×720 offscreen in 271.3 ms (9.04 ms/frame) on Apple Paravirtual device (Metal, integrated)
+mac: done, 85 minutes, 08:51 UTC
