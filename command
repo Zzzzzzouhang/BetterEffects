@@ -1,0 +1,1 @@
+cargo test --locked --release -p bae-media --test prores_movie -- --include-ignored --nocapture --test-threads 1 2>&1 | grep -a -A8 "^test \|test result\|^error\|panicked\|frames a second\|bytes in" | cut -c1-300

@@ -1,0 +1,13 @@
+test a_movie_of_more_than_4_gib ... 4632826942 bytes in 54.0 s
+ok
+test every_profile_is_read_with_its_alpha_tags_and_sound ... ok
+test how_fast ... prores422proxy: 10.9 frames a second, 4 at a time, 151 Mbit/s at 25
+prores422lt: 10.4 frames a second, 4 at a time, 330 Mbit/s at 25
+prores422: 9.8 frames a second, 4 at a time, 488 Mbit/s at 25
+prores422hq: 9.2 frames a second, 4 at a time, 729 Mbit/s at 25
+prores4444: 11.8 frames a second, 4 at a time, 2974 Mbit/s at 25
+prores4444xq: 9.3 frames a second, 4 at a time, 3537 Mbit/s at 25
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 79.42s
+
