@@ -1,0 +1,4 @@
+# #2725 the resident plug-ins write no key states any more; to come: the cause of the Ctrl+Y test
+a | build -p bae-aex-runner --bins --examples
+a | -p bae-aex-runner --lib --test stays
+b m | -p bae-shell --lib -- acceptance::menus
