@@ -19,7 +19,7 @@ use bae_model::{FrameRate, PrimPath, Stage, Time, TimeRange};
 use bae_render::cache::{FrameCache, FrameKey};
 use bae_render::{AnimEvaluator, IRect, OutputTarget, RenderPurpose};
 use std::collections::VecDeque;
-use std::sync::{Arc, Condvar, Mutex, Weak};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard, Weak};
 use std::time::{Duration, Instant};
 
 pub(crate) mod idle;
@@ -453,6 +453,9 @@ struct DisplayCache {
     /// or one reserving all the memory for other programs (a disk cache
     /// test) left every other test's RAM cache no room while it ran.
     ram_budget: &'static bae_media::memory::SharedBudget,
+    /// What the preferences said when a frame was asked for last ([`memory_prefs`], the
+    /// first in bytes).
+    prefs: Option<(u64, i64, bool)>,
     /// Requested frames that could be displayed but could not be cached in RAM.
     uncached: Vec<Time>,
     scene: Option<SceneKey>,
@@ -478,6 +481,7 @@ impl Default for DisplayCache {
             ram: FrameCache::shared_in(0, ram_budget),
             kept: kept::Kept::default(),
             ram_budget,
+            prefs: None,
             uncached: Vec::new(),
             scene: None,
             revision: 1,
@@ -1516,6 +1520,12 @@ impl PlaybackPreview {
         state.cache.ram_budget.bytes()
     }
 
+    /// One look at the memory of this computer.
+    #[cfg(test)]
+    pub(crate) fn ask_the_system(&self) -> u64 {
+        ram_budget_now(&self.shared, 0, false)
+    }
+
     /// The comps and resolutions kept that are not on screen, with how many frames each has.
     #[cfg(test)]
     pub(crate) fn kept_views(&self) -> Vec<(PrimPath, [u32; 2], usize)> {
@@ -1741,10 +1751,12 @@ impl PlaybackPreview {
             state.cache.revision += 1;
         }
         let reverse = state.demand.as_ref().is_some_and(|d| d.reverse);
+        let gpu = (budget_mib.max(0) as u64) << 20;
+        state.cache.prefs = Some((gpu, reserved_gb, explicit));
         state.cache.sync(
             stage,
             &key,
-            (budget_mib.max(0) as u64) << 20,
+            gpu,
             ram_budget_now(&self.shared, reserved_gb, explicit),
             PlayOrder::playing(time, range, looping, reverse, rate),
         );
@@ -2199,6 +2211,43 @@ fn failed(shared: &Shared, epoch: u64, scene: &Scene, time: Time, error: &str) {
             ctx.request_repaint();
         }
         shared.changed.notify_all();
+    }
+}
+
+/// How often the memory is looked at while no frame is asked for.
+const LOOK_AGAIN: Duration = Duration::from_secs(1);
+
+impl Shared {
+    /// Waits for something to do. Meanwhile the frames in RAM stay within what the system can
+    /// spare: with each frame asked for they do anyway, but the interface may rest, or BAE be
+    /// behind the program that needs the memory.
+    fn wait<'a>(&'a self, state: MutexGuard<'a, Mailbox>) -> MutexGuard<'a, Mailbox> {
+        let Some((gpu, reserved_gb, explicit)) = state.cache.prefs else {
+            return self.changed.wait(state).unwrap();
+        };
+        if state.cache.ram_budget.bytes() == 0 {
+            return self.changed.wait(state).unwrap();
+        }
+        let (state, rested) = self.changed.wait_timeout(state, LOOK_AGAIN).unwrap();
+        if !rested.timed_out() {
+            return state;
+        }
+        drop(state);
+        let budget = ram_budget_now(self, reserved_gb, explicit);
+        let mut state = self.state.lock().unwrap();
+        let held = state.cache.ram_budget.bytes();
+        if budget < held {
+            let order = state.demand.as_ref().and_then(PlayOrder::of);
+            state.cache.fit(gpu, budget, order);
+            // (The rest may be other viewers', who look themselves.)
+            if state.cache.ram_budget.bytes() < held
+                && let Some(d) = &state.demand
+            {
+                // The green bar.
+                d.repaint.request_repaint();
+            }
+        }
+        state
     }
 }
 
@@ -3257,13 +3306,33 @@ fn ram_budget_now(shared: &Shared, reserved_gb: i64, explicit: bool) -> u64 {
         }
         sample.available = Some(available);
     }
-    governor.allowed(
+    let budget = governor.allowed(
         (reserved_gb, explicit),
         installed,
         sample,
         pressure,
         Instant::now(),
-    )
+    );
+    // (Tests are never in front.)
+    let in_front = cfg!(test) || bae_platform::process::is_active();
+    behind_or_not(budget, in_front, installed, free, sample.cached)
+}
+
+/// `budget` while the user is at BAE; behind another program no more than leaves that one room
+/// ([`bae_platform::memory::room_behind`]).
+fn behind_or_not(
+    budget: u64,
+    in_front: bool,
+    installed: Option<u64>,
+    free: Option<u64>,
+    held: u64,
+) -> u64 {
+    let Some(free) = free.filter(|_| !in_front) else {
+        return budget;
+    };
+    let floor = preview_floor(installed);
+    let room = bae_platform::memory::room_behind(installed, free, held, floor);
+    budget.min(room / RAM_BLOCK * RAM_BLOCK)
 }
 
 /// After it shrank, the RAM preview's budget grows again only this much
@@ -3943,6 +4012,35 @@ mod tests {
         for second in 13..30 {
             let other = if second % 8 < 4 { 2800 } else { 3200 };
             assert_eq!(budget(second, 4200, other, 6700 - other), first - 1024);
+        }
+    }
+
+    /// Behind another program the preview gives memory back once a sixteenth of the computer's
+    /// is all that is free (4 GiB at least), until a twelfth is; in front it does not.
+    #[test]
+    fn the_preview_makes_room_only_behind_other_programs() {
+        let gib = 1u64 << 30;
+        let budget = |in_front, installed, free, held| {
+            let (free, installed) = (Some(free), Some(installed * gib));
+            super::behind_or_not(30 * gib, in_front, installed, free, held)
+        };
+        // 128 GiB: from 8 on, until 10 2/3 are free.
+        assert_eq!(budget(false, 128, 9 * gib, 20 * gib), 21 * gib);
+        let left = budget(false, 128, 6 * gib, 20 * gib);
+        let free = 6 * gib + 20 * gib - left;
+        let enough = 128 * gib / 12;
+        assert!(
+            (enough..enough + super::RAM_BLOCK).contains(&free),
+            "{free}"
+        );
+        // What was seen last stays: 4 GiB of it here.
+        assert_eq!(budget(false, 128, gib, 5 * gib), 4 * gib);
+        assert_eq!(budget(false, 128, gib, 2 * gib), 2 * gib);
+        // 16 GiB: from 4 on.
+        assert_eq!(budget(false, 16, 5 * gib, 3 * gib), 4 * gib);
+        assert!(budget(false, 16, 3 * gib, 3 * gib) < gib);
+        for (installed, free) in [(128, gib), (16, gib), (16, 0)] {
+            assert_eq!(budget(true, installed, free, 20 * gib), 30 * gib);
         }
     }
 

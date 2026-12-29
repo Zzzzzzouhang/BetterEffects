@@ -140,6 +140,25 @@ pub fn is_in_front() -> bool {
     false
 }
 
+/// Whether the user is at this program: a window of its own is in front (Windows), it is the
+/// active one (macOS). Where the system does not say, they are.
+pub fn is_active() -> bool {
+    #[cfg(windows)]
+    return is_in_front();
+    #[cfg(target_os = "macos")]
+    return objc2::rc::autoreleasepool(|_| {
+        use objc2::{class, msg_send, rc::Retained, runtime::AnyObject};
+        // SAFETY: plain getters of AppKit's for any thread.
+        unsafe {
+            let own = class!(NSRunningApplication);
+            let own: Option<Retained<AnyObject>> = msg_send![own, currentApplication];
+            own.is_none_or(|own| msg_send![&*own, isActive])
+        }
+    });
+    #[cfg(not(any(windows, target_os = "macos")))]
+    true
+}
+
 /// Puts `window` (an HWND) of the process `pid` before this program's, which has to be the
 /// one in front: no other may do that. Windows only.
 pub fn bring_forward(pid: u32, window: usize) {

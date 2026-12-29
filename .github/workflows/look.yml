@@ -1,0 +1,20 @@
+name: tmp slow snd
+on: { push: { branches: ['tmp/slow-look'] } }
+permissions: { contents: write }
+concurrency: { group: 'tmp/slow-look', cancel-in-progress: true }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0 }
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install || rustup show
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: x86_64-pc-windows-msvc-build, save-if: false }
+      - run: |
+          mkdir r; (cargo test --locked -p bae-ui-motion --lib -- tests::playback_views 2>&1 || true) | tee r/all.txt; (cargo test --locked -p bae-ui-motion --lib -- a_look_at_the_memory --ignored --nocapture 2>&1 || true) | tee -a r/all.txt
+          grep -a 'a look at\|^error\|test result\|panicked\|FAILED' r/all.txt > r/log.txt || true
+      - if: always()
+        run: cd r && git init -q && git config user.email r@example.invalid && git config user.name result && git add log.txt && git commit -qm result && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/tmp/result-slow-look

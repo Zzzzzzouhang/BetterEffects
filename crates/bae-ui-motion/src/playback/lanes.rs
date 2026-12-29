@@ -834,7 +834,7 @@ pub(super) fn worker(
                     }
                 }
                 // Frames finishing on the GPU or a new demand wake us.
-                state = shared.changed.wait(state).unwrap();
+                state = shared.wait(state);
             }
         };
         bae_gpu::warm_up::raise_priority(urgent);

@@ -85,6 +85,25 @@ pub fn reserve(installed: Option<u64>, requested: u64) -> u64 {
         .max(requested)
 }
 
+/// While another program is in front, that one comes first: BAE gives memory back once less than
+/// the first part of the computer's is free, and until the second is; the least that stands
+/// for the first. (In front it keeps to [`reserve`].)
+const BEHIND: (u64, u64, u64) = (16, 12, 4 << 30);
+
+/// How much BAE may hold behind other programs ([`BEHIND`]), with `held` now and `free` left. It
+/// goes no lower than `floor` for them.
+pub fn room_behind(installed: Option<u64>, free: u64, held: u64, floor: u64) -> u64 {
+    let (first, second, least) = BEHIND;
+    let from = (installed.unwrap_or_default() / first).max(least);
+    match free.checked_sub(from) {
+        Some(spare) => held.saturating_add(spare),
+        None => {
+            let missing = from / second * first - free;
+            held.saturating_sub(missing).max(floor.min(held))
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Pressure {
     Normal,
