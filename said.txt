@@ -1,0 +1,52 @@
+window -8 -8 1928 1040 in front: True
+prepared after 17 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [3.02, 2.38, 2.94] s
+== the end of the work area
+   the work area is named from 552 to 1569, the bar of a layer as long as the comp from 543 to 1594
+   (2 s)
+== a frame around the bars, then the end of one dragged
+   framed: Blue 0.40 to 3.00 * / Words 0.00 to 4.00 * / Red 0.00 to 4.00 * / Green 0.00 to 4.00 *
+   dragged: Blue 0.40 to 2.72 * / Words 0.00 to 4.00 * / Red 0.00 to 4.00 * / Green 0.00 to 4.00 *
+   one Ctrl+Z: as before
+   (29 s)
+scene: {"changed":["/comps/MOUSE","/Folder","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/comps
+== a frame around the bars, then the start of one dragged
+   framed: Blue 0.40 to 3.00 * / Words 0.00 to 4.00 * / Red 0.00 to 4.00 * / Green 0.00 to 4.00 *
+   dragged: Blue 0.60 to 3.00 * / Words 0.00 to 4.00 * / Red 0.00 to 4.00 * / Green 0.00 to 4.00 *
+   one Ctrl+Z: as before
+   (30 s)
+scene: {"changed":["/Folder","/comps/MOUSE","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/comps
+== a frame around the bars, then one moved
+   framed: Blue 0.40 to 3.00 * / Words 0.00 to 4.00 * / Red 0.00 to 4.00 * / Green 0.00 to 4.00 *
+   dragged: Blue 0.60 to 3.20 * / Words 0.20 to 4.20 * / Red 0.20 to 4.20 * / Green 0.20 to 4.20 *
+   one Ctrl+Z: as before
+   (30 s)
+scene: {"changed":["/Folder","/comps/MOUSE","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/comps
+== New Folder's button, then “Clips” typed and Enter
+   the project has: Picture, solids, Green, Red, Blue, MOUSE, Folder, Untitled 1
+   (7 s)
+scene: {"changed":["/Untitled_1","/Folder","/comps/MOUSE","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layer
+== Ctrl+Alt+Shift+N, then “Clips” typed and Enter
+   the project has: Picture, solids, Green, Red, Blue, MOUSE, Folder, Untitled 1
+   (6 s)
+scene: {"changed":["/Untitled_1","/Folder","/comps/MOUSE","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layer
+== File ▸ New ▸ New Folder, then “Clips” typed and Enter
+   the project has: Picture, solids, Green, Red, Blue, MOUSE, Folder, Untitled 1
+   (15 s)
+scene: {"changed":["/Untitled_1","/Folder","/comps/MOUSE","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layer
+== Ctrl+W in the Timeline with four comps open
+panels: COMError(-2147220991, 'An event was unable to invoke any of the subscribers', (N
+   tabs: ['Composition Three', 'Timeline Three', 'Timeline Columns', 'Timeline MOUSE', 'Timeline MOUSE · Close', 'Composition', 'Timeline One', 'Timeline One · Close', 'Timeline Two', 'Timeline Two · Close', 'Timeline Three', 'Timeline Three · Close', 'Composition', 'Composition Three', 'Composition Three · Close Panel', 'Composition Navigator: Three', 'Composition Three · Lock', 'Composition Mini-Flowchart', 'Timeline Three · Panel Group', 'Composition Three · Panel Group', 'Timeline Layer Pane Width']
+   Ctrl+W 1: ['Composition Three', 'Composition', 'Composition', 'Composition Three', 'Composition Three · Close Panel', 'Composition Navigator: Three', 'Composition Three · Lock', 'Composition Three · Panel Group']
+   Ctrl+W 2: ['Composition Three', 'Composition', 'Composition', 'Composition Three', 'Composition Three · Close Panel', 'Composition Navigator: Three', 'Composition Three · Lock', 'Composition Three · Panel Group']
+   Ctrl+W 3: ['Composition Three', 'Composition', 'Composition', 'Composition Three', 'Composition Three · Close Panel', 'Composition Navigator: Three', 'Composition Three · Lock', 'Composition Three · Panel Group']
+   (12 s)
+== Ctrl+W in the Project panel
+scene: {"changed":["/Folder","/comps/Three","/comps/Two","/comps/One","/comps/MOUSE","/assets/solids/Null_1_3","/assets/solids/Null_1_2","/assets/solids/Null_1","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layer
+RESULT BAD no layer
+panels: COMError(-2147220991, 'An event was unable to invoke any of the subscribers', (N
+   new on the screen: ['Effect Controls (none) · Panel Group', 'Effect Controls (none) · Panel Menu', 'No layer selected', 'Resize Panels · Effect Controls (none) / Composition MOUSE', 'Select a layer to see its effects.']
+   panels gone: ['Blue', 'Click to open Project Settings and adjust project render settings.', 'Delete', 'Folder', 'Green', 'Interpret Footage', 'MOUSE', 'New Composition', 'New Folder', 'Picture', 'Project', 'Project Columns · Frame Rate', 'Project Columns · Label', 'Project Columns · Name', 'Project Columns · Size', 'Project Columns · Type', 'Project Items', 'Project Settings', 'Project · Close Panel', 'Project · Panel Group']
+   (38 s)
