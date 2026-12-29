@@ -1,0 +1,10 @@
+linux: of 6ddb9403f450717c2d836fd815e620e5e9713665 (tmp: train 4 of next/0.2.7), 08:03 UTC
+ok fmt
+ok tools/ci: Ran 25 tests in 0.055s
+ok tools/git: Ran 8 tests in 1.103s
+ok tools/merge-train: Ran 70 tests in 10.080s
+ok tools/progress-web: Ran 15 tests in 5.763s
+ok 171s clippy
+ok 27s  -p bae-platform: 53 passed, 0 failed, 0 ignored
+ok 96s  -p bae-motion --test commands --test photoshop --test items --test source_size --test take_over --test ffx: 132 passed, 0 failed, 0 ignored
+linux: done, 5 minutes, 08:08 UTC
