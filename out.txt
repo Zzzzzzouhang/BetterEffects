@@ -1,0 +1,10 @@
+Model name:                              AMD EPYC 9V74 80-Core Processor
+4 threads
+avx2 true
+copying a frame 26.5 ms 66355200
+PROXY alpha false: old 67 ms, new 57 ms, the same bytes; 150 Mbit/s at 25
+STANDARD alpha false: old 92 ms, new 79 ms, the same bytes; 486 Mbit/s at 25
+HQ alpha false: old 115 ms, new 100 ms, the same bytes; 728 Mbit/s at 25
+P4444 alpha false: old 165 ms, new 141 ms, the same bytes; 1092 Mbit/s at 25
+P4444 alpha true: old 171 ms, new 146 ms, the same bytes; 1188 Mbit/s at 25
+P4444_XQ alpha true: old 204 ms, new 172 ms, the same bytes; 1751 Mbit/s at 25
