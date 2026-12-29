@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5m 33s
+     Running unittests src\lib.rs (target\debug\build\bae-import/355255d285d577ec\out\bae_import-355255d285d577ec.exe)
+
+running 10 tests
+test drawings::tests::what_is_missing_is_said_once_in_a_line ... ok
+test tests::a_3d_model_takes_the_3d_model_label ... ok
+test drawings::tests::a_font_that_is_not_in_the_file_is_said_at_import ... ok
+test tests::component_import_probes_added_movie_and_audio_extensions ... ignored, requires the additional decoder samples and the offline component
+test tests::component_import_names_unsupported_camera_raw_without_suggesting_a_download ... ok
+test tests::sequence_names_follow_ae ... ok
+test xmp::tests::xmp_markers_as_ae_reads_them ... ok
+test tests::unlabeled_alpha_follows_the_preference ... ok
+test drawings::layer_tests::a_layer_stays_that_layer ... ok
+test tests::component_import_keeps_a_mixed_selection_in_one_batch ... ok
+
+test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+   Doc-tests bae_import
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

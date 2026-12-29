@@ -1,0 +1,8 @@
+win-a: of 546e782219dc7a609083e5ed215b7b9db141d3e2 (tmp: train 5 of next/0.2.7), 08:41 UTC
+ok 434s  -p bae-media --lib -- audio:: prores playback: 26 passed, 0 failed, 3 ignored
+ok 14s  -p bae-media --test prores_movie: 1 passed, 0 failed, 2 ignored
+ok 334s  -p bae-import: 9 passed, 0 failed, 1 ignored
+ok 87s  -p bae-model --lib -- asset: 12 passed, 0 failed, 0 ignored
+ok 294s  -p bae-ui-motion --lib -- unread_sounds footage_status import:: every_ session:: tools:: viewer: 288 passed, 0 failed, 2 ignored
+ok 197s  -p bae-ui --lib: 206 passed, 0 failed, 0 ignored
+win-a: done, 22 minutes, 09:03 UTC

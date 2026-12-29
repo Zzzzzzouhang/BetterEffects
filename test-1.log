@@ -1,0 +1,37 @@
+    Updating crates.io index
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7m 02s
+     Running unittests src\lib.rs (target\debug\build\bae-media/a898ec70aaa5ef5d\out\bae_media-a898ec70aaa5ef5d.exe)
+
+running 29 tests
+test audio::tests::sample_time_is_exact ... ok
+test audio::tests::memory_source_reads_ranges ... ok
+test audio::tests::waveform_peaks_and_levels ... ok
+test media_foundation::tests::seek_across_gops_and_resume_playback ... ok
+test mov_animation::tests::prores_speed ... ignored, measurement: BAE_BENCH_VIDEO
+test audio::tests::a_sound_nobody_reads_is_called_by_its_name ... ok
+test playback::measure::overlapping_sound_has_no_gaps ... ignored, a measurement: takes minutes, and all cores
+test playback::tests::a_device_that_does_not_ask_any_more_is_quiet ... ok
+test playback::tests::a_held_output_keeps_the_new_sound_and_lets_go_of_the_old ... ok
+test playback::tests::muted_monitor_keeps_consuming_pcm_and_recovers_its_gain ... ok
+test playback::tests::seek_discards_queued_audio_and_underruns_hold_the_dac_clock ... ok
+test playback::tests::the_default_output_opens_whatever_the_systems_threads_are ... ignored, leaves the process's thread pool single-threaded, needs an output device
+test library::tests::playback_queue_continues_after_a_truncated_frame ... ok
+test mov_animation::tests::prores_without_alpha_is_the_same_from_its_planes ... ok
+test prores::encode::tests::every_profile_and_size_comes_back ... ok
+test prores::tests::alpha_runs_and_differences ... ok
+test prores::encode::tests::threads_do_not_change_the_frame ... ok
+test prores::tests::golomb_codes ... ok
+test prores::tests::half_the_size_is_the_mean_of_each_four_samples ... ok
+test mov_animation::tests::half_a_prores_frame_looks_like_the_whole_one_made_smaller ... ok
+test prores::tests::prefixes_are_the_codes ... ok
+test prores::tests::untagged_sd_red_uses_bt601_but_an_explicit_matrix_wins ... ok
+test visual_audio::tests::a_layer_sounds_to_plug_ins_as_in_ae ... ok
+test visual_audio::tests::a_sine_reads_like_ae ... ok
+test visual_audio::tests::long_windows_match_the_direct_transform ... ok
+test visual_audio::tests::waveform_blocks_keep_their_extremes ... ok
+test prores::tests::idct_is_accurate_enough ... ok
+test prores::tests::damaged_frames_do_no_harm ... ok
+test prores::encode::tests::a_frame_is_as_large_as_the_profile_says ... ok
+
+test result: ok. 26 passed; 0 failed; 3 ignored; 0 measured; 205 filtered out; finished in 10.17s
+
