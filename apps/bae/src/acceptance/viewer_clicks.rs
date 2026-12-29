@@ -209,7 +209,8 @@ fn clicks_with_a_shaky_pointer_or_a_busy_frame() {
 }
 
 /// #2810: Space held down moves the picture under the mouse. The system sends the key again and
-/// again: the preview is as it was before, whether it played or not.
+/// again: the preview is as it was before, whether it played or not, also where the key and the
+/// button come in one frame (a slow one).
 #[test]
 fn space_held_to_pan_leaves_the_preview_as_it_was() {
     let mut h = gui();
@@ -221,7 +222,13 @@ fn space_held_to_pan_leaves_the_preview_as_it_was() {
         repeat,
         modifiers: Modifiers::NONE,
     };
-    for plays in [false, true] {
+    let button = |pos, pressed| Event::PointerButton {
+        pos,
+        button: PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    for (plays, at_once) in [(false, false), (true, false), (false, true), (true, true)] {
         let c = screen(&h, W / 2.0, H / 2.0);
         send(&mut h, Event::PointerMoved(c));
         if plays {
@@ -229,26 +236,27 @@ fn space_held_to_pan_leaves_the_preview_as_it_was() {
         }
         let before = h.state().now();
         assert_eq!(h.state().is_playing(), plays);
-        for repeat in [false, true, true] {
-            send(&mut h, space(true, repeat));
+        let down = [space(true, false), space(true, true), space(true, true)];
+        if at_once {
+            let events = &mut h.input_mut().events;
+            events.extend(down);
+            events.push(button(c, true));
             settle(&mut h);
+        } else {
+            for event in down {
+                send(&mut h, event);
+                settle(&mut h);
+            }
+            assert_eq!(h.state().is_playing(), !plays, "one press, one change");
+            send(&mut h, button(c, true));
         }
-        assert_eq!(h.state().is_playing(), !plays, "one press, one change");
-        let button = |pos, pressed| Event::PointerButton {
-            pos,
-            button: PointerButton::Primary,
-            pressed,
-            modifiers: Modifiers::NONE,
-        };
-        send(&mut h, button(c, true));
         for step in 1..=3 {
             send(&mut h, space(true, true));
-            send(
-                &mut h,
-                Event::PointerMoved(c + egui::vec2(-20.0 * step as f32, 5.0)),
-            );
+            let to = c + egui::vec2(-20.0 * step as f32, 5.0);
+            send(&mut h, Event::PointerMoved(to));
             settle(&mut h);
-            assert_eq!(h.state().is_playing(), plays, "while it is moved");
+            let now = h.state().is_playing();
+            assert_eq!(now, plays, "while it is moved, at once: {at_once}");
         }
         // Space goes up first, as it often does.
         send(&mut h, space(false, false));
@@ -256,11 +264,11 @@ fn space_held_to_pan_leaves_the_preview_as_it_was() {
         send(&mut h, button(c + egui::vec2(-60.0, 5.0), false));
         settle(&mut h);
         assert_eq!(h.state().is_playing(), plays);
-        if !plays {
+        if plays {
+            key(&mut h, Modifiers::NONE, Key::Space);
+        } else {
             assert_eq!(h.state().now(), before);
         }
     }
-    // Pressed alone it still stops and plays.
-    key(&mut h, Modifiers::NONE, Key::Space);
     assert!(!h.state().is_playing());
 }
