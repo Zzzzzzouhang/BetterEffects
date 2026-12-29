@@ -7066,8 +7066,7 @@ fn footage_of_any_format_goes_into_a_new_aep() {
 /// without a file is AE's placeholder.
 #[test]
 fn footage_without_a_file_goes_into_a_new_aep() {
-    // An image sequence in alphabetical order (`build_sequences.jsx`): its
-    // first frame here.
+    // An image sequence in alphabetical order (`build_sequences.jsx`).
     let mut r = Run::new();
     let report = import_aep(&mut r, "sequences");
     let folder = "/private/tmp/bae-aep-sequences/";
@@ -7082,6 +7081,20 @@ fn footage_without_a_file_goes_into_a_new_aep() {
     assert_eq!(files, names.map(|n| text(format!("{folder}{n}"))));
     let kept = "ae:footage_source";
     assert_eq!(of(&r, kept).iter().flatten().count(), 1);
+    // All of its frames, as long as in AE, and AE's name for it: its folder's (#2795).
+    let ordered = (report.assets.iter()).find(|a| r.value(a.as_str(), kept).is_some());
+    let ordered = ordered.unwrap().as_str().to_owned();
+    let expected = [
+        ("name", Value::String("bae-aep-sequences".into())),
+        ("kind", Value::Enum("sequence".into())),
+        ("sequence:pattern", Value::String("*.png".into())),
+        ("sequence:first_frame", Value::Int(0)),
+        ("frame_rate", Value::FrameRate(FrameRate::from_fps(30.0))),
+        ("duration", Value::Time(Time::from_seconds(0.2))),
+    ];
+    for (attr, value) in expected {
+        assert_eq!(r.value(&ordered, attr), Some(value), "{attr}");
+    }
     assert_fresh_aep_round_trip("sequences");
 
     // The frames' names go back; not once it is another file.

@@ -12,7 +12,9 @@ use std::path::Path;
 
 use bae_model::art_layer::ArtLayer;
 use bae_model::asset::AssetFile;
-use bae_model::{Command, CommandError, LayerKind, PrimPath, PrimType, Time, Transaction, Value};
+use bae_model::{
+    Command, CommandError, LayerKind, PrimPath, PrimType, PrimView, Time, Transaction, Value,
+};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -559,12 +561,25 @@ pub struct ReplaceFileParams {
     pub keep_interpretation: bool,
 }
 
+/// Whether the item `shown` as that has the name of its file: `layer/file.psd` for one layer
+/// of it, the folder's for a sequence in alphabetical order. One without a file, a
+/// placeholder, takes the name of its first.
+fn has_file_name(item: &PrimView<'_>, shown: &str) -> bool {
+    let pattern = item.value("sequence:pattern").and_then(Value::as_str);
+    let ordered = pattern.is_some_and(|p| p.starts_with("*."));
+    AssetFile::from_prim(item).is_none_or(|file| {
+        let of = shown.strip_suffix(file.file_name());
+        of.is_some_and(|layer| layer.is_empty() || layer.ends_with('/'))
+            || ordered && bae_model::asset::folder_name(&file.original) == Some(shown)
+    })
+}
+
 impl Command for ReplaceFile {
     type Params = ReplaceFileParams;
     type Output = ();
     const ID: &'static str = "item.replace_file";
     const TITLE: &'static str = "Replace Footage";
-    const DESCRIPTION: &'static str = "Replace a footage or placeholder item's file (AE File > Replace Footage > File..., Cmd/Ctrl+H): the item takes the new file, its name and probed attributes; layers using it keep their timing and transform. One undo step.";
+    const DESCRIPTION: &'static str = "Replace a footage or placeholder item's file (AE File > Replace Footage > File..., Cmd/Ctrl+H): the item takes the new file, its probed attributes and, unless it was renamed, its name; layers using it keep their timing and transform. One undo step.";
 
     fn run(&self, tx: &mut Transaction<'_>, p: Self::Params) -> Result<(), CommandError> {
         let view = tx.stage().require_prim(&p.item)?;
@@ -635,12 +650,17 @@ impl Command for ReplaceFile {
             .unwrap_or_else(|| "Footage".to_owned());
         let shown = query::display_name(&view);
         let named_after_frames = bae_model::asset::has_sequence_name(&view, &shown);
+        let named_after_file = named_after_frames || has_file_name(&view, &shown);
         if bae_model::psd::LayerImage::from_asset(&view).is_some() {
             let styles = child(&p.item, bae_model::layer_styles::PRIM)?;
             crate::effect::delete_all(tx, &[styles, child(&p.item, "masks")?])?;
         }
         let old = query::display_name_of(tx.stage(), &p.item);
-        let renames = !p.keep_name || named_after_frames;
+        // An item the user named keeps that name, whatever its file is (AE).
+        let renames = match p.keep_name {
+            true => named_after_frames,
+            false => named_after_file,
+        };
         if renames && old != name {
             let layers = crate::layer::layers_showing(tx.stage(), std::slice::from_ref(&p.item));
             set(tx, &p.item, "name", Value::String(name.clone()))?;

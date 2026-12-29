@@ -5024,7 +5024,7 @@ fn properties_tab_follows_the_selection() {
 }
 
 /// File ▸ Replace Footage ▸ File… and Reload Footage: the item takes the new
-/// file (and its name, unless it is reloaded); its layers stay.
+/// file (and its name, unless it is reloaded or was renamed); its layers stay.
 #[test]
 fn replace_footage_keeps_the_item_and_its_layers() {
     let mut h = Harness::new();
@@ -5074,6 +5074,13 @@ fn replace_footage_keeps_the_item_and_its_layers() {
         json!({"item":item,"file":{"path":other,"name":"shot_0001.png"},"keep_name":true}),
     );
     assert_eq!(query::display_name_of(&h.stage, &item), "Plate");
+    // And another file: a name of the user's is not the file's (AE 26.2.1).
+    h.run(
+        "item.replace_file",
+        json!({"item":item,"file":{"path":logo,"name":"logo.png"}}),
+    );
+    assert_eq!(query::display_name_of(&h.stage, &item), "Plate");
+    assert!(original(&h).ends_with("logo.png"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
