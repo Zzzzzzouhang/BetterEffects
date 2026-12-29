@@ -1,0 +1,17 @@
+window -8 -8 1928 1040 in front: True
+prepared after 16 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [0.25, 0.13, 0.15] s
+== stopped, 1
+   stopped before (False), Space down with 10 repeats, the picture dragged with 7 more: stands afterwards, RIGHT
+   (22 s)
+== playing, 1
+   playing before (True), Space down with 10 repeats, the picture dragged with 8 more: stands afterwards, WRONG
+   (27 s)
+== stopped, 2
+   stopped before (False), Space down with 10 repeats, the picture dragged with 7 more: stands afterwards, RIGHT
+   (22 s)
+== playing, 2
+   playing before (True), Space down with 10 repeats, the picture dragged with 8 more: stands afterwards, WRONG
+   (27 s)
