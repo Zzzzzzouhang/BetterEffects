@@ -1,0 +1,94 @@
+   Compiling fdeflate v0.3.7
+   Compiling zune-inflate v0.2.54
+   Compiling glam v0.34.3
+   Compiling fastrand v2.5.0
+   Compiling pollster v0.4.0
+   Compiling bit_field v0.10.4
+   Compiling lebe v0.5.3
+   Compiling dasp_sample v0.11.0
+   Compiling exr v1.74.3
+   Compiling bae-gpu v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-gpu)
+   Compiling tempfile v3.27.0
+   Compiling png v0.18.1
+   Compiling symphonia v0.6.1
+   Compiling bae-interop-psd v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-interop-psd)
+   Compiling sha2 v0.11.1
+   Compiling image v0.25.10
+   Compiling rtrb v0.4.1
+   Compiling bae-media v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-media)
+    Finished `test` profile [unoptimized] target(s) in 6m 40s
+     Running unittests src\lib.rs (target\debug\build\bae-media/9dd2c57a54a398da\out\bae_media-9dd2c57a54a398da.exe)
+
+running 5 tests
+test playback::measure::overlapping_sound_has_no_gaps ... ignored, a measurement: takes minutes, and all cores
+test playback::tests::the_default_output_opens_whatever_the_systems_threads_are ... ignored, leaves the process's thread pool single-threaded, needs an output device
+test playback::tests::seek_discards_queued_audio_and_underruns_hold_the_dac_clock ... ok
+test playback::tests::muted_monitor_keeps_consuming_pcm_and_recovers_its_gain ... ok
+test playback::tests::a_held_output_keeps_the_new_sound_and_lets_go_of_the_old ... ok
+
+test result: ok. 3 passed; 0 failed; 2 ignored; 0 measured; 227 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized] target(s) in 0.44s
+     Running unittests src\lib.rs (target\debug\build\bae-media/9dd2c57a54a398da\out\bae_media-9dd2c57a54a398da.exe)
+
+running 1 test
+test playback::tests::the_default_output_opens_whatever_the_systems_threads_are ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 231 filtered out; finished in 0.54s
+
+    Finished `test` profile [unoptimized] target(s) in 0.53s
+     Running unittests src\lib.rs (target\debug\build\bae-media/9dd2c57a54a398da\out\bae_media-9dd2c57a54a398da.exe)
+
+running 1 test
+test playback::tests::the_default_output_opens_whatever_the_systems_threads_are ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 231 filtered out; finished in 0.25s
+
+    Finished `test` profile [unoptimized] target(s) in 0.50s
+     Running unittests src\lib.rs (target\debug\build\bae-media/9dd2c57a54a398da\out\bae_media-9dd2c57a54a398da.exe)
+
+running 1 test
+test playback::tests::the_default_output_opens_whatever_the_systems_threads_are ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 231 filtered out; finished in 0.25s
+
+    Checking loro v1.18.0
+    Checking image-webp v0.2.4
+    Checking symphonia-format-riff v0.6.1
+    Checking digest v0.11.3
+    Checking multiversion v0.8.1
+    Checking moxcms v0.8.1
+    Checking rquickjs v0.15.0
+    Checking rust-motion-psd v1.1.0
+    Checking bae-platform v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-platform)
+    Checking effectcraft-psd v0.9.2
+    Checking symphonia-bundle-flac v0.6.1
+    Checking symphonia-format-isomp4 v0.6.1
+    Checking symphonia-codec-aac v0.6.1
+    Checking symphonia-codec-pcm v0.6.1
+    Checking symphonia-bundle-mp3 v0.6.1
+    Checking zune-inflate v0.2.54
+    Checking fdeflate v0.3.7
+    Checking glam v0.34.3
+    Checking dasp_sample v0.11.0
+    Checking pollster v0.4.0
+    Checking bit_field v0.10.4
+    Checking lebe v0.5.3
+    Checking fastrand v2.5.0
+    Checking exr v1.74.3
+    Checking tempfile v3.27.0
+    Checking png v0.18.1
+    Checking symphonia v0.6.1
+    Checking bae-interop-psd v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-interop-psd)
+    Checking image v0.25.10
+    Checking sha2 v0.11.1
+    Checking rtrb v0.4.1
+    Checking gpu-allocator v0.28.0
+    Checking cpal v0.18.2
+    Checking wgpu-hal v30.0.2 (D:\a\BetterEffects\BetterEffects\vendor\wgpu-hal)
+    Checking wgpu-core-deps-windows-linux-android v30.0.2
+    Checking wgpu-core v30.0.2 (D:\a\BetterEffects\BetterEffects\vendor\wgpu-core)
+    Checking wgpu v30.0.2
+    Checking bae-gpu v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-gpu)
+    Checking bae-media v0.2.5 (D:\a\BetterEffects\BetterEffects\crates\bae-media)
+    Finished `dev` profile [unoptimized] target(s) in 1m 09s
