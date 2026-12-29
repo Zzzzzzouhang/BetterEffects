@@ -1,0 +1,50 @@
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mp4\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mp4\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.2004777777778 17.653800333735 true false\"},\"saved\":true,\"sublayers\":[\"agent/uneven\"]}", "type": "text"}], "isError": false, "structuredContent": {"changed": ["/assets", "/assets/uneven_mp4", "/comps", "/comps/Main", "/comps/Main/layers", "/comps/Main/layers/uneven_mp4"], "ok": true, "output": {"name": "script", "result": "16.2004777777778 17.653800333735 true false"}, "saved": true, "sublayers": ["agent/uneven"]}}}
+286 pictures in 16.20 s; BAE says 16.2004777777778 17.653800333735 true false (length, rate, sound, missing)
+exported: 0    "format": "h264",
+    "pattern": "D:\\a\\_temp\\o\\xh265\\exported.mp4"
+  },
+  "short_effects": [],
+  "stages": {
+    "drain_ms": 8.5777,
+    "encode_ms": 0.0,
+    "encoder_stall_ms": 10.4762,
+    "eval_ms": 27.755,
+    "readback_copy_ms": 13.1515,
+    "readback_wait_ms": 5229.1433,
+    "render_ms": 437.50939999999997,
+    "setup_ms": 55.8275,
+    "write_ms": 0.0
+  },
+  "throughput": {
+    "fps": 83.2597386911946,
+    "mb_per_s": 0.07438932151022201
+  },
+  "total_ms": 5837.155,
+  "warnings": []
+}
+2026-12-29T07:28:30.889242Z  WARN symphonia_core::formats::probe: skipped 4 bytes of junk at 0
+
+486 frames for 486, 16.21 s of sound for 16.20
+colour bars: 0 frames
+  picture 0 of 0.00 s: seen at 0.00, heard at 0.01
+  picture 20 of 0.67 s: seen at 0.70, heard at 0.67
+  picture 40 of 1.34 s: seen at 1.37, heard at 1.34
+  picture 60 of 2.00 s: seen at 2.00, heard at 2.00
+  picture 80 of 2.67 s: seen at 2.67, heard at 2.67
+  picture 91 of 5.03 s: seen at 5.07, heard at 5.03
+  picture 100 of 5.40 s: seen at 5.40, heard at 5.40
+  picture 120 of 6.27 s: seen at 6.30, heard at 6.27
+  picture 140 of 7.00 s: seen at 7.03, heard at 7.00
+  picture 160 of 7.74 s: seen at 7.77, heard at 7.74
+  picture 168 of 8.01 s: seen at 8.00, heard at 8.01
+  picture 180 of 9.63 s: seen at 9.63, heard at 9.63
+  picture 192 of 11.09 s: seen at 11.13, heard at 11.09
+  picture 200 of 11.35 s: seen at 11.33, heard at 11.35
+  picture 220 of 12.01 s: seen at 12.03, heard at 12.01
+  picture 240 of 12.68 s: seen at 12.70, heard at 12.68
+  picture 260 of 13.35 s: seen at 13.40, heard at 13.35
+  picture 279 of 13.98 s: seen at 14.00, heard at 13.98
+  picture 280 of 16.00 s: seen at 16.00, heard at 16.00
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie

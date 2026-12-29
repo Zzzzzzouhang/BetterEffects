@@ -1,0 +1,57 @@
+-rwxr-xr-x 1 runneradmin 197121 51905536 Dec 29 07:21 p/bae/bae.exe
+bae 0.2.5 (x86_64-windows, release)
+1
+---- exported, mp4
+exit 0
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mp4\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mp4\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.20047 17.6538088092506 true false\"},\"
+286 pictures in 16.20 s; BAE says 16.20047 17.6538088092506 true false (length, rate, sound, missing)
+486 frames for 486, 16.21 s of sound for 16.20
+colour bars: 0 frames
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie
+---- exported, --mkv
+exit 0
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mkv\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mkv\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.2333333333333 30 true false\"},\"saved\
+286 pictures in 16.20 s; BAE says 16.2333333333333 30 true false (length, rate, sound, missing)
+487 frames for 486, 16.23 s of sound for 16.20
+colour bars: 0 frames
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie
+---- exported, --h265
+exit 0
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mp4\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mp4\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.2004777777778 17.653800333735 true fals
+286 pictures in 16.20 s; BAE says 16.2004777777778 17.653800333735 true false (length, rate, sound, missing)
+486 frames for 486, 16.21 s of sound for 16.20
+colour bars: 0 frames
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie
+---- exported, --movflags=frag_keyframe+empty_moov+delay_moov
+exit 0
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mp4\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mp4\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.2002945521542 17.654 true false\"},\"sa
+286 pictures in 16.20 s; BAE says 16.2002945521542 17.654 true false (length, rate, sound, missing)
+486 frames for 486, 16.21 s of sound for 16.20
+colour bars: 0 frames
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie
+---- exported, --movflags=frag_keyframe+empty_moov
+exit 0
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mp4\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mp4\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.2002945521542 17.654 true false\"},\"sa
+286 pictures in 16.20 s; BAE says 16.2002945521542 17.654 true false (length, rate, sound, missing)
+486 frames for 486, 16.21 s of sound for 16.20
+colour bars: 0 frames
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie
+---- exported, --movflags=frag_keyframe
+exit 0
+made: {"id": 2, "jsonrpc": "2.0", "result": {"content": [{"text": "{\"changed\":[\"/assets\",\"/assets/uneven_mp4\",\"/comps\",\"/comps/Main\",\"/comps/Main/layers\",\"/comps/Main/layers/uneven_mp4\"],\"ok\":true,\"output\":{\"name\":\"script\",\"result\":\"16.2002945521542 17.654 true false\"},\"sa
+286 pictures in 16.20 s; BAE says 16.2002945521542 17.654 true false (length, rate, sound, missing)
+486 frames for 486, 16.21 s of sound for 16.20
+colour bars: 0 frames
+RESULT ok  each frame has its picture
+RESULT ok  picture and sound are together
+RESULT ok  it is as long as the movie
