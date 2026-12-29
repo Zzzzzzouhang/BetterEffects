@@ -1,0 +1,4 @@
+win-b: of de9c3360ad3fc13b746b075fc7fb4beb4d8d2523 (tmp: train 6 of next/0.2.7), 09:09 UTC
+ok 391s clippy
+ok 438s  -p bae-shell --lib -- acceptance::menus: 26 passed, 0 failed, 0 ignored
+win-b: done, 16 minutes, 09:25 UTC
