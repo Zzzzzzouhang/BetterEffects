@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 50s
+     Running unittests src\lib.rs (target\debug\build\bae-aex-host/a42b3503a31c5be4\out\bae_aex_host-a42b3503a31c5be4.exe)
+
+running 17 tests
+test ipc::ending_tests::runner_lines_are_logged_by_what_they_say ... ok
+test ipc::ending_tests::how_a_runner_ended_is_named ... ok
+test ipc::patience_tests::a_frame_is_waited_for_while_the_runner_works_on_it ... ok
+test scan::cineware_tests::cinewares_files_are_known_by_their_name ... ok
+test scan::folder_tests::a_copy_without_support_files_has_its_plug_ins_beside_the_program ... ok
+test scan::folder_tests::a_folder_without_the_program_is_no_after_effects ... ok
+test scan::adobe_tests::a_name_like_adobes_does_not_hide_an_effect ... ok
+test scan::folder_tests::the_folder_is_known_from_what_starts_the_program ... ok
+test scan::folder_tests::the_users_scripts_are_those_of_the_newest_version_first ... ok
+test scan::folder_tests::what_others_put_into_after_effects_is_told_from_its_own ... ok
+test scan::folder_tests::an_older_after_effects_adds_what_only_it_has ... ok
+test scan::preset_tests::the_newest_after_effects_is_that_of_the_newest_year ... ok
+test scan::preset_tests::presets_come_from_every_after_effects_that_has_them ... ok
+test scan::preset_tests::the_year_is_in_the_name_of_the_folder ... ok
+test scan::preset_tests::the_users_presets_are_found_for_every_version ... ok
+test scan::folder_tests::folders_are_passed_over_as_after_effects_does ... ok
+test scan::folder_tests::a_junction_is_followed_and_a_folder_that_is_shut_is_said ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.05s
+

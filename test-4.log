@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 24s
+     Running tests\fbx.rs (target\debug\build\bae-render/4b0f1383986e35f3\out\fbx-4b0f1383986e35f3.exe)
+
+running 8 tests
+test clips_bones_and_shape_keys_move_it ... ok
+test a_quick_look_tells_the_same ... ok
+test fbx_and_gltf_move_alike ... ok
+test materials_pictures_and_colours ... ok
+test units_and_axes_are_the_files_own ... ok
+test a_broken_file_is_only_an_error ... ok
+test the_models_are_drawn ... ok
+test the_graphics_card_bends_as_computed ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.64s
+
