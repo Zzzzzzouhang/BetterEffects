@@ -1,0 +1,16 @@
+#!/bin/bash
+# stubcc: stands in for a C compiler and librarian while Windows code is only checked on this Mac: every output it is
+# asked for is made, empty (an archive without members for .lib and .a).
+make() { [ -n "$1" ] || return 0; mkdir -p "$(dirname "$1")" 2>/dev/null; case $1 in *.lib|*.a) printf '!<arch>\n' > "$1";; *) : > "$1";; esac; }
+prev=
+for a in "$@"; do
+  case $prev in -o|/Fo|-Fo) make "$a"; prev=; continue;; esac
+  case $a in
+    -o|/Fo|-Fo) prev=$a; continue;;
+    /Fo*|-Fo*) make "${a:3}";;
+    /out:*|-out:*|/OUT:*|-OUT:*) make "${a:5}";;
+    *.lib|*.a) [ -e "$a" ] || make "$a";;
+  esac
+  prev=
+done
+exit 0
