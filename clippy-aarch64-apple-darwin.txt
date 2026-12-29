@@ -1,0 +1,61 @@
+    Checking loro-common v1.18.0 (/home/runner/work/BetterEffects/BetterEffects/vendor/loro-common)
+   Compiling bae-model v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-model)
+   Compiling wgpu-hal v30.0.2 (/home/runner/work/BetterEffects/BetterEffects/vendor/wgpu-hal)
+    Checking bae-app v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-app)
+   Compiling wgpu-core v30.0.2 (/home/runner/work/BetterEffects/BetterEffects/vendor/wgpu-core)
+    Checking bae-platform v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-platform)
+    Checking loro-kv-store v1.18.0
+    Checking vello_common v0.1.0 (/home/runner/work/BetterEffects/BetterEffects/vendor/vello_common)
+   Compiling bae-anim v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-anim)
+   Compiling bae-color v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-color)
+    Checking loro-internal v1.18.0 (/home/runner/work/BetterEffects/BetterEffects/vendor/loro-internal)
+   Compiling vello_shaders v0.12.0 (/home/runner/work/BetterEffects/BetterEffects/vendor/vello_shaders)
+    Checking vello_cpu v0.1.0
+   Compiling bae-render v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-render)
+   Compiling bae-interop-ae v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-interop-ae)
+    Checking bae-i18n v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-i18n)
+    Checking epaint v0.36.2 (/home/runner/work/BetterEffects/BetterEffects/vendor/epaint)
+    Checking wgpu-core-deps-apple v30.0.2
+   Compiling bae-script v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-script)
+    Checking bae-ipc v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-ipc)
+    Checking bae-extendscript v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-extendscript)
+    Checking bae-plugin-sdk v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-plugin-sdk)
+    Checking egui v0.36.2
+    Checking bae-prefs v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-prefs)
+   Compiling bae-catalog v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-catalog)
+   Compiling bae-effects v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-effects)
+    Checking bae-delta v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-delta)
+   Compiling bae-track v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-track)
+   Compiling bae-ui-motion v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-ui-motion)
+   Compiling bae-cep v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-cep)
+   Compiling bae-shell v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-shell)
+    Checking wgpu v30.0.2
+    Checking egui-winit v0.36.2
+    Checking egui_kittest v0.36.2
+    Checking bae-gpu v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-gpu)
+    Checking vello v0.12.0
+    Checking egui-wgpu v0.36.2
+    Checking loro v1.18.0
+    Checking bae-interop-psd v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-interop-psd)
+    Checking bae-vision v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-vision)
+    Checking bae-actions v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-actions)
+    Checking bae-sync v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-sync)
+    Checking bae-ui v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-ui)
+    Checking bae-aex-host v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-aex-host)
+    Checking bae-update v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-update)
+    Checking bae-hub v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/services/bae-hub)
+    Checking bae-media v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-media)
+    Checking bae-package v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-package)
+    Checking bae-agent v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-agent)
+    Checking bae-vector v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-vector)
+    Checking bae-interop-ai v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-interop-ai)
+    Checking bae-text v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-text)
+    Checking bae-motion v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-motion)
+    Checking bae-import v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-import)
+    Checking bae-ui-collab v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-ui-collab)
+    Checking bae-plugin v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-plugin)
+    Checking bae-aex v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-aex)
+    Checking bae-market v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-market)
+    Checking bae-ui-market v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-ui-market)
+    Checking bae-host v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-host)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 13s

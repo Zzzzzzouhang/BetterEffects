@@ -1,0 +1,42 @@
+pictures: 0
+warning: unused dependency `image`
+  --> crates/bae-aboutpic/Cargo.toml:14:1
+   |
+14 | image = { workspace = true, features = ["png"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `image`
+warning: `bae-aboutpic` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 13s
+     Running unittests lib.rs (target/debug/build/bae-aboutpic/15efbe7759aa5d33/out/bae_aboutpic-15efbe7759aa5d33)
+
+running 4 tests
+test downloads::tests::without_the_site_there_is_github ... ok
+test about::tests::the_picture_is_read ... ok
+test about::tests::every_button_of_the_page_does_what_it_says ... ok
+test pictures ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.74s
+
+   Doc-tests bae_aboutpic
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+total 1240
+drwxr-xr-x 2 runner runner   4096 Dec 29 09:06 .
+drwxr-xr-x 3 runner runner   4096 Dec 29 09:04 ..
+-rw-r--r-- 1 runner runner 158647 Dec 29 09:06 en100.png
+-rw-r--r-- 1 runner runner 374286 Dec 29 09:06 enhover.png
+-rw-r--r-- 1 runner runner 153326 Dec 29 09:06 ennarrow.png
+-rw-r--r-- 1 runner runner 152400 Dec 29 09:06 zh100.png
+-rw-r--r-- 1 runner runner 260913 Dec 29 09:06 zh150.png
+-rw-r--r-- 1 runner runner 147550 Dec 29 09:06 zhnarrow.png
+clippy 0
+clippy of bae-shell for x86_64-pc-windows-msvc: 0
+clippy of bae-shell for aarch64-apple-darwin: 0
+== -p bae-platform --lib links
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 50 filtered out; finished in 0.00s
+
