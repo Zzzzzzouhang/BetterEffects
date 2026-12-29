@@ -1,0 +1,24 @@
+win-a: of a0512ce1195bd873e1533254b88153fd9bb3e43c (tmp: train 2 of next/0.2.7), 06:46 UTC
+ok 379s  -p bae-aex-host -p bae-aex --lib: 170 passed, 0 failed, 4 ignored
+ok 80s  -p bae-aex-runner --bins --examples: 0 passed, 0 failed, 0 ignored
+ok 9s  -p bae-aex-runner --lib: 184 passed, 0 failed, 3 ignored
+ok 33s  -p bae-aex-runner --test stays --test unseen_idle --test idle --test suites: 8 passed, 0 failed, 1 ignored
+RED 101 383s  -p bae-media: 288 passed, 1 failed, 20 ignored
+test every_profile_is_read_with_its_alpha_tags_and_sound ... FAILED
+
+failures:
+
+thread 'every_profile_is_read_with_its_alpha_tags_and_sound' (3284) panicked at crates\bae-media\tests\prores_movie.rs:105:17:
+assertion `left == right` failed: prores422proxy
+  left: 0
+ right: 3
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p bae-media --test prores_movie`
+     Running tests\trim_movie.rs (target\debug\build\bae-media/715a4f8343d06439\out\trim_movie-715a4f8343d06439.exe)
+
+running 0 tests
+error: 1 target failed:
+    `-p bae-media --test prores_movie`
+ok 455s  -p bae-render: 439 passed, 0 failed, 9 ignored
+win-a: done, 22 minutes, 07:09 UTC
