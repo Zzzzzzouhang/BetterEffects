@@ -1,0 +1,27 @@
+name: tmp which change broke the test
+on: { push: { branches: ['tmp/sf-bisect'] } }
+permissions: { contents: write }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 1, CARGO_PROFILE_TEST_DEBUG: line-tables-only, CARGO_PROFILE_DEV_DEBUG: line-tables-only }
+jobs:
+  look:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: fixed, v: 'fixed:6ac4ef4fb9b7968d09bde1ec909193389dfb2b07' }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install || rustup show
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: tmp-sf-bisect, save-if: true }
+      - run: |
+          cp .github/patchtest.py "$RUNNER_TEMP/"; O="$RUNNER_TEMP/out"; mkdir -p "$O"
+          for v in ${{ matrix.v }}; do n=${v%%:*}; c=${v#*:}; b=$SECONDS
+            git fetch -q --depth 1 origin "$c" && git reset -q --hard "$c"
+            for i in 1; do cargo test --locked -p bae-shell --lib -- --nocapture shortcuts_run_once_whichever_panel_has_focus space_held_to_pan save_roundtrip preferences import_options numpad > t.txt 2>&1 || true; { echo "#### $n run $i ($((SECONDS-b)) s)"; grep -E '^test |^test result|panicked|^error' -A1 t.txt | cut -c1-1500; } | tee -a "$O/said.txt"; done
+            (cd "$O" && rm -rf .git && git init -q -b out && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add -A . && git commit -q -m "$n" && git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY" out:refs/heads/tmp/sf-bisect-out-${{ matrix.n }})
+          done
+        env: { TOKEN: '${{ github.token }}' }
