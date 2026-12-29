@@ -1,0 +1,36 @@
+name: tmp small fixes windows loop
+on: { push: { branches: ['tmp/sf-winloop'] } }
+permissions: { contents: write }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 1, CARGO_PROFILE_RELEASE_LTO: 'false', CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16', CARGO_PROFILE_RELEASE_DEBUG: 'false', PYTHONUTF8: '1' }
+jobs:
+  loop:
+    runs-on: windows-latest
+    timeout-minutes: 170
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: tmp/sf-wsrc, fetch-depth: 1 }
+      - run: rustup toolchain install || rustup show
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: tmp-sf-win }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pwsh -c 'Set-DisplayResolution -Width 1920 -Height 1080 -Force' | tr -d '\0'; pip install --quiet pillow comtypes
+      - name: builds and walks what comes to tmp/sf-wsrc
+        run: |
+          last=; begun=$SECONDS; changed=$SECONDS; O="$RUNNER_TEMP/out"
+          while [ $((SECONDS-begun)) -lt 9000 ] && [ $((SECONDS-changed)) -lt 2400 ]; do
+            now=$(git ls-remote origin refs/heads/tmp/sf-wsrc | cut -f1)
+            if [ -n "$now" ] && [ "$now" != "$last" ]; then
+              last=$now
+              git fetch -q --depth 1 origin tmp/sf-wout && [ "$(git show FETCH_HEAD:of)" = "$now" ] && continue
+              git fetch -q --depth 1 origin "$now" && git reset -q --hard "$now"
+              taskkill //im bae.exe //f > /dev/null 2>&1 || true; sleep 1; rm -rf "$O" || O="$O-$RANDOM"; mkdir -p "$O"; echo "$now" > "$O/of"
+              bash .github/wsf.sh "$O" > "$O/said.txt" 2>&1 || true
+              (cd "$O" && git init -q -b out && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && git add -A . && git commit -q -m "of $now" && git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY" out:refs/heads/tmp/sf-wout)
+              rm -rf "$O/.git" || true; tail -5 "$O/said.txt"; echo "done $now after $((SECONDS-changed)) s"; changed=$SECONDS
+            fi
+            sleep 10
+          done
+        env: { TOKEN: '${{ github.token }}' }
