@@ -1,0 +1,9 @@
+win-a: of 6ddb9403f450717c2d836fd815e620e5e9713665 (tmp: train 4 of next/0.2.7), 08:01 UTC
+ok 529s  -p bae-media --lib --test prores_movie -- prores every_profile: 13 passed, 0 failed, 1 ignored
+ok 609s  -p bae-ui-motion --lib -- tests::playback_views tests::playback_worker tests::layer_cache render_queue render_output every_ script: 143 passed, 0 failed, 2 ignored
+ok 259s  -p bae-aex-runner --bins --examples: 0 passed, 0 failed, 0 ignored
+ok 20s  -p bae-aex-runner --lib --test stays: 188 passed, 0 failed, 3 ignored
+ok 93s  -p bae-aex -p bae-aex-host --lib: 170 passed, 0 failed, 4 ignored
+ok 212s  -p bae-script: 120 passed, 0 failed, 1 ignored
+ok 62s  -p bae-motion --test commands --test photoshop --test items --test source_size --test take_over --test ffx: 132 passed, 0 failed, 0 ignored
+win-a: done, 29 minutes, 08:31 UTC

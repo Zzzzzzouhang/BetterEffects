@@ -1,0 +1,169 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 00s
+     Running tests\commands.rs (target\debug\build\bae-motion/dd4d34eed92e97e3\out\commands-dd4d34eed92e97e3.exe)
+
+running 95 tests
+test a_comps_switches_reach_the_comps_in_it ... ok
+test a_circle_of_parents_can_be_deleted ... ok
+test a_layer_no_longer_3d_loses_its_depth ... ok
+test a_path_parameter_starts_on_the_layers_mask ... ok
+test a_new_parent_changes_keyframes_as_in_ae ... ok
+test a_preset_with_text_properties_and_no_layer_goes_on_a_new_text_layer ... ok
+test a_presets_shapes_go_into_an_empty_shape_layer_or_a_new_one ... ok
+test a_pre_comp_layer_shows_other_media ... ok
+test a_resized_comp_keeps_its_default_camera ... ok
+test a_working_space_is_one_of_those_there_are ... ok
+test auto_bezier_is_recomputed_after_edits_and_moves ... ok
+test applying_a_preset_fits_its_points_to_the_layer ... ok
+test auto_key_starts_a_track_and_preserves_existing_keys ... ok
+test camera_and_light_settings_edit_at_the_current_time_in_one_step ... ok
+test composition_frame_rates_are_1_to_999 ... ok
+test comp_settings_anchor_and_validation ... ok
+test content_of_a_comp_called_layers_is_pasted_where_it_belongs ... ok
+test comp_settings_resize_keeps_layers_in_place_and_undo_restores ... ok
+test consolidating_keeps_the_layers_of_a_file_apart ... ok
+test create_comp_defaults_and_names ... ok
+test crop_comp_resizes_and_keeps_the_kept_part_in_place ... ok
+test default_numbers_in_one_transaction_follow_renames_and_deletes ... ok
+test delete_and_batch_edits ... ok
+test deleted_layers_and_effects_leave_essential_graphics ... ok
+test edit_keys_changes_time_value_and_ease_in_one_step ... ok
+test edit_keys_sets_spatial_interpolation_and_roving ... ok
+test edit_keys_swaps_and_replaces ... ok
+test essential_graphics_list_and_overrides ... ok
+test exponential_scale_and_sequence_layers ... ok
+test footage_markers_reach_new_layers ... ok
+test copies_and_removals_keep_layers_linked_and_in_place_as_in_ae ... ok
+test a_new_parent_changes_a_layers_values_as_in_ae ... ok
+test footage_with_sound_only_is_an_audio_layer ... ok
+test grouped_shapes_stay_published ... ok
+test import_creates_footage_items_in_one_step ... ok
+test import_into_a_comp_adds_layers_in_the_same_step ... ok
+test duplicating_in_a_project_opened_again_gives_the_copy_the_new_id ... ok
+test import_replace_usage_swaps_every_user_in_one_step ... ok
+test interpret_footage_sets_alpha_rate_aspect_and_loop ... ok
+test in_and_out_points_stop_at_the_source ... ok
+test keylights_balance_follows_its_screen_colour ... ok
+test layers_are_added_on_top_with_ae_defaults ... ok
+test layers_go_with_the_item_they_show ... ok
+test interpret_footage_chooses_a_color_space_with_ocio ... ok
+test layers_end_where_the_trimmed_comp_does ... ok
+test layers_of_one_name_are_pasted_again ... ok
+test liquify_moves_from_where_nothing_was_pushed ... ok
+test locked_layers_follow_comp_level_changes ... ok
+test leaving_attributes_hands_published_values_over ... ok
+test locked_markers_cannot_be_moved_edited_or_deleted ... ok
+test locked_layers_refuse_edits_until_unlocked ... ok
+test markers_add_edit_move_delete ... ok
+test new_cameras_and_lights_take_their_settings ... ok
+test new_item_replaces_footage_and_keeps_its_layers ... ok
+test many_copies_have_names_and_links_of_their_own ... ok
+test parenting_keeps_the_layer_in_place ... ok
+test paste_layers_same_and_other_comp ... ok
+test precomp_creation_rejects_direct_and_transitive_cycles ... ok
+test precompose_adjusts_the_duration_to_the_layers ... ok
+test precompose_leaving_the_attributes_on_the_layer ... ok
+test precompose_keeps_the_comps_settings ... ok
+test precomposing_moves_published_properties ... ok
+test precompose_moves_layers_into_a_new_comp_in_one_step ... ok
+test preset_contents_paste_into_each_layer_and_references_follow ... ok
+test preset_effects_come_with_their_switch_and_mask ... ok
+test presets_bring_pseudo_effects_expressions_and_layer_properties ... ok
+test puppet_pins_go_from_effect_to_effect ... ok
+test reference_frame_is_a_marked_one_frame_layer_above_its_source ... ok
+test remove_unused_consolidate_and_reduce_project ... ok
+test module_publishes_commands ... ok
+test reorder_duplicate_split_trim ... ok
+test replace_a_shared_solid_with_one_precomp_preserves_both_layer_instances ... ok
+test replace_layer_source ... ok
+test replaced_media_counts_as_used_footage ... ok
+test separate_and_recombine_position ... ok
+test set_expressions_edits_several_properties_in_one_step ... ok
+test set_layer_attr_sets_switches_in_one_step ... ok
+test scene_edits_mark_split_and_precompose ... ok
+test set_proxy_toggle_and_remove ... ok
+test set_track_matte_sets_type_source_and_hides_the_matte ... ok
+test slip_edit_moves_the_source_inside_fixed_in_and_out_points ... ok
+test shifting_a_layer_moves_its_out_point_even_without_one_of_its_own ... ok
+test showing_all_styles_preserves_values_and_leaves_new_styles_disabled ... ok
+test solid_settings_edit_the_solid_and_keep_the_layer_centered ... ok
+test solid_settings_fork_or_affect_all_layers_that_use_the_solid ... ok
+test solid_settings_validation ... ok
+test source_styles_convert_with_keyframes_and_remove_per_instance ... ok
+test split_layer_above_or_below ... ok
+test stopwatch_set_at_and_keyframe_assistants ... ok
+test text_animators_animate_add_selector_and_remove ... ok
+test text_animators_animate_font_axes_up_to_eight_per_layer ... ok
+test update_markers_from_source_replaces_layer_markers ... ok
+test work_area_and_trim_comp ... ok
+test what_a_plug_in_keeps_goes_with_its_effect ... ok
+test one_keyframe_set_leaves_what_the_whole_attribute_becomes ... ok
+
+test result: ok. 95 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+     Running tests\ffx.rs (target\debug\build\bae-motion/08ac8b8c37de024e\out\ffx-08ac8b8c37de024e.exe)
+
+running 14 tests
+test a_text_animator_alone_makes_an_empty_text_layer ... ok
+test a_preset_can_be_put_onto_an_effect ... ok
+test an_anchor_point_comes_in_pixels_and_with_its_group_in_the_picture ... ok
+test a_whole_effects_group_replaces_the_layers_effects ... ok
+test an_anchor_point_of_a_layer_without_size_is_not_scaled ... ok
+test layer_styles_come_with_keys_and_expressions ... ok
+test material_options_are_for_3d_layers ... ok
+test masks_and_parts_of_them_come_in_new_ones ... ok
+test paint_strokes_stay_around_the_middle ... ok
+test values_go_to_the_playhead_of_an_animated_property ... ok
+test shape_parts_make_their_group_and_whole_contents_replace ... ok
+test x_position_alone_leaves_the_layer_at_its_height ... ok
+test what_is_selected_is_what_is_saved ... ok
+test saved_presets_bring_what_the_layer_had ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\items.rs (target\debug\build\bae-motion/196f9668225ac14e\out\items-196f9668225ac14e.exe)
+
+running 4 tests
+test a_folder_goes_with_its_items_which_use_what_they_used ... ok
+test a_copy_is_beside_its_item_and_one_step ... ok
+test items_are_pasted_into_the_folder_or_at_the_top ... ok
+test copies_take_the_next_number_free_in_the_project ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\photoshop.rs (target\debug\build\bae-motion/307a62bee8ba7b20\out\photoshop-307a62bee8ba7b20.exe)
+
+running 3 tests
+test reload_reuses_the_asset_when_the_source_layer_moves_or_changes_name ... ok
+test import_preserves_stack_masks_type_and_source_styles_and_undoes_once ... ok
+test footage_gives_way_to_its_layered_composition ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\source_size.rs (target\debug\build\bae-motion/5c94b7853f78eefd\out\source_size-5c94b7853f78eefd.exe)
+
+running 3 tests
+test effect_points_in_comp_space_follow_the_comp ... ok
+test collapsing_a_layer_converts_its_effect_points ... ok
+test layers_follow_the_size_of_their_source ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\take_over.rs (target\debug\build\bae-motion/9d7df3bf1d54d9ad\out\take_over-9d7df3bf1d54d9ad.exe)
+
+running 13 tests
+test an_attribute_the_agent_did_not_set ... ok
+test a_colleagues_sublayer_is_not_taken_over ... ok
+test an_effect_parameter ... ok
+test agents_importers_and_sync_do_not_take_over ... ok
+test an_override_of_the_users_layer ... ok
+test keyframes_and_expressions_start_from_the_proposal ... ok
+test hidden_edits_move_up_into_the_layers_that_hide_them_in_one_step ... ok
+test a_preset_goes_on_a_layer_the_agent_made ... ok
+test footage_the_agent_imported_is_read_again ... ok
+test moving_up_under_a_proposal_takes_the_proposal_over ... ok
+test position_and_text_of_a_layer_the_agent_made ... ok
+test photoshop_layers_the_agent_imported_are_read_again ... ok
+test taking_over_the_background_keeps_it_last_until_an_explicit_reorder ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

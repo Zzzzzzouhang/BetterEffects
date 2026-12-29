@@ -1,0 +1,28 @@
+    Updating crates.io index
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8m 36s
+     Running unittests src\lib.rs (target\debug\build\bae-media/a898ec70aaa5ef5d\out\bae_media-a898ec70aaa5ef5d.exe)
+
+running 13 tests
+test mov_animation::tests::prores_speed ... ignored, measurement: BAE_BENCH_VIDEO
+test mov_animation::tests::prores_without_alpha_is_the_same_from_its_planes ... ok
+test prores::encode::tests::every_profile_and_size_comes_back ... ok
+test prores::tests::alpha_runs_and_differences ... ok
+test mov_animation::tests::half_a_prores_frame_looks_like_the_whole_one_made_smaller ... ok
+test prores::tests::golomb_codes ... ok
+test prores::tests::half_the_size_is_the_mean_of_each_four_samples ... ok
+test prores::tests::idct_is_accurate_enough ... ok
+test prores::tests::prefixes_are_the_codes ... ok
+test prores::tests::untagged_sd_red_uses_bt601_but_an_explicit_matrix_wins ... ok
+test prores::encode::tests::threads_do_not_change_the_frame ... ok
+test prores::tests::damaged_frames_do_no_harm ... ok
+test prores::encode::tests::a_frame_is_as_large_as_the_profile_says ... ok
+
+test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 219 filtered out; finished in 10.01s
+
+     Running tests\prores_movie.rs (target\debug\build\bae-media/5596308980f5ca48\out\prores_movie-5596308980f5ca48.exe)
+
+running 1 test
+test every_profile_is_read_with_its_alpha_tags_and_sound ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.71s
+
