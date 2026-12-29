@@ -1,0 +1,9 @@
+win-a: of d03b382ff05dd39dcc6176b0f8730cf347b6c1e3 (tmp: train 3 of next/0.2.7), 07:27 UTC
+ok 307s  -p bae-media --lib -- sequence:: playback: 11 passed, 0 failed, 2 ignored
+ok 10s  -p bae-media --test prores_movie: 1 passed, 0 failed, 2 ignored
+ok 123s  -p bae-interop-ae: 329 passed, 0 failed, 0 ignored
+ok 248s  -p bae-import: 9 passed, 0 failed, 1 ignored
+ok 60s  -p bae-model --lib -- asset: 12 passed, 0 failed, 0 ignored
+ok 89s  -p bae-motion --lib -- import: 0 passed, 0 failed, 0 ignored
+ok 223s  -p bae-ui-motion --lib -- numbered_pictures close timeline import alphabetical folder: 241 passed, 0 failed, 1 ignored
+win-a: done, 17 minutes, 07:44 UTC

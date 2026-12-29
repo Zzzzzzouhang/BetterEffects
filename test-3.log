@@ -1,0 +1,390 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 22s
+     Running unittests src\lib.rs (target\debug\build\bae-interop-ae/f655c1eff8db09ed\out\bae_interop_ae-f655c1eff8db09ed.exe)
+
+running 100 tests
+test aep::exr_effects::tests::imports_four_independent_channel_actions ... ok
+test aep::exr_effects::tests::imports_multiple_ids_and_ignores_truncated_custom_records ... ok
+test aep::exr_effects::tests::imports_selected_names_through_the_manifest_or_their_hash ... ok
+test aep::arbitrary_map::tests::the_maps_come_back_as_they_were ... ok
+test aep::exr_effects::tests::settings_come_back_from_aes_records ... ok
+test aep::ffx::tests::a_preset_for_one_effect_says_so_at_its_start ... ok
+test aep::ffx::tests::a_mask_of_an_older_preset_keeps_its_name ... ok
+test aep::ffx::tests::not_a_preset_is_an_error ... ok
+test aep::color::tests::profiles_are_whole ... ok
+test aep::ffx::tests::older_expressions_are_read ... ok
+test aep::ffx::tests::a_preset_brings_its_pseudo_effect_and_layer_properties ... ok
+test aep::ffx::tests::only_the_tabs_that_mark_names_go ... ok
+test aep::ffx::tests::the_audio_levels_of_a_preset_change_sides ... ok
+test aep::ffx::tests::single_properties_of_a_text_animator_make_one ... ok
+test aep::ffx::tests::unused_settings_at_their_default_are_not_told ... ok
+test aep::liquify::tests::a_grid_of_ours_comes_back_from_aes_nodes ... ok
+test aep::liquify::tests::a_mesh_nobody_pushed ... ok
+test aep::ffx::tests::source_text_with_an_expression_leaves_the_layers_text ... ok
+test aep::mesh_warp::tests::a_moved_vertex_drags_its_neighbourhood ... ok
+test aep::mesh_warp::tests::other_data_is_not_a_mesh ... ok
+test aep::footage_colors::tests::the_profile_in_a_picture_is_found ... ok
+test aep::mesh_warp::tests::an_undistorted_mesh_moves_nothing ... ok
+test aep::pard::tests::a_parameter_without_a_stream_is_at_its_default ... ok
+test aep::pard::tests::a_pseudo_effects_definition_reads_like_aes ... ok
+test aep::pard::tests::names_are_read_in_the_characters_they_were_written_in ... ok
+test aep::pard::tests::projects_carry_pseudo_definitions_once_each ... ok
+test aep::pard::tests::short_or_unknown_pards_are_skipped ... ok
+test aep::path_names::tests::a_list_is_put_into_what_is_there_and_taken_out_again ... ok
+test aep::path_names::tests::a_prim_with_another_name_now_keeps_the_path_it_has_by_it ... ok
+test aep::profiles::tests::a_choice_goes_back_to_ae_as_it_was_or_as_the_working_space ... ok
+test aep::profiles::tests::menus_show_the_profiles_of_the_data ... ok
+test aep::profiles::tests::a_choice_of_ours_comes_with_its_profile ... ok
+test aep::settings::tests::a_new_project_is_for_the_computers_gpu_and_aes_own_for_what_it_was ... ok
+test aep::settings::tests::a_project_without_the_id_of_a_gpu_does_without ... ok
+test aep::settings::tests::footage_whose_fields_are_off_is_not_separated ... ok
+test aep::tests::a_speed_that_is_no_number_is_none ... ok
+test aep::tests::blend_modes_are_tokens_bae_knows ... ok
+test aep::tests::folder_alias_names_the_first_sequence_frame_even_when_offline ... ok
+test aep::tests::footage_is_named_by_its_file_name_on_every_platform ... ok
+test aep::tests::garbage_is_an_error_not_a_panic ... ok
+test aep::tests::parameter_streams_of_any_number_key_like_plugin_ids ... ok
+test aep::tests::pencil_curves_read_as_maps ... ok
+test aep::tests::curve_points_lie_on_aes_own_curve ... ok
+test aep::tests::project_color_settings ... ok
+test aep::write::effects::tests::a_long_match_name_is_written_as_ae_knows_it ... ok
+test aep::write::effects::tests::a_plugins_declared_parameter_type_is_written ... ok
+test aep::old_text::tests::text_goes_through_gbk ... ok
+test aep::write::effects::tests::an_effect_an_expression_names_keeps_that_name ... ok
+test aep::write::effects::tests::effects_are_planned_from_ae_kinds_and_bae_definitions ... ok
+test aep::write::effects::tests::pard_reads_back_as_its_definition ... ok
+test aep::mesh_warp::tests::a_grid_of_ours_comes_back_from_aes_mesh ... ok
+test aep::write::effects::tests::sliders_of_obsolete_effects_are_of_aes_kinds ... ok
+test aep::write::effects::tests::references_are_written_where_ae_would_start_elsewhere ... ok
+test aep::write::streams::tests::a_palette_kept_as_json_is_written_as_ae_keeps_it ... ok
+test aep::write::effects::tests::ae_params_are_found_by_match_name ... ok
+test aep::write::streams::tests::curves_aes_editor_cannot_hold_are_not_written ... ok
+test aep::write::streams::tests::curves_data_reads_back_as_its_points ... ok
+test aep::write::streams::tests::levels_and_curves_defaults_are_straight ... ok
+test aep::write::streams::tests::levels_data_reads_back_as_its_numbers ... ok
+test aep::write::param_names::tests::english_parameter_names_become_numbers ... ok
+test aep::write::tests::file_paths_split_the_same_on_every_system ... ok
+test aep::write::tests::files_of_3d_models_are_models ... ok
+test aep::write::streams::tests::curves_drawn_with_the_pencil_read_back_as_drawn ... ok
+test aep::write::tests::layer_times_are_exact_fractions_as_in_ae ... ok
+test aep::write::tests::pixel_aspect_is_a_fraction_as_in_ae ... ok
+test aep::write::tests::sequence_patterns_number_the_last_digits ... ok
+test aep::write::text::tests::each_paragraph_has_a_run_of_its_own ... ok
+test aep_text::tests::engine_data_parses_with_escapes_and_bounds ... ok
+test aep_text::tests::older_text_keeps_its_runs_and_its_box ... ok
+test aep::write::text::tests::a_changed_text_has_another_number ... ok
+test disk::tests::answers_come_in_order ... ok
+test disk::tests::a_missing_folder_is_asked_for_once ... ok
+test export::tests::a_plugin_effects_provider_is_left_to_its_match_name ... ok
+test disk::tests::files_are_found_as_the_disk_finds_them ... ok
+test export::tests::relative_paths ... ok
+test export::tests::a_bae_project_in_ae_words ... ok
+test export::tests::unique_names ... ok
+test jsx::tests::non_ascii_is_escaped ... ok
+test export::tests::text_selectors_in_ae_words ... ok
+test lottie::tests::eases_become_bezier_handles ... ok
+test jsx::tests::the_script_carries_the_runtime_and_the_document ... ok
+test export::tests::ae_is_told_where_every_file_is ... ok
+test mapping::tests::area_tells_which_way_a_path_runs ... ok
+test mapping::tests::audio_levels_have_the_right_side_first_in_ae ... ok
+test mapping::tests::conversions_round_trip ... ok
+test mapping::tests::lookups_both_ways ... ok
+test mapping::tests::mask_motion_blur_and_falloff_are_settings ... ok
+test mapping::tests::shape_blend_modes_follow_ae_menu ... ok
+test mapping::tests::shape_direction_two_reads_as_normal ... ok
+test mapping::tests::targets_are_schema_attributes ... ok
+test mapping::tests::ranges_are_those_of_after_effects ... ok
+test names::tests::invalid_encodings_are_rejected ... ok
+test names::tests::non_ascii_and_repeats ... ok
+test names::tests::spec_examples_round_trip ... ok
+test relink::tests::illustrator_and_pdf_files_are_vector_footage ... ok
+test time::tests::layer_times ... ok
+test time::tests::ntsc_rates_and_frames ... ok
+test lottie::tests::the_ae_fixture_as_lottie ... ok
+test mogrt::tests::a_template_unpacks_next_to_itself ... ok
+test aep::verify::tests::what_ae_writes_is_sound ... ok
+
+test result: ok. 100 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests\aep.rs (target\debug\build\bae-interop-ae/d74b81a2254382cd\out\aep-d74b81a2254382cd.exe)
+
+running 22 tests
+test comp_renderers_are_read ... ok
+test audio_spectrum_reads_its_audio_layer_and_mask_path ... ok
+test effect_masks_refer_to_the_layer_mask ... ok
+test curves_and_levels_are_read ... ok
+test aep_files_keep_footage_and_solids ... ok
+test footage_says_whether_it_has_sound_and_pictures ... ok
+test essential_graphics_are_read ... ok
+test gradient_colors_are_read ... ok
+test effects_are_read_completely ... ok
+test hue_saturation_shows_the_selected_range ... ok
+test markers_keep_their_cue_point_parameters ... ok
+test masks_are_read_completely ... ok
+test levels_keep_every_channel ... ok
+test mesh_warp_distortion_reads_as_a_displacement_grid ... ok
+test placeholders_and_missing_footage_keep_their_settings ... ok
+test shape_contents_are_read ... ok
+test text_animators_are_read ... ok
+test pseudo_effects_keep_the_definition_the_project_carries ... ok
+test text_paths_name_their_mask ... ok
+test text_style_runs_are_read ... ok
+test aep_files_read_like_ae_exports_them ... ok
+test text_documents_read_like_ae_exports_them ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests\aep_layout.rs (target\debug\build\bae-interop-ae/dfbf18b96f3f9c42\out\aep_layout-dfbf18b96f3f9c42.exe)
+
+running 44 tests
+test comp_settings_are_laid_out_as_ae ... ok
+test a_property_with_only_an_expression_has_its_default ... ok
+test effect_data_is_laid_out_as_ae ... ok
+test cameras_and_lights_are_laid_out_as_ae ... ok
+test effects_without_their_data_are_mended ... ok
+test effect_parameters_are_laid_out_as_ae ... ok
+test empty_paths_and_variable_feather_are_laid_out_as_ae ... ok
+test a_changed_text_has_a_new_number_and_only_that ... ok
+test effect_parameters_are_listed_as_in_ae ... ok
+test every_format_ae_imports_is_laid_out_as_ae ... ok
+test eyes_of_shape_items_and_text_animators_are_kept ... ok
+test every_shape_item_is_laid_out_as_ae ... ok
+test footage_is_laid_out_as_ae ... ok
+test gradients_and_vector_footage_are_laid_out_as_ae ... ok
+test every_item_and_layer_has_a_guide_list_as_in_ae ... ok
+test fonts_have_their_records_in_bae_texts_only ... ok
+test footage_with_the_colors_of_a_solid_is_mended ... ok
+test keyed_paths_and_shapes_are_laid_out_as_ae ... ok
+test layer_parameters_old_versions_left_out_are_mended ... ok
+test illustrator_layers_are_laid_out_as_ae ... ok
+test hidden_layers_are_placed_as_in_ae ... ok
+test layer_switches_are_laid_out_as_ae ... ok
+test items_without_their_views_are_mended ... ok
+test long_lists_are_laid_out_as_ae ... ok
+test masks_text_paths_and_text_options_are_laid_out_as_ae ... ok
+test new_aep_with_layer_styles_for_after_effects_to_save ... ok
+test mesh_layers_are_laid_out_as_ae ... ok
+test layer_styles_are_laid_out_as_ae ... ok
+test points_are_spatial_as_in_ae ... ok
+test psd_layers_are_laid_out_as_ae ... ok
+test psd_layers_keyed_by_id_are_written_with_their_index ... ok
+test layer_styles_added_to_a_project_opened_from_ae_are_written_into_it ... ok
+test puppet_pins_are_laid_out_as_ae ... ok
+test sequences_keep_their_frames ... ok
+test shapes_and_paragraphs_are_mended_in_one_go ... ok
+test text_animators_and_selectors_are_laid_out_as_ae ... ok
+test reversed_layers_dissolves_and_roto_masks_are_laid_out_as_ae ... ok
+test time_remapping_is_laid_out_as_ae ... ok
+test what_ae_saves_of_bae_layer_styles_is_aes_own ... ok
+test what_ae_saves_of_effect_data_is_aes_own_data ... ok
+test texts_known_by_their_place_get_new_numbers ... ok
+test paragraphs_written_as_one_are_mended ... ok
+test what_old_versions_left_out_is_mended ... ok
+test shapes_and_texts_are_always_rasterised ... ok
+
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.65s
+
+     Running tests\edit_aep.rs (target\debug\build\bae-interop-ae/dac6c7f881ed0dc3\out\edit_aep-dac6c7f881ed0dc3.exe)
+
+running 9 tests
+test a_damaged_id_leaves_ids_for_what_is_new ... ok
+test a_templates_name_outlives_its_list ... ok
+test comps_made_after_a_save_do_not_take_their_folders_place ... ok
+test layers_stay_where_they_are_in_a_comp_of_another_size ... ok
+test published_properties_stay_over_saves ... ok
+test a_new_file_has_all_that_was_read ... ok
+test what_was_not_changed_is_the_same_with_its_ids ... ok
+test what_is_made_after_a_save_does_not_take_the_ids_of_views ... ok
+test any_change_goes_into_the_file_it_was_opened_from ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.35s
+
+     Running tests\format.rs (target\debug\build\bae-interop-ae/711e60fd6fa87d57\out\format-711e60fd6fa87d57.exe)
+
+running 2 tests
+test wrong_files_are_rejected_clearly ... ok
+test golden_files_read_and_names_decode ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests\import.rs (target\debug\build\bae-interop-ae/e7cbc099cf5ca381\out\import-e7cbc099cf5ca381.exe)
+
+running 124 tests
+test a_dropdown_menu_control_round_trips_through_a_new_aep ... ok
+test a_pattern_overlay_goes_both_ways ... ok
+test a_plug_ins_custom_data_has_its_default ... ok
+test a_plug_in_that_is_not_installed_is_told_before_it_is_written ... ok
+test a_comments_text_changes_and_its_title_stays ... ok
+test a_psds_pattern_stroke_gradient_and_blend_if_are_read_from_it ... ok
+test a_stroke_that_is_off_keeps_its_color ... ok
+test aep_animator_defaults_and_index_selector_round_trip ... ok
+test a_pseudo_effect_with_every_control_round_trips ... ok
+test aep_cameras_project_layers_where_ae_does ... ok
+test aep_curves_and_levels_import_as_bae_parameters ... ok
+test aep_effects_import_as_bae_effects ... ok
+test a_plug_ins_definition_is_written_as_the_project_had_it ... ok
+test aep_essential_graphics_import_and_render_per_layer ... ok
+test aep_essential_graphics_of_text_animators ... ok
+test a_deleted_layers_published_properties_are_not_written ... ok
+test aep_essential_groups_and_comments ... ok
+test aep_essential_properties_of_every_kind ... ok
+test aep_files_open_at_the_root ... ok
+test aep_files_import_directly ... ok
+test aep_gradient_colors_import_as_bae_colors ... ok
+test aep_gradient_midpoints_import_and_draw_as_in_ae ... ok
+test aep_markers_and_time_remapping_import ... ok
+test aep_masks_import_as_bae_masks ... ok
+test aep_layers_leave_ae_defaults_unset_and_export_them ... ok
+test aep_paint_strokes_import ... ok
+test aep_pdf_footage_is_vector_footage ... ok
+test aep_shape_layers_import_with_their_contents ... ok
+test aep_text_fill_and_stroke_settings_import ... ok
+test aep_text_animators_import_as_bae_animators ... ok
+test aep_text_paths_import_as_mask_references ... ok
+test aep_paint_strokes_round_trip ... ok
+test an_essential_property_edit_goes_into_aes_file ... ok
+test an_empty_project_takes_the_settings ... ok
+test an_import_after_an_agent_touched_the_project_settings ... ok
+test audio_levels_change_sides_on_the_way_in_and_out ... ok
+test auto_orientation_turns_layers_as_in_ae ... ok
+test anchor_points_of_every_layer_kind_are_aes ... ok
+test character_alignment_round_trips ... ok
+test cineware_is_kept_and_not_reported ... ok
+test cameras_lights_and_renderers_round_trip_through_a_new_aep ... ok
+test cameras_and_lights_keep_looking_where_they_did ... ok
+test comments_and_footage_settings_go_both_ways ... ok
+test constrain_proportions_off_imports_as_unlinked ... ok
+test comp_settings_are_read_and_round_trip_through_a_new_aep ... ok
+test earlier_essential_graphics_lists_are_read ... ok
+test eased_anchor_and_effect_points_move_as_in_ae ... ok
+test effect_points_of_collapsed_pre_comps_are_aes ... ok
+test effects_added_in_bae_have_the_data_ae_needs ... ok
+test empty_paths_and_variable_feather_round_trip ... ok
+test essential_graphics_export_back_to_ae ... ok
+test effect_parameters_round_trip_through_a_new_aep ... ok
+test essential_graphics_round_trip_through_a_new_aep ... ok
+test every_comp_and_layer_setting_exports_without_a_report ... ok
+test expressions_turned_off_stay_off ... ok
+test default_cameras_go_back_into_an_aep ... ok
+test footage_beside_the_project_is_found ... ok
+test essential_groups_and_comments_round_trip ... ok
+test footage_is_relinked_from_the_manifest ... ok
+test exr_settings_round_trip ... ok
+test aep_default_cameras_rigs_loops_and_times_are_as_in_ae ... ok
+test footage_that_changed_since_is_found ... ok
+test footage_round_trips_through_a_new_aep ... ok
+test gradients_and_vector_footage_round_trip_through_a_new_aep ... ok
+test footage_of_any_format_goes_into_a_new_aep ... ok
+test footage_without_a_file_goes_into_a_new_aep ... ok
+test imported_comps_evaluate_like_ae ... ok
+test keyframes_missing_from_a_file_are_found ... ok
+test keyframes_of_switches_and_menus_are_aes ... ok
+test illustrator_layers_are_read_and_round_trip_through_a_new_aep ... ok
+test keys_of_stretched_layers_are_where_ae_has_them ... ok
+test inter_character_blending_round_trips ... ok
+test layer_styles_from_the_script_bridge_are_those_of_the_aep ... ok
+test layer_styles_round_trip_through_a_new_aep ... ok
+test layer_switches_are_read_and_round_trip_through_a_new_aep ... ok
+test layers_of_3d_models_round_trip ... ok
+test layers_showing_their_footages_styles_export_them ... ok
+test layer_styles_and_unknown_layer_content_are_listed_as_not_writable ... ok
+test levels_and_curves_keys_that_differ_round_trip_through_a_new_aep ... ok
+test layer_styles_and_footage_a_new_aep_cannot_carry_are_listed ... ok
+test liquifys_mesh_round_trips ... ok
+test mesh_layers_come_in_with_their_options ... ok
+test mesh_warps_mesh_round_trips ... ok
+test levels_and_curves_round_trip_through_a_new_aep ... ok
+test mask_parameters_at_their_default_pick_the_effects_default_mask ... ok
+test mock_project_reports_missing_footage_and_unknown_effects ... ok
+test new_aep_files_for_after_effects_to_save ... ok
+test ocio_projects_go_out_and_come_back ... ok
+test motion_trackers_import_and_round_trip ... ok
+test parameters_at_their_default_come_in_with_their_value ... ok
+test moved_files_of_one_name_are_told_apart_by_their_folders ... ok
+test properties_of_comps_further_in_are_published ... ok
+test photoshop_layer_styles_round_trip ... ok
+test pseudo_effects_import_with_the_definition_they_carry ... ok
+test psd_layers_are_read_and_round_trip_through_a_new_aep ... ok
+test puppet_pins_deform_as_in_ae ... ok
+test published_layer_styles_go_both_ways ... ok
+test puppets_made_in_bae_go_to_ae ... ok
+test real_ae_export_imports_into_one_folder_as_one_step ... ok
+test puppet_effects_go_back_to_ae ... ok
+test rotobezier_shape_paths_round_trip ... ok
+test shape_path_directions_import_and_round_trip ... ok
+test stroke_dashes_import_animate_and_round_trip ... ok
+test stroke_taper_and_wave_and_gradient_transform_round_trip ... ok
+test reversed_layers_dissolves_and_roto_masks_round_trip_through_a_new_aep ... ok
+test text_anchor_grouping_imports_and_round_trips ... ok
+test text_scales_import_in_percent ... ok
+test text_selectors_and_their_published_properties_export_back_to_ae ... ok
+test the_legacy_puppet_engine_deforms_as_in_ae ... ok
+test text_markers_and_offline_footage_round_trip_through_a_new_aep ... ok
+test time_remapping_round_trips_through_a_new_aep ... ok
+test the_obsolete_texts_round_trip ... ok
+test tracking_types_and_index_offsets_are_aes ... ok
+test unchanged_photoshop_and_tiff_files_are_not_found_changed ... ok
+test unlinked_scales_and_selector_kinds_round_trip_through_a_new_aep ... ok
+test what_ae_saves_of_new_aep_files_reads_back_the_same ... ok
+test what_cannot_be_written_yet_is_listed_with_its_place ... ok
+test what_a_plug_in_keeps_besides_its_parameters_stays ... ok
+test what_was_not_read_is_listed_before_another_file_is_written ... ok
+test wiggle_transforms_import_and_round_trip ... ok
+test settings_of_ae_go_both_ways ... ok
+test what_the_controls_of_levels_and_hue_saturation_show_is_in_their_data ... ok
+test working_spaces_go_out ... ok
+test footage_is_found_in_ae_order ... ok
+
+test result: ok. 124 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.15s
+
+     Running tests\update_aep.rs (target\debug\build\bae-interop-ae/dc940adff6b098bd\out\update_aep-dc940adff6b098bd.exe)
+
+running 5 tests
+test new_layer_gets_the_host_view_records_before_existing_layer ... ok
+test edits_only_the_target_id_and_preserves_padding_flags_and_trailer ... ok
+test reordering_keeps_each_layers_unknown_data ... ok
+test an_aep_saves_on_a_share_without_a_full_sync ... ok
+test backup_is_exact_and_stale_or_failed_writes_do_not_replace_the_target ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests\versions.rs (target\debug\build\bae-interop-ae/4ab9f88ee8a694f4\out\versions-4ab9f88ee8a694f4.exe)
+
+running 10 tests
+test a_model_is_an_empty_layer_before_24_and_told_by_its_file ... ok
+test an_older_project_is_one_of_26_with_all_that_is_in_it ... ok
+test the_layer_above_is_the_matte ... ok
+test versions_of_the_projects_in_a_folder ... ok
+test published_texts_are_as_the_older_ae_has_them ... ok
+test movies_are_rec_709_before_25 ... ok
+test what_is_too_old_is_not_edited ... ok
+test what_an_older_ae_does_not_know_of_meshes_is_left_out_and_said ... ok
+test what_is_changed_in_an_older_project_is_of_the_same_version_as_the_rest ... ok
+test a_copy_for_an_older_ae_has_all_of_the_project ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running tests\write_aep.rs (target\debug\build\bae-interop-ae/2febaeacf8b99de6\out\write_aep-2febaeacf8b99de6.exe)
+
+running 13 tests
+test a_bent_layer_keeps_its_geometry_options ... ok
+test a_layer_without_its_source_shows_a_placeholder ... ok
+test binary_project_has_no_external_template ... ok
+test box_text_keeps_utf16_style_ranges_and_source_keys ... ok
+test expression_marker_mask_effect_and_text_survive_binary_encoding ... ok
+test fast_comps_are_written_up_to_999_fps ... ok
+test movie_uses_a_rational_duration_and_fixed_point_rate ... ok
+test the_expression_engine_is_kept_and_old_projects_are_extendscript ... ok
+test orientation_and_jpeg_survive_a_rename_with_an_opaque_effect ... ok
+test track_mattes_of_projects_before_2023_are_the_layer_above ... ok
+test folders_inside_each_other ... ok
+test what_a_layer_parameter_reads_is_kept ... ok
+test footage_with_alpha_is_not_written_as_opaque ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests bae_interop_ae
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

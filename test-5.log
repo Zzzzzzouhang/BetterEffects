@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 59.59s
+     Running unittests src\lib.rs (target\debug\build\bae-model/ebe36b07ce52f258\out\bae_model-ebe36b07ce52f258.exe)
+
+running 12 tests
+test asset::look::tests::a_file_that_came_in_without_a_new_time_is_found ... ok
+test asset::look::tests::a_disk_that_was_not_there_at_first_is_read ... ok
+test asset::places::tests::what_is_near_a_project ... ok
+test asset::look::tests::a_disk_that_was_away_is_read_again ... ok
+test asset::tests::an_assumed_frame_rate_shows_the_frames_ae_does ... ok
+test asset::tests::footage_that_loops_shows_each_pass_whole ... ok
+test asset::tests::mapping_apply_and_infer ... ok
+test asset::tests::relative_paths ... ok
+test asset::tests::windows_shares_stay_absolute ... ok
+test asset::look::tests::the_first_of_several_is_found_as_ever ... ok
+test asset::tests::an_assumed_frame_rate_goes_there_and_back ... ok
+test asset::look::tests::folders_are_read_again_only_when_they_changed ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.16s
+
