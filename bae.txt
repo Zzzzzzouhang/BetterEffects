@@ -1,0 +1,35 @@
+2026-12-29T09:17:24.457284Z  INFO bae::startup: BAE 0.2.6 (aarch64-macos, release)
+2026-12-29T09:17:24.478724Z  INFO bae_aex: AE plug-ins: 0 effects
+2026-12-29T09:17:25.165895Z  INFO bae::cep: CEP extension folders ["/Users/runner/work/BetterEffects/BetterEffects/out/home/data/CEP/extensions"], PlayerDebugMode on
+2026-12-29T09:17:25.166010Z  INFO bae::cep: CEP extension org.bae.cover.blue (/Users/runner/work/BetterEffects/BetterEffects/out/home/data/CEP/extensions/org.bae.cover)
+2026-12-29T09:17:25.166030Z  INFO bae::cep: CEP extension org.bae.cover.green (/Users/runner/work/BetterEffects/BetterEffects/out/home/data/CEP/extensions/org.bae.cover)
+2026-12-29T09:17:25.166056Z  INFO bae::cep: CEP extension org.bae.cover.red (/Users/runner/work/BetterEffects/BetterEffects/out/home/data/CEP/extensions/org.bae.cover)
+2026-12-29T09:17:25.175598Z  INFO bae_agent::http: MCP endpoint on http://127.0.0.1:49183/mcp
+2026-12-29T09:17:25.176299Z  INFO bae::agent_host: MCP endpoint on http://127.0.0.1:49183/mcp
+2026-12-29T09:17:25.812526Z  INFO bae_ui::theme: UI fonts: System Font, Heiti SC, Hiragino Sans, Apple SD Gothic Neo, Apple Symbols, System Font, Hiragino Sans GB (1335.2 ms)
+2026-12-29T09:17:26.454439Z  INFO bae_gpu::context: GPU device created adapter=Apple Paravirtual device backend=Metal device_type=IntegratedGpu driver=
+2026-12-29T09:17:26.456312Z  INFO bae::shell: window surface: Rgba16Float, Fifo
+2026-12-29T09:17:26.515247Z  INFO vello::wgpu_engine: Initialising shader modules in parallel using 2 threads
+2026-12-29T09:17:28.325315Z  INFO bae: the names of 2611 fonts read in 8µs
+2026-12-29T09:18:31.790823Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:18:39.636849Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:19:08.000123Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:19:15.942423Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:19:32.161707Z  WARN bae_media::playback: Audio device callback error=A buffer underrun or overrun occurred.
+2026-12-29T09:19:37.305285Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:19:45.158102Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:20:09.728319Z  INFO bae_gpu::warm_up: warm-up done in 163s (audio output 22µs, fonts 2s, font names 86µs, vector renderer 11ms, built-in script panels 361ms, compositor (text and shapes) 2s, vertical text 4ms, compositor 14s, expressions 13ms, QuickTime encoders 344ms, Photoshop decoder 3ms, render queue templates 478µs, Lumetri Scopes 339ms, media browser thumbnails 70µs, footage focus watcher 37µs, import format registry 3ms, script prelude 36µs, macOS notification center 498µs, animation preset directory 732µs, AE plug-in frames 265ms, conformed audio and media index 65µs, disk preview cache 4ms, compositor (blend modes) 1s, motion tracker 4s, effects 138s, vision sequence renderer 147µs, content-aware fill target 34ms, agent frames 230ms)
+2026-12-29T09:20:13.443518Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:20:21.068226Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:20:46.465998Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:20:54.429967Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:21:22.196255Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:21:30.034175Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:21:58.021426Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:22:05.862850Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:22:26.010099Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:22:33.840505Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:22:58.470756Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:23:06.585487Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:23:34.175487Z  INFO bae::shell: motion.reveal: Open a composition first.
+2026-12-29T09:23:41.777103Z  INFO bae::shell: motion.reveal: Open a composition first.

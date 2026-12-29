@@ -1,0 +1,30 @@
+at the side {'green': (42, 39, 666, 752), 'blue': (303, 14, 863, 743)}
+RESULT BAD at the side, Preferences: it did not open
+RESULT BAD at the side, About: green 33 % covered, MORE than what is over it, blue 38 % covered, MORE than what is over it, back yes, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+RESULT BAD at the side, Composition Settings: green 34 % covered, MORE than what is over it, blue 35 % covered, MORE than what is over it, back NO, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+osascript: 97:179: execution error: System Events got an error: Can’t get menu item "Plug-in Market" of menu 1 of menu bar item "Window" of menu bar 1 of process 1 whose name = "bae" or name = "BAE". (-1728)
+RESULT BAD at the side, Plug-in Market: it did not open
+RESULT BAD at the side, Panel menu: green 55 % covered, blue 29 % covered, MORE than what is over it, back yes, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+RESULT BAD at the side, Context menu: green 10 % covered, blue untouched, back NO, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+RESULT BAD at the side, Open file (system): green 70 % covered, MORE than what is over it, blue 67 % covered, MORE than what is over it, back yes, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+in the middle {'green': (42, 39, 666, 752), 'blue': (303, 14, 864, 743)}
+RESULT BAD in the middle, Preferences: it did not open
+RESULT BAD in the middle, About: green 33 % covered, MORE than what is over it, blue 38 % covered, MORE than what is over it, back yes, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+RESULT BAD in the middle, Composition Settings: green 34 % covered, MORE than what is over it, blue 34 % covered, MORE than what is over it, back NO, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+osascript: 97:179: execution error: System Events got an error: Can’t get menu item "Plug-in Market" of menu 1 of menu bar item "Window" of menu bar 1 of process 1 whose name = "bae" or name = "BAE". (-1728)
+RESULT BAD in the middle, Plug-in Market: it did not open
+RESULT BAD in the middle, Panel menu: green 55 % covered, blue 29 % covered, MORE than what is over it, back yes, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+RESULT BAD in the middle, Context menu: green 10 % covered, blue untouched, back yes, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+RESULT BAD in the middle, Open file (system): green 70 % covered, MORE than what is over it, blue 67 % covered, MORE than what is over it, back NO, keys BAE, green takes NO: (0, '') then (0, ''), blue takes NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | at the side | About | 33 % covered, MORE than what is over it | 38 % covered, MORE than what is over it | yes | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | at the side | Composition Settings | 34 % covered, MORE than what is over it | 35 % covered, MORE than what is over it | NO | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | at the side | Panel menu | 55 % covered | 29 % covered, MORE than what is over it | yes | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | at the side | Context menu | 10 % covered | untouched | NO | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | at the side | Open file (system) | 70 % covered, MORE than what is over it | 67 % covered, MORE than what is over it | yes | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | in the middle | About | 33 % covered, MORE than what is over it | 38 % covered, MORE than what is over it | yes | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | in the middle | Composition Settings | 34 % covered, MORE than what is over it | 34 % covered, MORE than what is over it | NO | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | in the middle | Panel menu | 55 % covered | 29 % covered, MORE than what is over it | yes | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | in the middle | Context menu | 10 % covered | untouched | yes | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+TABLE | Mac | whole screen | in the middle | Open file (system) | 70 % covered, MORE than what is over it | 67 % covered, MORE than what is over it | NO | BAE | NO: (0, '') then (0, '') | NO: (0, '') then (0, '')
+RESULT failed: 14
+BAE-0.2.6-aarch64-macos.dmg
