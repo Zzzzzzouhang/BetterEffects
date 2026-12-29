@@ -1,0 +1,77 @@
+#### fixed run 1 (1002 s)
+test acceptance::audio_preferences::audio_preferences_select_a_native_device_and_reopen_it_at_the_requested_latency ... ok
+test acceptance::appearance_preferences::time_display_respects_project_units_and_alternate_line ... ok
+test acceptance::camera_preferences::number_keys_switch_between_camera_tools_and_composition_markers ... ok
+test acceptance::appearance_preferences::viewer_tab_swatches_and_hover_tips_follow_appearance ... ok
+test acceptance::export_preferences::info_and_flowchart_show_the_active_render_when_enabled ... ok
+test acceptance::comp_navigation::composition_preferences_choose_the_pen_and_double_click_destination ... ok
+test acceptance::audio_preferences::audio_page_shows_the_open_device_and_applies_channel_mapping ... ok
+test acceptance::camera_preferences::wheel_and_drag_preferences_move_the_camera_in_the_chosen_direction ... ok
+test acceptance::expression_preferences::escape_discards_the_expression_draft_after_ime_input ... ok
+test acceptance::expression_preferences::expression_gutter_and_guides_follow_preferences_in_the_timeline ... ok
+test acceptance::expression_preferences::expression_syntax_and_brace_colors_reach_the_timeline_text ... ok
+test acceptance::expression_preferences::expression_themes_save_and_delete_through_preferences ... ok
+test acceptance::expression_preferences::settings_sample_folds_and_restores_its_expression ... ok
+test acceptance::expression_preferences::timeline_shows_the_evaluated_expression_error_inline ... ok
+test acceptance::import_preferences::a_replacement_is_one_picture_or_its_sequence ... ok
+test acceptance::expression_preferences::expression_typing_honours_pairing_and_indentation_in_the_workbench ... ok
+test acceptance::import_preferences::alpha_guess::interpret_unlabeled_alpha_as_guess_reads_the_pixels ... ok
+test acceptance::export_preferences::wav_queue_respects_frame_ranges_with_short_and_long_audio_blocks ... ok
+test acceptance::import_preferences::dropping_multiple_files_uses_the_selected_import_mode ... ok
+test acceptance::import_preferences::alpha_guess::interpret_footages_guess_reads_the_pixels ... ok
+test acceptance::import_preferences::footage_replacement_reuses_or_resets_interpretation_and_ntsc_display ... ok
+test acceptance::import_preferences::import_dialog_saves_the_hardware_decoding_switch ... ok
+test acceptance::import_preferences::alpha_guess::the_unlabeled_alpha_dialogs_guess_reads_the_pixels ... ok
+test acceptance::import_preferences::locate_footage::locate_in_the_ae_control_project ... ignored, requires a locally generated AE locate fixture
+test acceptance::import_preferences::locate_footage::locate_in_the_windows_menu_control_project ... ignored, requires the Windows AE native menu fixture
+Rendered frames 7–11 into three folders and verified unique queue output names.
+test acceptance::export_preferences::output_preferences_apply_to_new_items_and_segment_image_sequences ... ok
+test acceptance::import_preferences::layered_drops_use_canvas_or_layer_size_from_preferences ... ok
+test acceptance::import_preferences::media_cache_folders_and_clean_button_use_the_disk_page_draft ... ok
+test acceptance::import_preferences::native_import_kind_reaches_the_layered_photoshop_import ... ok
+test acceptance::import_preferences::returning_to_the_app_reloads_only_the_selected_footage_types ... ok
+test acceptance::import_preferences::locate_footage::locate_a_sequence_frame_restores_the_missing_sibling_as_one_edit ... ok
+test acceptance::import_preferences::sequence_import_reports_missing_and_unreadable_frames_separately ... ok
+test acceptance::memory_preferences::disk_page_measures_the_selected_volume_before_confirming_the_folder ... ok
+test acceptance::layer_creation_preferences::new_solids_follow_the_compositions_duration_and_position_preferences ... ok
+test acceptance::memory_preferences::memory_page_shows_machine_values_and_opens_both_reports ... ok
+test acceptance::marker_label_preferences::marker_types_and_project_folders_take_their_configured_labels ... ok
+test acceptance::memory_preferences::purging_caches_asks_like_ae_first ... ok
+test acceptance::project_preferences::folders_use_the_defaults_only_when_created ... ok
+test acceptance::project_preferences::new_projects_use_an_untitled_copy_of_the_template ... ok
+GPU timeline cache: playhead alone, work area 3..6, extended 0..6, entire 0..10.
+test acceptance::preview_preferences::idle_cache_waits_and_fills_the_selected_range_in_the_viewer ... ok
+test acceptance::project_preferences::opening_a_project_can_restore_its_saved_workspace ... ok
+test acceptance::timeline::numpad_enter_opens_the_layer_instead_of_renaming ... ok
+test acceptance::menus::shortcuts_run_once_whichever_panel_has_focus ... ok
+test acceptance::import_preferences::locate_footage::one_file_brings_the_others_back_on_another_computer ... ok
+test acceptance::type_preferences::a_packages_own_fonts_are_not_missing ... ok
+ICU4X data error: No segmentation model for complex script: Chinese/Japanese
+test acceptance::type_preferences::opening_a_project_reports_missing_fonts_only_when_enabled ... ok
+test acceptance::window_import_from_ae::preferences_of_ae_are_taken_and_put_back ... ok
+test ae_import::tests::preferences_are_taken_and_put_back ... ok
+test save_roundtrip::close_keyframes_with_equal_and_different_values_survive_save ... ok
+test acceptance::type_preferences::character_menu_uses_preview_size_and_recent_font_count ... ok
+test save_roundtrip::ctrl_s_right_after_the_second_keyframe_writes_it ... ok
+test save_roundtrip::edit_then_save::enter_and_save_in_one_frame_save_after_the_edit ... ok
+test save_roundtrip::edit_then_save::quit_waits_too_and_other_commands_are_not_held ... ok
+test save_roundtrip::edit_then_save::save_while_typing_commits_the_value_first ... ok
+test save_roundtrip::interpolation_and_ease_survive_save ... ok
+test save_roundtrip::demo_project_reads_back_identically ... ok
+test save_roundtrip::two_position_keyframes_survive_save_as_bae_and_baez ... ok
+test save_roundtrip::ui_flow::space_types_in_text_fields_and_plays_otherwise ... ok
+test save_roundtrip::undo_and_redo_before_saving_keep_the_shown_keyframes ... ok
+test shell::import_options::tests::photoshop_files_are_layered_and_every_format_is_acceptable ... ok
+test shell::import_options::tests::stills_offer_a_named_sequence_checked_when_one_of_a_series ... ok
+test shell::numpad::tests::a_sent_insert_is_not_the_numpads ... ok
+test shell::numpad::tests::ctrl_counts_right_after_a_click ... ok
+test shell::numpad::tests::numpad_enter_is_marked ... ok
+test shell::numpad::tests::numpad_navigation_keeps_a_just_released_shift ... ok
+test shell::numpad::tests::numpad_presses_become_their_own_keys ... ok
+test shell::numpad::tests::queued_modifier_changes_count ... ok
+test save_roundtrip::ui_flow::alt_shift_p_twice_then_save_keeps_both_keyframes ... ok
+test acceptance::viewer_clicks::space_held_to_pan_leaves_the_preview_as_it_was ... ok
+test acceptance::type_preferences::a_font_is_only_missing_once_all_are_known ... ok
+
+test result: ok. 68 passed; 0 failed; 2 ignored; 0 measured; 533 filtered out; finished in 13.62s
+
