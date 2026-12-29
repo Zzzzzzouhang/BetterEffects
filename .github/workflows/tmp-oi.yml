@@ -1,0 +1,34 @@
+name: tmp oi files
+on: { push: { branches: ['tmp/oi-*'] } }
+concurrency: { group: 'oi-files', cancel-in-progress: true }
+permissions: { contents: write, actions: read }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0, CARGO_PROFILE_DEV_DEBUG: line-tables-only, CARGO_PROFILE_TEST_DEBUG: line-tables-only, RUST_BACKTRACE: 1, BAE_GPU_VALIDATION: '0' }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { job: [{"i": 1, "c": "mkdir -p a \"$ART/movies\"; gh run download 52472475715 -R FELIXDAD/BetterEffects -n pack-1 -D a; cp a/movies/prores*.mov a/movies/png-*_0005.png \"$ART/movies/\"; rm -f \"$ART/movies/prores4444-background.mov\"; cp -R zz_win5090 \"$ART/win5090\"; du -sh \"$ART\"; ls -R \"$ART\" | head -40"}] } }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - if: ${{ false }}
+        run: rustup toolchain install || rustup show
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq libasound2-dev libudev-dev pkg-config libwayland-dev libxkbcommon-dev libfontconfig1-dev libfreetype-dev mesa-vulkan-drivers >/dev/null
+      - uses: Swatinem/rust-cache@v2.9.3
+        if: ${{ false }}
+        with: { shared-key: "tmp-oi-ubuntu-latest", save-if: true }
+      - name: Run
+        env: { C: "${{ matrix.job.c }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p "$RUNNER_TEMP/o"; echo "$C" > "$RUNNER_TEMP/o/command"; export OUT="$RUNNER_TEMP/o" ART="$RUNNER_TEMP/art"
+          set +e; bash -c "$C" > "$RUNNER_TEMP/o/full.txt" 2>&1; s=$?; set -e
+          tail -c 400000 "$RUNNER_TEMP/o/full.txt" > "$RUNNER_TEMP/o/out.txt"; rm "$RUNNER_TEMP/o/full.txt"
+          echo "$([ $s = 0 ] && echo ok || echo FAILED $s)" > "$RUNNER_TEMP/o/status"; tail -60 "$RUNNER_TEMP/o/out.txt"; exit $s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "files-${{ matrix.job.i }}", path: "${{ runner.temp }}/art", if-no-files-found: ignore, retention-days: 7 }
+      - if: always()
+        run: |
+          cd "$RUNNER_TEMP"; mkdir -p o; [ -f o/status ] || echo "NOT RUN" > o/status; cd o; git init -q -b out; git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm out; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/tmp/out-oi-files--${{ matrix.job.i }}"
