@@ -1,0 +1,13 @@
+# train 7: #2908 TGA, #2915 BMP, #2914 sound found by chance; #2899 audio levels, #2904 number units, #2905 layer parameters in expressions, #2909 text while the shutter is open, #2910 the fast card (Windows); to come: comp switch, BMP, noise of .dts/.dv, About, empty boxes, layers kept by the size of the card
+a m | -p bae-media
+l | -p bae-media --features bae-gpu/vulkan -- --skip he_aac --skip a_jump_reads_the_same_sound --skip parametric_stereo_has_both_channels
+l a m | -p bae-anim
+a m | -p bae-render
+a | build -p bae-aex-runner --bins --examples
+a | -p bae-aex-runner --test fast_card --test stays
+b m | -p bae-ui --lib
+b m | -p bae-ui-motion --lib
+b m | -p bae-shell --lib -- i18n import_options acceptance about startup
+l b m | -p bae-interop-ae
+b m | -p bae-effects --test registry --test registries --test pseudo_names --test controls_channel
+l a m | -p bae-text
