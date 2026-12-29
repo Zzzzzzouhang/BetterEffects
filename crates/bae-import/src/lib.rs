@@ -343,13 +343,18 @@ pub fn probe_file(
             let name = match &info.sequence {
                 Some(seq) => {
                     let part = defaults.sequence_range.is_some();
-                    let name = match part {
-                        true => bae_model::asset::sequence_name(
+                    let first = info.path.to_string_lossy();
+                    let folder = (sequence == SequenceMode::Alphabetical)
+                        .then(|| bae_model::asset::folder_name(&first))
+                        .flatten();
+                    let name = match (folder, part) {
+                        (Some(folder), _) => folder.to_owned(),
+                        (None, true) => bae_model::asset::sequence_name(
                             &seq.pattern,
                             (seq.first, seq.last),
                             part,
                         ),
-                        false => sequence_name(seq),
+                        (None, false) => sequence_name(seq),
                     };
                     if defaults.report_missing && !seq.missing.is_empty() {
                         out.notices.push(format!(

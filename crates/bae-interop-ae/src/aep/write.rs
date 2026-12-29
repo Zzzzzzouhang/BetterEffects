@@ -206,9 +206,16 @@ fn number(t: &PrimTree, k: &str, d: f64) -> f64 {
 pub(super) fn flag(t: &PrimTree, k: &str, d: bool) -> bool {
     value(t, k).and_then(Value::as_bool).unwrap_or(d)
 }
-/// What AE calls the numbered sequence `t` by itself.
+/// What AE calls the sequence `t` by itself.
 fn sequence_name(t: &PrimTree) -> Option<String> {
-    let pattern = string(t, "sequence:pattern").filter(|p| p.contains('#'))?;
+    let pattern = string(t, "sequence:pattern")?;
+    if pattern.starts_with("*.") {
+        let folder = bae_model::asset::folder_name(string(t, "file:original")?);
+        return folder.map(str::to_owned);
+    }
+    if !pattern.contains('#') {
+        return None;
+    }
     let first = number(t, "sequence:first_frame", 0.) as i64;
     let last = first + (sequence_length(t) - 1).max(0);
     let part = flag(t, "sequence:part", false);

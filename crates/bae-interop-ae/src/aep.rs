@@ -458,8 +458,8 @@ fn alpha_mode(sspc: &Fields<'_>, file: &str) -> Option<(&'static str, [f64; 3])>
 }
 
 /// The attribute that keeps AE's own record (`Pin `, deflated) of footage
-/// from a source BAE cannot name: a sequence in alphabetical order (BAE shows
-/// its first frame), a linked composition of another app.
+/// from a source BAE cannot name: the frames of a sequence in alphabetical order (BAE
+/// takes those that are in its folder), a linked composition of another app.
 const KEPT_SOURCE: &str = "ae:footage_source";
 
 #[derive(Debug, Clone)]
@@ -540,10 +540,11 @@ fn footage_file(pin: &Chunk<'_>, sspc: &Fields<'_>) -> Option<FootageFile> {
         let separator = if path.contains('\\') { '\\' } else { '/' };
         let folder = path.trim_end_matches(['/', '\\']);
         let name = std::str::from_utf8(names.data).ok()?;
+        let extension = name.rsplit_once('.').map_or("", |(_, ext)| ext);
         return Some(FootageFile {
             path: format!("{folder}{separator}{name}"),
             relative: relative.map(|folder| format!("{folder}/{name}")),
-            sequence: None,
+            sequence: Some((0, format!("*.{extension}"))),
             last: 0,
             part: false,
             alphabetical: true,
@@ -657,7 +658,7 @@ fn footage(item: &Chunk<'_>) -> Option<Footage> {
         .then(|| pard::deflate(pin.data).map(|b| Value::Bytes(b.into())))
         .flatten();
     // Movies: frames / rate, and the rate as 16.16 (stills: 0).
-    let duration = sspc.ratio(38, 42).filter(|d| *d > 0.0 && !alphabetical);
+    let duration = sspc.ratio(38, 42).filter(|d| *d > 0.0);
     let fps = sspc
         .u32(58)
         .map(|f| f64::from(f) / 65536.0)
@@ -729,6 +730,11 @@ fn footage_name(item: &Chunk<'_>, f: &Footage) -> String {
         if f.placeholder {
             return o.cstr(10, 256);
         }
+    }
+    // One in alphabetical order goes by its folder.
+    let ordered = f.file.as_ref().filter(|f| f.alphabetical);
+    if let Some(folder) = ordered.and_then(|f| bae_model::asset::folder_name(&f.path)) {
+        return folder.to_owned();
     }
     if let Some(FootageFile {
         sequence: Some((first, pattern)),
