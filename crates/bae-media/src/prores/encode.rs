@@ -259,8 +259,51 @@ impl Quantizers {
     }
 }
 
+/// `$any` as it is, or compiled for processors since 2013: the same result, with longer vectors
+/// and shifts that take one step.
+macro_rules! as_wide_as_it_gets {
+    ($any:ident($($name:ident: $kind:ty),* $(,)?) $(-> $out:ty)?) => {{
+        #[cfg(target_arch = "x86_64")]
+        {
+            #[target_feature(enable = "avx2,bmi1,bmi2,lzcnt")]
+            fn wide($($name: $kind),*) $(-> $out)? {
+                $any($($name),*)
+            }
+            if is_x86_feature_detected!("avx2")
+                && is_x86_feature_detected!("bmi1")
+                && is_x86_feature_detected!("bmi2")
+                && is_x86_feature_detected!("lzcnt")
+            {
+                // SAFETY: the processor has all of it.
+                return unsafe { wide($($name),*) };
+            }
+        }
+        $any($($name),*)
+    }};
+}
+
+/// A slice: its first macroblock and how many, and its row of them.
+type Place = ((usize, usize), usize);
+
 /// Looks for the quantizers of a frame.
 fn quantizers(movie: &Movie, pixels: &[u8], slices: &[(usize, usize)], rows: usize) -> Quantizers {
+    as_wide_as_it_gets!(
+        any_quantizers(
+            movie: &Movie,
+            pixels: &[u8],
+            slices: &[(usize, usize)],
+            rows: usize,
+        ) -> Quantizers
+    )
+}
+
+#[inline(always)]
+fn any_quantizers(
+    movie: &Movie,
+    pixels: &[u8],
+    slices: &[(usize, usize)],
+    rows: usize,
+) -> Quantizers {
     /// Slices to look at.
     const SOME: usize = 60;
     let whole = rows * slices.len();
@@ -354,11 +397,32 @@ fn blocks_of(movie: &Movie, mbs: usize, plane: usize) -> usize {
     }
 }
 
-/// Codes a slice (§5.3): `place` is its first macroblock and how many, and its row of them.
+/// Codes a slice (§5.3).
 fn slice(
     movie: &Movie,
     pixels: &[u8],
-    place @ ((_, mbs), _): ((usize, usize), usize),
+    place: Place,
+    index: i32,
+    scratch: &mut Scratch,
+    out: &mut Vec<u8>,
+) {
+    as_wide_as_it_gets!(
+        any_slice(
+            movie: &Movie,
+            pixels: &[u8],
+            place: Place,
+            index: i32,
+            scratch: &mut Scratch,
+            out: &mut Vec<u8>,
+        )
+    )
+}
+
+#[inline(always)]
+fn any_slice(
+    movie: &Movie,
+    pixels: &[u8],
+    place @ ((_, mbs), _): Place,
     index: i32,
     scratch: &mut Scratch,
     out: &mut Vec<u8>,
@@ -394,12 +458,8 @@ fn slice(
 }
 
 /// The samples of a slice, those of the last column and row again beyond the picture.
-fn load(
-    movie: &Movie,
-    pixels: &[u8],
-    ((x, mbs), row): ((usize, usize), usize),
-    scratch: &mut Scratch,
-) {
+#[inline(always)]
+fn load(movie: &Movie, pixels: &[u8], ((x, mbs), row): Place, scratch: &mut Scratch) {
     let (kr, kb) = movie.luma_weights;
     let kg = 1.0 - kr - kb;
     let wide = 16 * mbs;
@@ -410,23 +470,39 @@ fn load(
     let x0 = 16 * x;
     // With some more to each side, for the chroma of half the columns.
     const SIDE: usize = 2;
-    let (mut cb, mut cr) = ([0.0_f32; WIDEST + 2 * SIDE], [0.0_f32; WIDEST + 2 * SIDE]);
+    type Row = [f32; WIDEST + 2 * SIDE];
+    const EMPTY: Row = [0.0; WIDEST + 2 * SIDE];
+    let (mut cb, mut cr, mut whole) = (EMPTY, EMPTY, EMPTY);
+    let (mut red, mut green, mut blue) = (EMPTY, EMPTY, EMPTY);
     let mut colors = [[0_u16; 4]; WIDEST + 2 * SIDE];
+    let all = wide + 2 * SIDE;
+    // How many of them are in the picture, and those before it.
+    let before = SIDE.saturating_sub(x0);
+    let first = x0.saturating_sub(SIDE);
+    let inside = (movie.width - first).min(all - before);
     for y in 0..16 {
         let line = (16 * row + y).min(movie.height - 1) * movie.width;
         let line = &pixels.as_chunks::<8>().0[line..line + movie.width];
-        for (i, to) in colors[..wide + 2 * SIDE].iter_mut().enumerate() {
-            let p = &line[(x0 + i).saturating_sub(SIDE).min(movie.width - 1)];
+        for (to, p) in colors[before..before + inside]
+            .iter_mut()
+            .zip(&line[first..])
+        {
             *to = [0, 2, 4, 6].map(|c| u16::from_ne_bytes([p[c], p[c + 1]]));
         }
-        let luma = &mut scratch.planes[0][y * wide..(y + 1) * wide];
-        let mut whole = [0.0_f32; WIDEST + 2 * SIDE];
-        for (((p, y), cb), cr) in colors.iter().zip(&mut whole).zip(&mut cb).zip(&mut cr) {
-            let [r, g, b] = [p[0], p[1], p[2]].map(f32::from);
-            *y = r * kr + g * kg + b * kb;
-            *cb = (b - *y) * cb_gain;
-            *cr = (r - *y) * cr_gain;
+        let (left, right) = (colors[before], colors[before + inside - 1]);
+        colors[..before].fill(left);
+        colors[before + inside..all].fill(right);
+        for (k, p) in colors.iter().enumerate() {
+            red[k] = f32::from(p[0]);
+            green[k] = f32::from(p[1]);
+            blue[k] = f32::from(p[2]);
         }
+        for k in 0..WIDEST + 2 * SIDE {
+            whole[k] = red[k] * kr + green[k] * kg + blue[k] * kb;
+            cb[k] = (blue[k] - whole[k]) * cb_gain;
+            cr[k] = (red[k] - whole[k]) * cr_gain;
+        }
+        let luma = &mut scratch.planes[0][y * wide..(y + 1) * wide];
         for (to, y) in luma.iter_mut().zip(&whole[SIDE..]) {
             *to = y * (438.0 / 65535.0) - 224.0;
         }
@@ -458,6 +534,7 @@ fn load(
 
 /// The coefficients of a slice's planes, block by block (Figures 6–8), divided by their weights:
 /// a quantizer is all that is missing.
+#[inline(always)]
 fn transform(movie: &Movie, mbs: usize, scratch: &mut Scratch) {
     let all = (0..3).map(|plane| blocks_of(movie, mbs, plane)).sum();
     scratch.blocks.resize(all, [0.0; 64]);
@@ -559,6 +636,7 @@ const SCANNED: [u8; 64] = {
 
 /// A plane's coefficients by the quantizer `index`, in the order they are coded: of all blocks the first ones,
 /// then the second ones (§7.2.1).
+#[inline(always)]
 fn quantize<'a>(
     movie: &Movie,
     mbs: usize,
@@ -574,7 +652,10 @@ fn quantize<'a>(
         let mut whole = [0_i16; 64];
         for (to, value) in whole.iter_mut().zip(block) {
             let value = value * gain;
-            *to = (value + 0.5_f32.copysign(value)) as i16;
+            let value = value + 0.5_f32.copysign(value);
+            // SAFETY: finite and far from the ends of an i32: samples are within ±512, and a
+            // block has 64 of them.
+            *to = unsafe { value.to_int_unchecked::<i32>() } as i16;
         }
         for (value, &k) in whole.iter().zip(&SCANNED) {
             levels[usize::from(k) * count + b] = *value;
@@ -677,9 +758,15 @@ fn coefficients(levels: &[i16], blocks: usize, bits: &mut impl Bits) {
     }
     let (mut run, mut level, mut after) = (4_u32, 1_u32, 0_usize);
     for (i, some) in rest.chunks(64).enumerate() {
+        let mut bytes = [0_u8; 64];
+        for (byte, &value) in bytes.iter_mut().zip(some) {
+            *byte = u8::from(value != 0);
+        }
         let mut seen = 0_u64;
-        for (k, &value) in some.iter().enumerate() {
-            seen |= u64::from(value != 0) << k;
+        for (k, eight) in bytes.as_chunks::<8>().0.iter().enumerate() {
+            // Moves the lowest bit of each byte into the highest one.
+            let bits = u64::from_le_bytes(*eight).wrapping_mul(0x0102_0408_1020_4080) >> 56;
+            seen |= bits << (8 * k);
         }
         while seen != 0 {
             let at = 64 * i + seen.trailing_zeros() as usize;
@@ -700,6 +787,7 @@ fn coefficients(levels: &[i16], blocks: usize, bits: &mut impl Bits) {
 }
 
 /// scanned_alpha(): 16 bit, the difference to the value before and how often it comes.
+#[inline(always)]
 fn alpha(values: &[u16], bits: &mut impl Bits) {
     let mut previous = u16::MAX;
     let mut at = 0;
