@@ -1,0 +1,43 @@
+info: component rust-std for target x86_64-pc-windows-msvc is up to date
+clippy done
+test render_queue::tests::a_finished_render_plays_the_alert_sound ... FAILED
+test render_queue::tests::a_render_does_not_write_the_same_file_twice ... FAILED
+test render_queue::tests::a_render_at_another_frame_rate ... FAILED
+test render_queue::tests::a_render_on_a_gpu_that_no_longer_draws_fails ... FAILED
+test render_queue::tests::duplicate_and_add_output_keep_module_settings_and_allocate_independent_paths ... ok
+test render_queue::tests::existing_files_are_skipped_and_shared ... FAILED
+test render_queue::tests::jpeg_sequences_are_written ... FAILED
+test render_queue::tests::one_frame_of_a_pattern_gets_its_number ... FAILED
+test render_queue::tests::output_audio_on_writes_silence ... FAILED
+test render_queue::tests::output_module_audio_is_written ... FAILED
+test render_queue::tests::output_module_maps_to_export_settings ... ok
+test render_queue::tests::output_module_options_are_written ... FAILED
+test render_queue::tests::output_module_resize_and_crop_are_written ... FAILED
+test render_queue::tests::png_defaults_to_rgb_and_rgb_alpha_keeps_transparency ... FAILED
+test render_queue::tests::rendering_hands_out_preview_pictures ... FAILED
+test render_queue::tests::start_renders_on_the_apps_gpu_context ... FAILED
+test render_queue::tests::stop_keeps_the_rendered_frames ... FAILED
+test render_queue::tests::unreadable_footage_stops_a_render_and_a_gap_does_not ... FAILED
+test render_queue::tests::wav_queue_writes_only_requested_samples_and_preserves_output_on_cancel ... FAILED
+test render_queue::tests::worker_renders_cancels_and_reports_errors ... FAILED
+thread 'render_queue::tests::a_finished_render_plays_the_alert_sound' (12460) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::a_render_does_not_write_the_same_file_twice' (12464) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::a_render_at_another_frame_rate' (12463) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::a_render_on_a_gpu_that_no_longer_draws_fails' (12465) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::existing_files_are_skipped_and_shared' (12478) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::jpeg_sequences_are_written' (12481) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::one_frame_of_a_pattern_gets_its_number' (12484) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::output_audio_on_writes_silence' (12485) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::output_module_audio_is_written' (12486) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::output_module_options_are_written' (12488) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::output_module_resize_and_crop_are_written' (12489) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::png_defaults_to_rgb_and_rgb_alpha_keeps_transparency' (12493) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::rendering_hands_out_preview_pictures' (12497) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::start_renders_on_the_apps_gpu_context' (12501) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::stop_keeps_the_rendered_frames' (12503) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::unreadable_footage_stops_a_render_and_a_gap_does_not' (12508) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::wav_queue_writes_only_requested_samples_and_preserves_output_on_cancel' (12511) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+thread 'render_queue::tests::worker_renders_cancels_and_reports_errors' (12512) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+test result: FAILED. 36 passed; 18 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.68s
+error: test failed, to rerun pass `-p bae-ui-motion --lib`
+done
