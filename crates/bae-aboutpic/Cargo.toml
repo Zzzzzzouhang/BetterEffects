@@ -1,0 +1,18 @@
+[package]
+name = "bae-aboutpic"
+version = "0.0.0"
+edition = "2024"
+publish = false
+[lib]
+path = "lib.rs"
+[dependencies]
+bae-i18n = { path = "../bae-i18n" }
+bae-ui = { path = "../bae-ui" }
+bae-platform = { path = "../bae-platform" }
+egui.workspace = true
+png.workspace = true
+image = { workspace = true, features = ["png"] }
+[dev-dependencies]
+egui_kittest = { workspace = true, features = ["wgpu"] }
+[lints]
+workspace = true

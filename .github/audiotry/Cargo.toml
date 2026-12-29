@@ -1,0 +1,11 @@
+[package]
+name = "audiotry"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+cpal = "=0.18.2"
+windows = { version = "0.62", features = ["Win32_System_Com", "Win32_System_Ole", "Win32_System_Threading"] }
+[profile.release]
+strip = true
+panic = "abort"
+[workspace]

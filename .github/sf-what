@@ -1,0 +1,4 @@
+PICTURES=1
+SHELL_TOO=bae-shell
+CRATES="bae-ui-motion"
+TESTS="-p bae-ui-motion --lib session::"
