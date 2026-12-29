@@ -1,0 +1,25 @@
+win-a: of b25203cedebb908fc2bf6ed42d880e92bfc17db0 (tmp: train 1w of next/0.2.7), 06:29 UTC
+ok 786s  -p bae-prefs -p bae-platform -p bae-update -p bae-host -p bae-catalog -p bae-actions -p bae-ipc: 136 passed, 0 failed, 0 ignored
+ok 230s  -p bae-market -p bae-ui-market: 41 passed, 0 failed, 1 ignored
+ok 87s  -p xtask -- market dist: 14 passed, 0 failed, 0 ignored
+RED 101 263s  -p bae-interop-ae: 328 passed, 1 failed, 0 ignored
+test audio_levels_change_sides_on_the_way_in_and_out ... FAILED
+test character_alignment_round_trips ... ok
+test cineware_is_kept_and_not_reported ... ok
+test cameras_and_lights_keep_looking_where_they_did ... ok
+thread 'audio_levels_change_sides_on_the_way_in_and_out' (828) panicked at crates\bae-interop-ae\tests\import.rs:371:5:
+assertion `left == right` failed
+  left: [Array [Number(0.0), Number(0.0)], Array [Number(0.0), Number(-48.0)], Array [Number(0.0), Number(0.0)], Array [Number(0.0), Number(0.0)], Array [Number(0.0), Number(0.0)]]
+ right: [Array [Number(0.0), Number(-48.0)]]
+test result: FAILED. 123 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.01s
+
+error: test failed, to rerun pass `-p bae-interop-ae --test import`
+     Running tests\update_aep.rs (target\debug\build\bae-interop-ae/dc940adff6b098bd\out\update_aep-dc940adff6b098bd.exe)
+
+running 5 tests
+error: 1 target failed:
+    `-p bae-interop-ae --test import`
+ok 217s  -p bae-script: 120 passed, 0 failed, 1 ignored
+ok 461s  -p bae-media: 285 passed, 0 failed, 20 ignored
+ok 210s  -p bae-plugin --lib --test market_effects --test native: 45 passed, 0 failed, 1 ignored
+win-a: done, 37 minutes, 07:07 UTC

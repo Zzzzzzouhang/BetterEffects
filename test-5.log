@@ -1,0 +1,140 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 32s
+     Running unittests src\lib.rs (target\debug\build\bae-script/2dcae3a43e384863\out\bae_script-2dcae3a43e384863.exe)
+
+running 29 tests
+test callbacks::a_script_has_several_windows ... ok
+test callbacks::a_script_may_use_much_memory ... ok
+test callbacks::a_script_with_an_error_keeps_its_tasks_and_window ... ok
+test callbacks::a_task_runs_where_it_was_scheduled ... ok
+test callbacks::a_window_outlives_what_was_stopped ... ok
+test callbacks::a_script_of_the_user_takes_as_long_as_it_takes ... ok
+test callbacks::tasks_wait_for_a_dialog_and_outlive_a_panel ... ok
+test callbacks::the_user_stops_a_script ... ok
+test callbacks::scripts_that_wait_for_tasks_are_limited ... ok
+test convert::tests::round_trips_in_ae_units ... ok
+test engine::directive_tests::include_lines_run_the_file_and_other_directives_are_blank ... ok
+test jsxbin::tests::a_script_decodes_to_javascript_that_runs ... ok
+test jsxbin::tests::damaged_data_is_an_error_not_a_panic ... ok
+test jsxbin::tests::eval_of_embedded_jsxbin_runs_its_javascript ... ok
+test jsxbin::tests::local_corpus_parses ... ok
+test jsxbin::tests::precedence_is_kept ... ok
+test callbacks::a_panel_and_a_window_work_after_their_script_ended ... ok
+test callbacks::functions_of_an_earlier_run_are_called ... ok
+test lists::tests::comps_in_each_other_have_an_end ... ok
+test lists::tests::members_are_those_of_a_list_made_anew ... ok
+test tests::a_plug_in_hears_of_what_a_script_sets ... ok
+test tests::a_run_across_dialogs_is_one_undo_step ... ok
+test tests::a_script_goes_on_in_another_project ... ok
+test tests::scripts_that_mind_the_project ... ok
+test tests::scriptui_callbacks_survive_errors_and_edits_commit_on_change ... ok
+test tests::undo_group_names_are_found ... ok
+test callbacks::what_a_script_hands_over_is_limited ... ok
+test lists::tests::members_follow_undo_and_what_others_do ... ok
+test lists::tests::parts_by_number_are_those_of_all ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 41.20s
+
+     Running tests\scripts.rs (target\debug\build\bae-script/d5c859b623904c3d\out\scripts-d5c859b623904c3d.exe)
+
+running 92 tests
+test a_choice_the_script_makes_is_told_to_it ... ok
+test a_comps_new_size_leaves_its_layers ... ok
+test a_layer_keeps_the_name_it_was_given ... ok
+test a_list_item_is_its_number_or_its_text ... ok
+test a_script_makes_shapes_of_an_illustrator_file ... ok
+test a_script_gives_a_project_to_ocio ... ok
+test a_layer_has_the_groups_of_after_effects ... ok
+test a_transform_comes_from_three_points ... ok
+test active_comp_selection_alerts_and_commands ... ok
+test a_solo_leaves_out_its_own_kind_only ... ok
+test an_effects_checkbox_is_a_number_and_a_switch_is_not ... ok
+test apply_preset_goes_onto_the_selected_layers_or_a_new_solid ... ok
+test an_in_point_takes_the_out_point_along ... ok
+test auto_kern_types_are_kept ... ok
+test cameras_lights_and_materials_like_ae ... ok
+test collection_loops_ask_the_host_a_few_times_and_refresh_after_edits ... ok
+test commands_cannot_point_footage_at_a_file ... ok
+test comp_render_settings_like_ae ... ok
+test creates_comps_and_layers_like_ae ... ok
+test dropdown_menu_items_are_set_per_effect ... ok
+test duplicate_move_stretch_points_and_effects ... ok
+test each_comp_keeps_its_selection ... ok
+test effect_loops_read_each_snapshot_once ... ok
+test engine_speed ... ignored, benchmark: run in release, compare engines
+test effect_parameters_are_numbered_as_in_ae ... ok
+test effects_text_and_expressions ... ok
+test a_keyframe_on_every_frame_is_written_once ... ok
+test errors_keep_earlier_changes_and_report_the_line ... ok
+test example_scripts_run ... ok
+test flat_layers_have_no_depth_and_layers_their_items_label ... ok
+test footage_is_interpreted_from_scripts ... ok
+test held_layers_and_missing_members_read_as_before ... ok
+test ids_are_given_when_made ... ok
+test kerning_and_box_settings_of_text_documents ... ok
+test keyframe_options_value_types_and_separated_dimensions ... ok
+test keyframes_and_values ... ok
+test layer_and_path_parameters_are_indices ... ok
+test layer_attributes_and_order ... ok
+test layer_comment_survives_another_script_and_a_reorder ... ok
+test layer_controls_take_layer_indices ... ok
+test layer_geometry_as_ae_reports_it ... ok
+test layer_styles_come_from_presets_and_switch_on_and_off ... ok
+test layers_and_comps_know_what_is_active ... ok
+test layers_have_their_values_by_short_names ... ok
+test layers_with_sound_have_audio_levels ... ok
+test light_options_use_ae_names_and_animate ... ok
+test list_members_are_copied_moved_and_removed ... ok
+test logs_and_alerts_share_entry_and_utf8_byte_limits ... ok
+test mask_paths_keep_their_feather_points ... ok
+test masks_have_their_ae_attributes ... ok
+test moved_items_track_mattes_selectors_indices_and_project_settings ... ok
+test new_cameras_and_lights_look_at_the_point_given ... ok
+test numbers_beyond_what_ae_takes ... ok
+test original_compatibility_scripts_run_as_files ... ok
+test out_points_stop_at_the_source ... ok
+test playheads_sample_expressions_and_expose_property_and_blend_enums ... ok
+test properties_know_their_range_and_state ... ok
+test property_group_and_depth_count_up_to_the_layer ... ok
+test pseudo_effects_have_named_parameters ... ok
+test parts_of_a_text_are_read_and_written ... ok
+test renamed_effects_ids_dropdowns_3d_selector_amount_orient_and_line_join ... ok
+test puppet_pins_are_properties ... ok
+test run_api_labels_the_step_with_the_undo_group ... ok
+test runaway_scripts_stop_at_the_time_limit ... ok
+test scripts_add_columns_and_cue_points_and_clean_up ... ok
+test script_windows_have_sizes ... ok
+test scripts_edit_locked_layers_as_ae_does ... ok
+test scripts_find_and_fix_broken_expressions ... ok
+test scripts_reach_the_geometry_options ... ok
+test scripts_publish_essential_properties ... ok
+test scripts_read_motion_trackers ... ok
+test scripts_select_the_layer_they_add ... ok
+test scripts_turn_shape_items_and_animators_off ... ok
+test scripts_read_variable_fonts ... ok
+test scripts_read_and_replace_fonts ... ok
+test selected_groups_are_selected_properties ... ok
+test separated_position_has_followers ... ok
+test settings_take_effect_or_say_so ... ok
+test settings_without_a_result_do_not_stop_a_script ... ok
+test shape_contents_text_animators_and_object_identity ... ok
+test solids_have_solid_sources ... ok
+test stroke_dashes_are_added_by_scripts ... ok
+test temporal_ease_of_keys_without_their_own ... ok
+test text_documents_take_every_setting ... ok
+test sessions_keep_their_globals_between_runs ... ok
+test text_options_set_by_scripts_are_drawn ... ok
+test text_has_path_and_more_options ... ok
+test unused_styles_and_markers_are_as_they_start ... ok
+test values_past_a_propertys_limits_are_refused ... ok
+test what_is_selected_in_a_layer_selects_the_layer ... ok
+test working_spaces_are_set_by_name ... ok
+test thousands_of_keyframes_are_set_in_one_go ... ok
+
+test result: ok. 91 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 22.98s
+
+   Doc-tests bae_script
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

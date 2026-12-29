@@ -1,0 +1,21 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 26s
+     Running unittests src\main.rs (target\debug\build\xtask/d6e8781ff6cf637b\out\xtask-d6e8781ff6cf637b.exe)
+
+running 14 tests
+test dist::tests::civil_dates ... ok
+test dist::tests::a_program_for_trying_updates_is_known ... ok
+test dist::tests::bundle_builds_grow ... ok
+test dist::tests::dos_timestamps ... ok
+test dist::tests::bundle_version_drops_semver_suffixes ... ok
+test dist::tests::plist_has_every_required_key ... ok
+test dist::tests::xml_is_escaped ... ok
+test market::publish::tests::only_the_catalog_that_was_pushed_from_here_is_followed_by_another ... ok
+test dist::tests::the_market_comes_along ... ok
+test market::publish::tests::what_people_read_stands_and_what_was_found_is_looked_at_once ... ok
+test market::publish::tests::whoever_reads_it_sees_what_is_new ... ok
+test dist::tests::macos_bundle_layout ... ok
+test market::publish::tests::only_what_carries_no_code_and_stays_what_it_is_is_taken_by_itself ... ok
+test dist::tests::windows_package_layout ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.19s
+
