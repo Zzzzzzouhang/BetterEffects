@@ -215,6 +215,10 @@ pub(crate) const ZH: &[(&str, &str)] = &[
     ("256 Grays", "256 种灰色"),
     ("Floating Point Gray", "浮点灰度"),
     ("Straight (Unmatted)", "直接（无遮罩）"),
+    (
+        "After Effects reads this kind of file as Straight, and edges can turn dark. For After Effects, choose Straight.",
+        "AE 会把这种文件当成直接来读，边上可能发黑；给 AE 用请选直接。",
+    ),
     ("Premultiplied (Matted)", "预乘（遮罩）"),
     ("Starting #:", "开始 #:"),
     ("Use Comp Frame Number", "使用合成帧编号"),

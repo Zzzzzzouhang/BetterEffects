@@ -472,6 +472,16 @@ pub fn fixed_straight(format: ExportFormat, channels: Channels) -> Option<bool> 
     }
 }
 
+/// After Effects takes the movie for one with straight colour (nothing in it says which), so
+/// that soft edges come out dark there: ProRes 4444 as its own template writes it.
+pub fn read_as_straight(format: ExportFormat, channels: Channels, straight: bool) -> bool {
+    matches!(
+        format,
+        ExportFormat::ProRes4444 | ExportFormat::ProRes4444Xq
+    ) && channels == Channels::RgbAlpha
+        && !straight
+}
+
 /// AE's OpenEXR compressions: (name in its menu, `bae render` name); Piz is
 /// the default.
 pub const EXR_COMPRESSIONS: [(&str, &str); 10] = [
@@ -5817,6 +5827,16 @@ mod tests {
         let mut straight = module(ExportFormat::QuickTimeAnimation, Channels::RgbAlpha);
         straight.straight = true;
         assert_eq!(map(&straight).alpha, ExportAlpha::Straight);
+        // Only ProRes 4444 with premultiplied alpha is told of.
+        for format in FORMATS.iter().copied() {
+            let deep = matches!(
+                format,
+                ExportFormat::ProRes4444 | ExportFormat::ProRes4444Xq
+            );
+            assert_eq!(read_as_straight(format, Channels::RgbAlpha, false), deep);
+            assert!(!read_as_straight(format, Channels::RgbAlpha, true));
+            assert!(!read_as_straight(format, Channels::Rgb, false));
+        }
         let mut exr = module(ExportFormat::Exr, Channels::RgbAlpha);
         exr.straight = true;
         assert_eq!(map(&exr).alpha, ExportAlpha::Premultiplied);

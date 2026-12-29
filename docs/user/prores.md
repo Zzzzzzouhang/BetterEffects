@@ -17,7 +17,7 @@ BAE 在 Windows 和 macOS 上都能导出 ProRes：
 
 - 输出模块里选模板：**高品质** 是 ProRes 422，**具有 Alpha 的高品质** 是 ProRes 4444。
 - 或者把格式设为 QuickTime，在“格式选项”里选编码。
-- 要透明，“通道”选 RGB + Alpha；“颜色”选直接（无遮罩）或预乘（有遮罩），和 AE 一样。ProRes 文件里不记是哪一种，AE 导入时当成“直接”。所以要拿去别的软件用，最好导出“直接”；模板默认是预乘（和 AE 一样），照默认导出的，在 AE 的“解释素材”里要改成预乘，颜色选黑，不然半透明的边会发黑。
+- 要透明，“通道”选 RGB + Alpha；“颜色”选直接（无遮罩）或预乘（有遮罩），和 AE 一样。ProRes 文件里不记是哪一种，AE 导入时当成“直接”。所以要拿去别的软件用，最好导出“直接”；模板默认是预乘（和 AE 一样），照默认导出的，在 AE 的“解释素材”里要改成预乘，颜色选黑，不然半透明的边会发黑。选了 4444 加预乘时，“颜色”下面有一行小字提醒。
 
 命令行：`bae render 工程.bae --comp 合成 --frames all -f prores4444 --alpha straight -o out.mov`。名字有 `prores-proxy`、`prores-lt`、`prores422`、`prores`（422 HQ）、`prores4444`、`prores4444-xq`。
 

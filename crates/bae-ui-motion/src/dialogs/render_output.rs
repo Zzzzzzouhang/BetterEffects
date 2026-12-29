@@ -1262,6 +1262,14 @@ impl OutputModule {
                 self.straight = i == 0;
             }
         });
+        if render_queue::read_as_straight(format, self.channels, self.straight) {
+            ui.horizontal(|ui| {
+                ui.add_space(105.0);
+                let note =
+                    egui::RichText::new(tr(READ_AS_STRAIGHT)).color(bae_ui::theme::color::TEXT_DIM);
+                ui.add(egui::Label::new(note).wrap());
+            });
+        }
         ui.add_space(5.0);
         let sequence = format.is_image();
         dialog::line(ui, 24.0, |ui| {
@@ -2164,6 +2172,9 @@ fn quicktime_audio(ui: &mut Ui, format: &ExportFormat, pcm: &mut bool) {
     });
 }
 
+/// Under Color, where it applies ([`render_queue::read_as_straight`]).
+const READ_AS_STRAIGHT: &str = "After Effects reads this kind of file as Straight, and edges can turn dark. For After Effects, choose Straight.";
+
 /// English strings of these dialogs (i18n completeness test).
 #[cfg(test)]
 pub(crate) const STRINGS: &[&str] = &[
@@ -2258,6 +2269,7 @@ pub(crate) const STRINGS: &[&str] = &[
     "256 Grays",
     "Floating Point Gray",
     "Straight (Unmatted)",
+    READ_AS_STRAIGHT,
     "Premultiplied (Matted)",
     "Starting #:",
     "Use Comp Frame Number",
