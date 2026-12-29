@@ -1,0 +1,13 @@
+$ bae --bake-fxc target\dist\.tmp2Bhz1D
+
+Packaged BAE 0.2.5 for x86_64-pc-windows-msvc:
+  target\dist\BAE-0.2.5-x86_64-windows  (63.39 MiB)
+  target\dist\BAE-0.2.5-x86_64-windows.zip  (28.52 MiB)
+
+### BAE package: x86_64-pc-windows-msvc
+
+| Artifact | Size | Budget | Headroom | Result |
+|---|---:|---:|---:|---|
+| `BAE-0.2.5-x86_64-windows` (unpacked) | 63.39 MiB (66,469,752 B) | 52.00 MiB | -11.39 MiB (-21.9%) | over (not enforced) |
+| `BAE-0.2.5-x86_64-windows.zip` | 28.52 MiB (29,908,074 B) | 20.00 MiB | -8.52 MiB (-42.6%) | over (not enforced) |
+
