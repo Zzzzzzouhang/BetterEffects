@@ -1,0 +1,8 @@
+# #2898 unreadable sound, #2882 later commits, #2886 and #2902 sound devices, #2892 numpad 0, #2900 pointers of the Puppet tools, #2901 files the import window takes, #2903 Space drags the picture
+a m | -p bae-media --lib -- audio:: prores playback
+a m | -p bae-media --test prores_movie
+l a m | -p bae-import
+l a m | -p bae-model --lib -- asset
+a m | -p bae-ui-motion --lib -- unread_sounds footage_status import:: every_ session:: tools:: viewer
+a m | -p bae-ui --lib
+b m | -p bae-shell --lib
