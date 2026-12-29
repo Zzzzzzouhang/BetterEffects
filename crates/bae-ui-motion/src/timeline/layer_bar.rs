@@ -1,5 +1,5 @@
 //! Layer duration bars (AE-UI-066 / -068): drag the body to move the selected
-//! layers, an end to trim; layers with a time-based source show their untrimmed
+//! layers, an end to trim them; layers with a time-based source show their untrimmed
 //! source as a pale bar, and dragging it slip-edits (Alt-dragging the bar moves it,
 //! as in AE 26). Shift
 //! snaps the moving edge to the CTI, the work area, the comp's ends, other layers'
@@ -88,13 +88,17 @@ impl TimelinePanel {
                     })
                     .collect(),
             ),
-            Some(Drag::TrimIn { origin, layer }) => {
-                (*origin, vec![layer.clone()], vec![timing(layer).in_point])
-            }
-            Some(Drag::TrimOut { origin, layer }) => {
-                (*origin, vec![layer.clone()], vec![timing(layer).out_point])
-            }
-            Some(Drag::Slip { origin, layer }) => (*origin, vec![layer.clone()], Vec::new()),
+            Some(Drag::TrimIn {
+                origin,
+                layer,
+                layers,
+            }) => (*origin, layers.clone(), vec![timing(layer).in_point]),
+            Some(Drag::TrimOut {
+                origin,
+                layer,
+                layers,
+            }) => (*origin, layers.clone(), vec![timing(layer).out_point]),
+            Some(Drag::Slip { origin, layers }) => (*origin, layers.clone(), Vec::new()),
             _ => return None,
         };
         let frame = info.frame_duration();
@@ -120,8 +124,10 @@ impl TimelinePanel {
                 plan.snap_x = Some(axis.x(t));
             }
         }
-        if let Some(Drag::Slip { layer, .. }) = &self.drag {
-            plan.delta = slip_limit(stage, layer, plan.delta);
+        if let Some(Drag::Slip { layers, .. }) = &self.drag {
+            // As far as one of them goes.
+            let limits = layers.iter().map(|l| slip_limit(stage, l, plan.delta));
+            plan.delta = limits.max_by_key(|d| d.0.abs()).unwrap_or(Time::ZERO);
         }
         Some(plan)
     }
@@ -145,34 +151,40 @@ impl TimelinePanel {
             Drag::Move { layers, .. } => {
                 cx.invoke_with("layer.shift_time", json!({"layers": layers, "delta": d}));
             }
-            Drag::TrimIn { layer, .. } => {
-                let t = query::layer_timing(stage, layer);
-                let (a, b) = (t.in_point.min(t.out_point), t.in_point.max(t.out_point));
-                let to = (a + d)
-                    .min(b - frame)
-                    .max(Self::trim_bounds(stage, layer).0);
-                cx.invoke_with("layer.trim", json!({"layers": [layer], "in_point": to}));
-            }
-            Drag::TrimOut { layer, .. } => {
-                let t = query::layer_timing(stage, layer);
-                let (a, b) = (t.in_point.min(t.out_point), t.in_point.max(t.out_point));
-                let to = (b + d)
-                    .max(a + frame)
-                    .min(Self::trim_bounds(stage, layer).1);
-                cx.invoke_with("layer.trim", json!({"layers": [layer], "out_point": to}));
-            }
-            Drag::Slip { layer, .. } => {
+            // Each by as much, as far as it goes (AE 26.2.1): one that is down to a frame
+            // or at the end of its source stays there, the others go on.
+            Drag::TrimIn { layers, .. } | Drag::TrimOut { layers, .. } => cx.one_step(|cx| {
+                let edge = match drag {
+                    Drag::TrimIn { .. } => "in_point",
+                    _ => "out_point",
+                };
+                for layer in layers {
+                    let t = query::layer_timing(stage, layer);
+                    let (a, b) = (t.in_point.min(t.out_point), t.in_point.max(t.out_point));
+                    let bounds = Self::trim_bounds(stage, layer);
+                    let (from, to) = match drag {
+                        Drag::TrimIn { .. } => (a, (a + d).min(b - frame).max(bounds.0)),
+                        _ => (b, (b + d).max(a + frame).min(bounds.1)),
+                    };
+                    if from != to {
+                        cx.invoke_with("layer.trim", json!({"layers": [layer], edge: to}));
+                    }
+                }
+            }),
+            Drag::Slip { layers, .. } => {
                 // Selected keyframes move with the source (AE).
                 let keys: Vec<KeyRef> = session
                     .lock()
                     .selected_keys
                     .iter()
-                    .filter(|k| query::owning_layer(stage, &k.path).as_ref() == Some(layer))
+                    .filter(|k| {
+                        query::owning_layer(stage, &k.path).is_some_and(|l| layers.contains(&l))
+                    })
                     .cloned()
                     .collect();
                 cx.invoke_with(
                     "layer.slip",
-                    json!({"layers": [layer], "delta": d, "keys": keys}),
+                    json!({"layers": layers, "delta": d, "keys": keys}),
                 );
             }
             _ => {}
@@ -210,13 +222,14 @@ impl TimelinePanel {
                     b += d;
                     source = source.map(|(s, e)| (s + d, e + d));
                 }
-                Some(Drag::TrimIn { layer: l, .. }) if l == layer => {
+                Some(Drag::TrimIn { layers, .. }) if layers.contains(layer) => {
                     a = (a + d).min(b - frame).max(bounds.0)
                 }
-                Some(Drag::TrimOut { layer: l, .. }) if l == layer => {
+                Some(Drag::TrimOut { layers, .. }) if layers.contains(layer) => {
                     b = (b + d).max(a + frame).min(bounds.1)
                 }
-                Some(Drag::Slip { layer: l, .. }) if l == layer => {
+                Some(Drag::Slip { layers, .. }) if layers.contains(layer) => {
+                    let d = slip_limit(stage, layer, d);
                     source = source.map(|(s, e)| (s + d, e + d));
                 }
                 _ => {}
@@ -274,9 +287,12 @@ impl TimelinePanel {
                         if !selected {
                             select_layer(session, stage, layer, egui::Modifiers::NONE);
                         }
+                        // (Those selected that have a source to slip.)
+                        let mut layers = session.lock().selected_layers.clone();
+                        layers.retain(|l| source_bar(stage, l).is_some());
                         self.drag = Some(Drag::Slip {
                             origin: p.x,
-                            layer: layer.clone(),
+                            layers,
                         });
                     }
                 }
@@ -367,19 +383,20 @@ impl TimelinePanel {
             if !selected {
                 select_layer(session, stage, layer, egui::Modifiers::NONE);
             }
+            let (origin, layer) = (p.x, layer.clone());
+            let layers = session.lock().selected_layers.clone();
             self.drag = Some(match edge {
                 Some(1) => Drag::TrimIn {
-                    origin: p.x,
-                    layer: layer.clone(),
+                    origin,
+                    layer,
+                    layers,
                 },
                 Some(2) => Drag::TrimOut {
-                    origin: p.x,
-                    layer: layer.clone(),
+                    origin,
+                    layer,
+                    layers,
                 },
-                _ => Drag::Move {
-                    origin: p.x,
-                    layers: session.lock().selected_layers.clone(),
-                },
+                _ => Drag::Move { origin, layers },
             });
         }
     }

@@ -76,6 +76,27 @@ fn dragging_the_pale_source_bar_slip_edits() {
     assert_eq!(t.start_time, Time(-SEC));
     h.undo();
     assert_eq!(query::layer_timing(&h.stage, &pre).start_time, Time::ZERO);
+    // With others selected they slip, too, each as far as its source goes (AE 26.2.1); a solid
+    // has none.
+    let precomp = json!({"comp": comp, "kind": "pre_comp", "source": inner});
+    let [near, other] = [(SEC / 2, 9 * SEC), (3 * SEC, 6 * SEC)].map(|(from, to)| {
+        let made = path(&h.run("layer.create", precomp.clone())["path"]);
+        let span = json!({"layers": [made], "in_point": from, "out_point": to});
+        h.run("layer.trim", span);
+        made
+    });
+    let solid = h.layer.clone();
+    h.session().lock().selected_layers = vec![pre.clone(), near.clone(), other.clone(), solid];
+    h.frame(&mut tl, Vec::new(), Modifiers::NONE);
+    h.frame(&mut tl, Vec::new(), Modifiers::NONE);
+    let y = bar_rect(&tl, &pre).center().y;
+    let (from, to) = (pos2(x_of(&tl, 7.0), y), pos2(x_of(&tl, 8.0), y));
+    let r = h.drag(&mut tl, from, to, Modifiers::NONE);
+    h.apply(&r);
+    let starts = |h: &H| [&pre, &near, &other].map(|l| query::layer_timing(&h.stage, l).start_time);
+    assert_eq!(starts(&h), [Time(SEC), Time(SEC / 2), Time(SEC)]);
+    h.undo();
+    assert_eq!(starts(&h), [Time::ZERO; 3]);
 }
 
 #[test]
@@ -636,5 +657,127 @@ fn the_end_of_the_work_area_is_not_under_the_marker_bin() {
         h.apply(&r);
         let wa = query::comp_info(&h.stage, &comp).unwrap().work_area;
         assert_eq!((wa.start, wa.end), (start, duration - Time(SEC)), "{off}");
+    }
+}
+
+/// An end of one of several selected layers dragged (AE 26.2.1, the same numbers): all of them
+/// are trimmed by as much, each as far as it goes, and one Undo takes it back. The end of a
+/// layer that is not selected is that layer's alone.
+#[test]
+fn an_end_of_one_selected_layer_trims_them_all() {
+    let mut h = H::new();
+    let comp = h.comp.clone();
+    let inner = h.run("comp.create", json!({"fps": 30, "duration": 5 * SEC}));
+    h.session().lock().open_comp(&comp);
+    let frame = SEC / 30;
+    let mut layer = |params: Json, span: Option<(i64, i64)>| {
+        let made = path(&h.run("layer.create", params)["path"]);
+        if let Some((from, to)) = span {
+            let span = json!({"layers": [made], "in_point": from * frame, "out_point": to * frame});
+            h.run("layer.trim", span);
+        }
+        made
+    };
+    let e = layer(
+        json!({"comp": comp, "kind": "pre_comp", "source": inner["path"]}),
+        None,
+    );
+    let solid = json!({"comp": comp, "kind": "solid"});
+    let [d, c, b, a] =
+        [(0, 300), (90, 210), (60, 180), (30, 120)].map(|s| layer(solid.clone(), Some(s)));
+    let all = [&a, &b, &c, &d, &e];
+    let spans = |h: &H| {
+        all.map(|l| {
+            let t = query::layer_timing(&h.stage, l);
+            (t.in_point.0 / frame, t.out_point.0 / frame)
+        })
+    };
+    let first = [(30, 120), (60, 180), (90, 210), (0, 300), (0, 150)];
+    assert_eq!(spans(&h), first);
+    // (What is selected, whose end, at which of its ends, by how many frames, what is then.)
+    let cases: [(&[&PrimPath], &PrimPath, bool, f32, _); 8] = [
+        (
+            &[&a, &b, &c],
+            &b,
+            true,
+            30.0,
+            [(30, 150), (60, 210), (90, 240), (0, 300), (0, 150)],
+        ),
+        (
+            &[&a, &b, &c],
+            &b,
+            true,
+            -30.0,
+            [(30, 90), (60, 150), (90, 180), (0, 300), (0, 150)],
+        ),
+        (
+            &[&a, &b, &c],
+            &b,
+            false,
+            -15.0,
+            [(15, 120), (45, 180), (75, 210), (0, 300), (0, 150)],
+        ),
+        (
+            &[&a, &b, &c],
+            &b,
+            false,
+            30.0,
+            [(60, 120), (90, 180), (120, 210), (0, 300), (0, 150)],
+        ),
+        // No further than a frame is left of each.
+        (
+            &[&a, &b, &c],
+            &b,
+            true,
+            -105.0,
+            [(30, 31), (60, 75), (90, 105), (0, 300), (0, 150)],
+        ),
+        (
+            &[&a, &b, &c],
+            &b,
+            false,
+            105.0,
+            [(119, 120), (165, 180), (195, 210), (0, 300), (0, 150)],
+        ),
+        // Nor than its source: a comp of five seconds.
+        (
+            &[&a, &b, &e],
+            &b,
+            true,
+            30.0,
+            [(30, 150), (60, 210), (90, 210), (0, 300), (0, 150)],
+        ),
+        // Not one of those selected.
+        (
+            &[&a, &b],
+            &d,
+            true,
+            -30.0,
+            [(30, 120), (60, 180), (90, 210), (0, 270), (0, 150)],
+        ),
+    ];
+    for (selected, caught, out, by, then) in cases {
+        let mut tl = h.bars();
+        h.session().lock().selected_layers = selected.iter().map(|l| (*l).clone()).collect();
+        h.frame(&mut tl, Vec::new(), Modifiers::NONE);
+        let bar = bar_rect(&tl, caught);
+        let x = if out {
+            bar.right() - 1.0
+        } else {
+            bar.left() + 1.0
+        };
+        let from = pos2(x, bar.center().y);
+        let second = x_of(&tl, 1.0) - x_of(&tl, 0.0);
+        let to = from + vec2(by / 30.0 * second, 0.0);
+        let asked = h.drag(&mut tl, from, to, Modifiers::NONE);
+        h.apply(&asked);
+        assert_eq!(
+            spans(&h),
+            then,
+            "{} by {by}",
+            if out { "out" } else { "in" }
+        );
+        h.stage.undo(&h.author).unwrap();
+        assert_eq!(spans(&h), first, "one step");
     }
 }
