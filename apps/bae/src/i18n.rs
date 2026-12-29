@@ -799,10 +799,6 @@ const ZH: &[(&str, &str)] = &[
         "“{detail}” takes too long on this graphics card and could hang the computer. Its plug-in was switched off: Window > Plug-in Market > Installed.",
         "“{detail}”在这块显卡上太慢，可能卡住电脑，它的插件已停用。在“窗口 > 插件市场 > 已安装”里能看到。",
     ),
-    (
-        "GPU-first motion graphics and compositing.",
-        "以 GPU 为基础的动态图形与合成应用。",
-    ),
     ("Save Anyway", "仍然保存"),
 ];
 
