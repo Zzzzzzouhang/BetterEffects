@@ -1,0 +1,7 @@
+win-b: of a0512ce1195bd873e1533254b88153fd9bb3e43c (tmp: train 2 of next/0.2.7), 06:46 UTC
+ok 427s clippy
+ok 53s  -p bae-platform: 55 passed, 0 failed, 0 ignored
+ok 514s  -p bae-ui-motion --lib -- timeline close_ render_queue render_output ae_templates every_: 290 passed, 0 failed, 1 ignored
+ok 435s  -p bae-shell --lib -- acceptance::menus acceptance::render_queue plugin updates about: 44 passed, 0 failed, 0 ignored
+ok 96s  -p bae-interop-ae --test import: 124 passed, 0 failed, 0 ignored
+win-b: done, 27 minutes, 07:14 UTC
