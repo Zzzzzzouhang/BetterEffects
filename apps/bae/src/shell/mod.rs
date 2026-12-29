@@ -4926,7 +4926,7 @@ fn feed_event(
     // Numpad keys are their own keys in AE's shortcuts (#261).
     if let WindowEvent::KeyboardInput { event: key, .. } = event
         && let winit::keyboard::PhysicalKey::Code(code) = key.physical_key
-        && let Some(pad) = numpad::key(code, &key.logical_key)
+        && let Some(pad) = numpad::key(code, &key.logical_key, numpad::insert_is_the_pads(held))
     {
         // egui-winit sends no event for numpad `*`: the modifiers held now.
         numpad::rewrite(
