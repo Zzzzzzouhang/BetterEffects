@@ -1,0 +1,57 @@
+window -8 -8 1928 1040 in front: True
+prepared after 11 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [2.94, 3.56, 2.7] s
+== lone_0007.png dropped into the composition
+the comp: [862.0, 356.0, 1.0]
+   project: lone_0007.png: a still
+   layers: lone_0007.png 0.00 to 4.00 / Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
+   its end dragged by -100: ['lone_0007.png 0.00 to 3.60 *']
+   its end dragged by 300: ['lone_0007.png 0.00 to 4.08 *']
+   (44 s)
+scene: {"changed":["/comps/MOUSE","/Folder","/assets/lone_0007_png","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/M
+== walk_0001.png of three dropped into the composition
+the comp: [862.0, 356.0, 1.0]
+   project: walk_0001.png: a still
+   layers: walk_0001.png 0.00 to 4.00 / Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
+   its end dragged by -100: ['walk_0001.png 0.00 to 3.60 *']
+   its end dragged by 300: ['walk_0001.png 0.00 to 4.08 *']
+   (42 s)
+scene: {"changed":["/Folder","/comps/MOUSE","/assets/walk_0001_png","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/M
+== walk_0002.png of three dropped into the Project panel
+   project: walk_0002.png: a still
+   layers: Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
+   (17 s)
+scene: {"changed":["/Folder","/comps/MOUSE","/assets/walk_0002_png","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/M
+== the folder of three dropped into the Project panel
+   project: walk_[0001-0003].png: a film of 0.100 s, 3 frames
+   layers: Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
+   (17 s)
+scene: {"changed":["/Folder","/comps/MOUSE","/assets/several/walk__0001-0003__png","/assets/several","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/lay
+== import panel: a lone picture
+   chosen: ['lone_0007'] | check boxes: [('Preview pane', False, True), ('PNG Sequence', False, True), ('Force alphabetical order', False, False), ('Create Composition', False, True)]
+   (16 s)
+== import panel: two of three
+   chosen: ['walk_0001', 'walk_0002'] | check boxes: [('Preview pane', False, True), ('PNG Sequence', False, True), ('Force alphabetical order', False, False), ('Create Composition', False, True)]
+   (22 s)
+== import panel: one of three, Import
+   chosen: ['walk_0001'] | check boxes: [('Preview pane', False, True), ('PNG Sequence', True, True), ('Force alphabetical order', False, True), ('Create Composition', False, True)]
+   project: walk_[0001-0003].png: a film of 0.100 s, 3 frames
+   (17 s)
+window -8 -8 1928 1040 in front: True
+prepared after 9 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [3.02, 3.1, 2.88] s
+== stills last 2 s in the preferences: lone_0007.png dropped into the composition
+the comp: [862.0, 356.0, 1.0]
+   project: lone_0007.png: a film of 2.000 s, 60 frames
+   layers: lone_0007.png 0.00 to 2.00 / Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
+   (19 s)
+scene: {"changed":["/comps/MOUSE","/Folder","/assets/lone_0007_png","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/M
+== the same with walk_0001.png of three
+the comp: [862.0, 356.0, 1.0]
+   project: walk_0001.png: a film of 2.000 s, 60 frames
+   layers: walk_0001.png 0.00 to 2.00 / Blue 0.40 to 3.00 / Words 0.00 to 4.00 / Red 0.00 to 4.00 / Green 0.00 to 4.00
+   (19 s)
