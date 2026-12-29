@@ -1,0 +1,25 @@
+win-b: of d03b382ff05dd39dcc6176b0f8730cf347b6c1e3 (tmp: train 3 of next/0.2.7), 07:27 UTC
+ok 524s clippy
+RED 101 869s  -p bae-shell --lib: 585 passed, 2 failed, 15 ignored
+test acceptance::menus::shortcuts_run_once_whichever_panel_has_focus ... FAILED
+test acceptance::menus::shortcuts_shown_in_menus_match_ae ... ok
+test acceptance::menus::text_fields_keep_delete_undo_and_select_all ... ok
+test acceptance::menus::undo_redo_and_shell_items_show_their_keymap_chords ... ok
+test shell::menu::tests::menu_bar_is_ae_with_bae_extras ... FAILED
+test shell::menu::tests::switch_to_items_switch_to_their_line ... ok
+test shell::menu::tests::the_title_bar_follows_light_and_dark_workbenches ... ok
+test shell::menu::tests::title_and_menu_follow_light_and_dark_workbenches ... ok
+thread 'acceptance::menus::shortcuts_run_once_whichever_panel_has_focus' (7824) panicked at crates\bae-shell\..\..\apps\bae\src\acceptance\mod.rs:1192:5:
+Cmd+Y opened no Solid Settings
+stack backtrace:
+   0: std::panicking::panic_handler
+thread 'shell::menu::tests::menu_bar_is_ae_with_bae_extras' (7180) panicked at crates\bae-shell\..\..\apps\bae\src\shell\menu.rs:1637:9:
+assertion `left == right` failed
+  left: ["History", "Agent Activity", "Proposals", "Collaborators", "Version History", "Activity Log", "Plug-in Market..."]
+ right: ["---", "History", "Agent Activity", "Proposals", "Collaborators", "Version History", "Activity Log"]
+test result: FAILED. 585 passed; 2 failed; 15 ignored; 0 measured; 0 filtered out; finished in 310.20s
+
+error: test failed, to rerun pass `-p bae-shell --lib`
+error: 1 target failed:
+    `-p bae-shell --lib`
+win-b: done, 26 minutes, 07:53 UTC
