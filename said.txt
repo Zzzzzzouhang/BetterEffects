@@ -1,0 +1,32 @@
+window -8 -8 1928 1040 in front: True
+prepared after 15 s
+window -8 -8 1928 1040 in front: True
+scene: {"changed":["/assets","/assets/picture_png","/Folder","/comps","/comps/MOUSE","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/assets/solids","/assets/solids/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/assets/solids/Red","/comps/MO
+the window follows after [0.1, 0.11, 0.13] s
+== stopped, Space held and the picture dragged
+   it stood before, plays after the drag; time 0.0 to 2.04
+   Space once: it stops
+   (26 s)
+== playing, Space held and the picture dragged
+   it played before, stands after the drag; time 3.48 to 0.16
+   (23 s)
+== Ctrl+' (the grid) held three times: each time once
+   the grid's key held 1: the picture changed
+   the grid's key held 2: the picture changed
+   the grid's key held 3: the picture changed
+   (13 s)
+== Page Down held
+   Page Down, held for 10: 10 frames
+   (3 s)
+scene: {"changed":["/comps/MOUSE","/Folder","/assets/solids/Blue","/assets/solids/Red","/assets/solids/Green","/assets/solids","/assets/picture_png","/comps/MOUSE/layers","/comps/MOUSE/layers/Green","/comps/MOUSE/layers/Green/masks","/comps/MOUSE/layers/Green/masks/Mask_1","/comps/MOUSE/layers/Red","/comps
+== the Puppet tools over a layer
+the comp: [707.75, 269.8, 1.0]
+   Position: the pointer is one of BAE's own
+   Starch: the pointer is one of BAE's own
+   Bend: the pointer is one of BAE's own
+   Advanced: the pointer is one of BAE's own
+   Overlap: the pointer is one of BAE's own
+   (16 s)
+== the import window's acceptable files
+   listed: 12 ['a.aep', 'a.ai', 'a.csv', 'a.fbx', 'a.glb', 'a.gltf', 'a', 'a.mgjson', 'a.obj', 'a', 'a', 'a.tsv']
+   (10 s)
