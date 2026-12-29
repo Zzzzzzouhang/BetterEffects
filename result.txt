@@ -1,0 +1,56 @@
+mac: of 769beafb306cc6cea29068ec62a3d6bda34d589a (Merge market/shipped into next/0.2.7), 06:11 UTC
+ok 350s clippy
+ok 372s  -p bae-prefs -p bae-platform -p bae-update -p bae-host -p bae-catalog -p bae-actions -p bae-ipc: 140 passed, 0 failed, 0 ignored
+ok 166s  -p bae-market -p bae-ui-market: 41 passed, 0 failed, 1 ignored
+ok 51s  -p xtask -- market dist: 16 passed, 0 failed, 0 ignored
+RED 101 190s  -p bae-interop-ae: 328 passed, 1 failed, 0 ignored
+test audio_levels_change_sides_on_the_way_in_and_out ... FAILED
+test cameras_and_lights_keep_looking_where_they_did ... ok
+test character_alignment_round_trips ... ok
+test cineware_is_kept_and_not_reported ... ok
+thread 'audio_levels_change_sides_on_the_way_in_and_out' (103494) panicked at crates/bae-interop-ae/tests/import.rs:371:5:
+assertion `left == right` failed
+  left: [Array [Number(0.0), Number(0.0)], Array [Number(0.0), Number(-48.0)], Array [Number(0.0), Number(0.0)], Array [Number(0.0), Number(0.0)], Array [Number(0.0), Number(0.0)]]
+ right: [Array [Number(0.0), Number(-48.0)]]
+test result: FAILED. 123 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.49s
+
+[1m[91merror[0m: test failed, to rerun pass `-p bae-interop-ae --test import`
+[1m[92m     Running[0m tests/update_aep.rs (target/debug/build/bae-interop-ae/18008269db920f8d/out/update_aep-18008269db920f8d)
+ok 192s  -p bae-script: 120 passed, 0 failed, 1 ignored
+ok 319s  -p bae-media: 310 passed, 0 failed, 25 ignored
+ok 139s  -p bae-plugin --lib --test market_effects --test native: 45 passed, 0 failed, 1 ignored
+ok 76s  -p bae-aex-host --lib -- ipc scan: 29 passed, 0 failed, 1 ignored
+ok 21s  -p bae-aex --lib: 84 passed, 0 failed, 4 ignored
+ok 121s  -p bae-render --test fbx: 8 passed, 0 failed, 0 ignored
+ok 187s  -p bae-ui --lib: 206 passed, 0 failed, 0 ignored
+ok 238s  -p bae-ui-motion --lib -- ae_templates shortcuts render_queue every_ demo menus ae_import: 123 passed, 0 failed, 0 ignored
+RED 101 771s  -p bae-shell --lib -- ae_import import_from_ae about recent i18n menus startup home every_ settings: 136 passed, 2 failed, 1 ignored
+test acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once ... FAILED
+test acceptance::dialogs::camera_and_light_settings_in_chinese ... ok
+test acceptance::dialogs::composition_settings_edits_the_open_comp_in_one_undo_step ... ok
+test acceptance::dialogs::composition_settings_in_chinese ... ok
+test acceptance::menus::every_menu_item_is_compared_with_ae ... FAILED
+test acceptance::menus::home_blocks_panel_keys_and_reports_modal ... ok
+test acceptance::menus::english_ui_has_no_chinese ... ok
+test acceptance::menus::menu_enabled_state_follows_the_selection ... ok
+thread 'acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once' (240260) panicked at crates/bae-shell/../../apps/bae/src/acceptance/audio_stop.rs:120:9:
+still sounding after Spacebar
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+thread 'acceptance::menus::every_menu_item_is_compared_with_ae' (242091) panicked at crates/bae-shell/../../apps/bae/src/acceptance/menus.rs:160:5:
+menu items not covered by this test: ["shell.window.plugin_market"]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+test result: FAILED. 136 passed; 2 failed; 1 ignored; 0 measured; 603 filtered out; finished in 417.54s
+
+[1m[91merror[0m: test failed, to rerun pass `-p bae-shell --lib`
+[1m[91merror[0m: 1 target failed:
+ok 2172s release build, bae is 43457456 bytes
+ok package
+| `BAE-0.2.5-aarch64-macos.dmg` | 25.42 MiB (26,655,228 B) | 20.00 MiB | -5.42 MiB (-27.1%) | over (not enforced) |
+| `BAE.app` (unpacked) | 45.13 MiB (47,320,470 B) | 44.00 MiB | -1.13 MiB (-2.6%) | over (not enforced) |
+| `bae` (app) | 41.44 MiB (43,457,456 B) | 42.00 MiB | +0.56 MiB (1.3%) | PASS |
+| Artifact | Size | Budget | Headroom | Result |
+ok what the package needs
+ok smoke: smoke test passed: 30 frames 1280×720 offscreen in 232.7 ms (7.76 ms/frame) on Apple Paravirtual device (Metal, integrated)
+mac: done, 90 minutes, 07:41 UTC

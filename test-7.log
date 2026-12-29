@@ -1,0 +1,98 @@
+[1m[33mwarning[0m[1m: constant `STRAIGHT` is never used[0m
+  [1m[94m--> [0mcrates/bae-render/src/color_pass.rs:83:7
+   [1m[94m|[0m
+[1m[94m83[0m [1m[94m|[0m const STRAIGHT: u32 = 1 << 30;
+   [1m[94m|[0m       [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: constant `INWARDS` is never used[0m
+  [1m[94m--> [0mcrates/bae-render/src/color_pass.rs:84:7
+   [1m[94m|[0m
+[1m[94m84[0m [1m[94m|[0m const INWARDS: u32 = 1 << 31;
+   [1m[94m|[0m       [1m[33m^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: method `for_one_frame` is never used[0m
+   [1m[94m--> [0mcrates/bae-render/src/source.rs:213:19
+    [1m[94m|[0m
+[1m[94m158[0m [1m[94m|[0m impl GpuImage {
+    [1m[94m|[0m [1m[94m-------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m213[0m [1m[94m|[0m     pub(crate) fn for_one_frame(mut self) -> Self {
+    [1m[94m|[0m                   [1m[33m^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: field `revision` is never read[0m
+  [1m[94m--> [0mcrates/bae-render/src/source_sound.rs:59:16
+   [1m[94m|[0m
+[1m[94m57[0m [1m[94m|[0m pub struct CompSound {
+   [1m[94m|[0m            [1m[94m---------[0m [1m[94mfield in this struct[0m
+[1m[94m58[0m [1m[94m|[0m     /// The state of the document it was read in, by whoever read it.
+[1m[94m59[0m [1m[94m|[0m     pub(crate) revision: u64,
+   [1m[94m|[0m                [1m[33m^^^^^^^^[0m
+
+[1m[33mwarning[0m: `bae-render` (lib) generated 4 warnings
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 2m 12s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/bae-plugin/e57c987b148db396/out/bae_plugin-e57c987b148db396)
+
+running 33 tests
+test declarative::failed_preview_build_redraws_then_reports_the_error_on_every_frame ... ok
+test declarative::a_shader_the_driver_does_not_take_fails_its_effect ... ok
+test declarative::tried::one_that_may_never_end_is_not_even_tried ... ok
+test declarative::tried::ours_are_fast_enough_to_be_drawn_whole ... ignored, measures
+test declarative::failed_build_can_retry_the_same_format ... ok
+test declarative::tried::one_that_is_too_slow_is_not_drawn_and_its_plug_in_is_switched_off ... ok
+test declarative::tried::what_it_takes_is_written_down_and_not_asked_again ... ok
+test declarative::tried::without_a_graphics_card_nothing_is_too_slow ... ok
+test diag::tests::display_is_compiler_style ... ok
+test expr::tests::arithmetic_and_precedence ... ok
+test expr::tests::errors ... ok
+test expr::tests::logic ... ok
+test expr::tests::params_frame_and_functions ... ok
+test id::tests::contribution_ids_and_keys ... ok
+test id::tests::package_paths ... ok
+test id::tests::platform_key_is_known ... ok
+test id::tests::plugin_ids ... ok
+test locale::tests::a_plug_in_names_its_own_things_and_nothing_of_bae ... ok
+test loops::tests::a_limit_is_known_across_functions ... ok
+test loops::tests::too_much_is_too_much ... ok
+test loops::tests::what_counts_to_a_limit_ends ... ok
+test loops::tests::what_may_not_end_is_found ... ok
+test native::library::tests::parallel_for_requires_a_callback ... ok
+test native::pixels::tests::copy_and_swizzle_respect_roi_stride ... ok
+test native::pixels::tests::rows_are_aligned ... ok
+test native::pixels::tests::working_roundtrip ... ok
+test native::query_tests::a_full_checkout_can_serve_the_same_frame_but_not_a_crop_or_new_time ... ok
+test trial::tests::what_came_of_it_is_kept_for_these_shaders_on_this_card ... ok
+test wgsl::tests::compute_passes_check_reads ... ok
+test wgsl::tests::diagnostics_point_into_author_files ... ok
+test wgsl::tests::pixel_effect_compiles_with_kernel_and_layouts ... ok
+test declarative::tried::what_takes_long_is_drawn_in_parts_and_looks_the_same ... ok
+test declarative::tried::what_seems_slow_is_timed_again ... ok
+
+test result: ok. 32 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+[1m[92m     Running[0m tests/market_effects.rs (target/debug/build/bae-plugin/19e3b9b329f7cb3b/out/market_effects-19e3b9b329f7cb3b)
+
+running 1 test
+test our_own_effects_are_compiled_here ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s
+
+[1m[92m     Running[0m tests/native.rs (target/debug/build/bae-plugin/c5f027105d3f926f/out/native-c5f027105d3f926f)
+
+running 12 tests
+test a_missing_library_fails_the_load_with_a_clear_message ... ok
+test a_0_1_pre_release_plugin_runs_on_the_1_0_host ... ok
+test a_crashing_effect_passes_its_input_through_on_the_gpu ... ok
+test an_8_bit_input_renders_into_a_working_image ... ok
+test c_example_loads_and_renders_in_process ... ok
+test crashes_and_hard_errors_never_reach_the_host ... ok
+test native_and_script_entries_share_the_running_app_and_replace_together ... ok
+test the_cpu_node_matches_the_reference_on_the_gpu ... ok
+test the_listing_copy_must_match_define_params ... ok
+test user_plugins_run_out_of_process_unless_trusted ... ok
+test the_rust_sdk_turns_panics_into_errors ... ok
+test rust_example_renders_out_of_process ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+

@@ -1,0 +1,136 @@
+[1m[33mwarning[0m[1m: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(linker_messages)]` on by default
+
+[1m[33mwarning[0m: `bae-ui-motion` (lib test) generated 1 warning
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 3m 50s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/bae-ui-motion/bfd12779319fd341/out/bae_ui_motion-bfd12779319fd341)
+
+running 123 tests
+test ae_shells::tests::every_window_menu_panel_has_a_panel ... ok
+test ae_panels::text_menu::tests::menus_follow_ae_and_toggle_the_selection ... ok
+test catalog::tests::every_ae_shortcut_command_is_mapped ... ok
+test catalog::tests::menu_shortcuts_run_the_menu_action ... ok
+test catalog::shortcuts::tests::shortcuts_changed_in_ae_are_changed_in_bae ... ok
+test catalog::tests::menus_mark_what_changes_the_project ... ok
+test dialogs::ae_import::open_project_resolves_an_installed_effect_before_the_scan_finishes ... ok
+test context_menu::tests::every_title_has_chinese ... ok
+test context_menu::tests::menus_match_ae ... ok
+test dialogs::project_settings::tests::menus_of_aces_12_are_after_effects ... ok
+test effects::tests::copied_effects_paste_at_the_bottom_of_every_selected_layer ... ok
+test playback::idle::tests::ordering_visits_every_frame_once_within_the_half_open_range ... ok
+test render_queue::ae_templates::tests::output_modules_become_bae_s ... ok
+test render_queue::ae_templates::tests::render_settings_become_bae_s ... ok
+test render_queue::ae_templates::tests::templates_are_added_and_taken_away ... ok
+test render_queue::chrome::tests::a_narrow_footer_keeps_the_message_and_the_time ... ok
+test effects::tests::every_layer_parameter_has_its_source_menu ... ok
+test render_queue::chrome::tests::the_footer_says_how_much_of_the_memory_is_used ... ok
+test render_queue::claims::tests::a_frame_belongs_to_who_creates_its_file ... ok
+test render_queue::claims::tests::the_share_follows_how_long_frames_take ... ok
+test render_queue::item_menu::tests::render_item_and_log_labels_and_availability ... ok
+test render_queue::chrome::tests::nothing_in_the_footer_lies_over_another ... ok
+test effects::tests::panel_menus_match_chinese_and_selection ... ok
+test render_queue::motion_blur_test::nested_layers_blur_whatever_the_pre_comp_layer_has ... ok
+test render_queue::motion_blur_test::motion_blur_preview_and_export ... ok
+test render_queue::motion_blur_test::the_render_settings_say_whether_layers_blur ... ok
+test render_queue::scripting::tests::a_queue_item_has_its_ae_members ... ok
+test render_queue::scripting::tests::output_modules_have_their_ae_members ... ok
+test render_queue::scripting::tests::render_settings_by_name ... ok
+test render_queue::scripting::tests::skipped_frames ... ok
+test render_queue::tests::a_layer_with_too_many_shapes_is_named ... ok
+test render_queue::tests::a_queued_item_follows_its_comp ... ok
+test render_queue::tests::a_finished_render_plays_the_alert_sound ... ok
+test render_queue::tests::a_render_does_not_write_the_same_file_twice ... ok
+test render_queue::tests::a_render_at_another_frame_rate ... ok
+test render_queue::tests::add_output_module_on_the_selected_items ... ok
+test render_queue::tests::an_encoder_without_cbr_is_told_under_the_item ... ok
+test render_queue::tests::another_frame_rate_takes_the_frames_ae_takes ... ok
+test render_queue::tests::another_place_than_the_one_given_is_told ... ok
+test render_queue::scripting::tests::settings_are_saved_as_templates ... ok
+test render_queue::tests::clearing_for_another_project_stops_and_empties ... ok
+test render_queue::tests::default_output_dir_is_the_videos_folder ... ok
+test render_queue::tests::drawing_the_queue_does_not_wait_for_a_disk ... ok
+test render_queue::tests::duplicate_and_add_output_keep_module_settings_and_allocate_independent_paths ... ok
+test render_queue::tests::existing_files_are_skipped_and_shared ... ok
+test render_queue::tests::files_that_are_there_are_asked_about ... ok
+test render_queue::tests::final_size_is_resized_then_cropped ... ok
+test render_queue::tests::jpeg_sequences_are_written ... ok
+test render_queue::tests::movie_formats_channels_and_names ... ok
+test render_queue::tests::new_items_use_the_h264_15_mbps_template ... ok
+test render_queue::tests::a_render_on_a_gpu_that_no_longer_draws_fails ... ok
+test render_queue::tests::one_frame_of_a_pattern_gets_its_number ... ok
+test render_queue::tests::output_audio_on_writes_silence ... ok
+test render_queue::tests::output_module_maps_to_export_settings ... ok
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+test render_queue::tests::output_module_audio_is_written ... ok
+test render_queue::tests::output_module_options_are_written ... ok
+test render_queue::tests::output_names_expand_in_the_selected_module_and_keep_the_folder_stable ... ok
+test render_queue::tests::output_path_rules ... ok
+test render_queue::tests::output_templates_keep_the_bitrate_encoding ... ok
+test render_queue::tests::png_defaults_to_rgb_and_rgb_alpha_keeps_transparency ... ok
+test render_queue::tests::pre_render_queues_lossless_with_import_and_replace_usage ... ok
+test render_queue::tests::progress_counts_the_limited_range_from_the_start ... ok
+test render_queue::tests::queue_bookkeeping ... ok
+test render_queue::tests::rendering_hands_out_preview_pictures ... ok
+test render_queue::tests::output_module_resize_and_crop_are_written ... ok
+test render_queue::tests::reserves_cpu_capacity_for_other_applications ... ok
+test render_queue::tests::save_frame_as_and_output_module_templates ... ok
+test render_queue::tests::start_needs_a_gpu ... ok
+test render_queue::tests::start_renders_on_the_apps_gpu_context ... ok
+test render_queue::tests::status_header_can_hide_and_restore_while_comp_name_stays_visible ... ok
+test render_queue::tests::stop_keeps_the_rendered_frames ... ok
+test render_queue::tests::the_end_of_a_render_says_where_the_files_are ... ok
+test render_queue::tests::the_prores_hardware_preference_reaches_the_job ... ok
+test render_queue::tests::the_render_log_keeps_the_reported_error ... ok
+test render_queue::tests::unchecked_items_are_not_rendered ... ok
+test render_queue::tests::renders_available_movies ... ok
+test render_queue::tests::user_templates_round_trip_and_apply_to_another_composition ... ok
+test render_queue::tests::version_1_templates_load ... ok
+test render_queue::tests::wav_queue_writes_only_requested_samples_and_preserves_output_on_cancel ... ok
+test render_queue::tests::unreadable_footage_stops_a_render_and_a_gap_does_not ... ok
+test render_queue::tests::write_failures_are_explained_in_the_ui_language ... ok
+test session::tests::skip_zero_accepts_every_120_hz_presentation ... ok
+test render_queue::tests::worker_renders_cancels_and_reports_errors ... ok
+test tests::add_to_render_queue_action ... ok
+test tests::ae_default_shortcuts_of_working_commands_are_bound ... ok
+test tests::demo_project_builds_and_renders ... ok
+test tests::every_english_ui_string_has_chinese ... ok
+test tests::every_menu_title_has_chinese ... ok
+test tests::layer_panel::layer_panel_shortcuts_toggle_the_object_matte_views ... ok
+test tests::ae_shortcuts_follow_other_modules_handlers ... ok
+test tests::module_registers_panels_shortcuts_and_commands ... ok
+test tests::numpad_enter_shortcuts_are_bound ... ok
+test tests::paint_shortcuts_follow_the_paint_tools ... ok
+test tests::r_reveals_every_rotation_of_3d_layers_and_cameras ... ok
+test tests::menus_and_global_handler ... ok
+test tests::shortcuts_turn_selection_into_commands ... ok
+test tests::transform_value_dialogs_set_every_selected_layer ... ok
+test timeline::header::render_time_tests::the_frame_render_time_reads_on_the_footer_in_every_appearance ... ok
+test tests::render_queue_post_render_import_and_replace_usage ... ok
+test timeline::tests::keyframes::keyframe_velocity_dialog_sets_every_selected_key ... ok
+test timeline::tests::keyframes::layer_selection_and_nudge_shortcuts ... ok
+test timeline::tests::keyframes::mask_reveals_mask_keys_and_keyframe_selection_shortcuts ... ok
+test timeline::tests::layer_bars::in_out_and_work_area_shortcuts ... ok
+test timeline::tests::layers::mask_and_shape_rows_have_ae_right_click_menus ... ok
+test render_queue::tests::bitrate_encoding_is_what_gets_written ... ok
+test timeline::tests::layers::zoom_twirl_and_paste_at_time_shortcuts ... ok
+test timeline::tests::multi_edit::editing_a_value_changes_every_selected_keyframe_of_the_property ... ok
+test timeline::tests::system_menus::column_header_menu_system_lines_are_the_drawn_ones ... ok
+test timeline::tests::layers::value_and_parent_column_right_click_menus ... ok
+test timeline::tests::system_menus::parent_list_system_lines_are_the_drawn_ones ... ok
+test tools::cursor::tests::the_system_shows_every_tools_pointer ... ok
+test tools::tests::camera_shortcuts ... ok
+test tools::tests::every_tool_is_in_one_group_and_named_in_chinese ... ok
+test tools::tests::repeated_group_shortcuts_cycle ... ok
+test tools::tests::shortcuts_parse_and_do_not_clash ... ok
+test tools::tests::single_tool_shortcuts ... ok
+test viewer::start::tests::every_tip_has_english_and_chinese ... ok
+test viewer::tests::resolution::resolution_recurse_sets_nested_comps_and_ae_shortcuts_are_bound ... ok
+test timeline::tests::system_menus::keyframe_menu_system_lines_are_the_drawn_ones ... ok
+test viewer::tests::shape_tools::every_shape_tool_on_a_selected_shape_layer_adds_a_group ... ok
+test viewer::tests::type_tool::text_shortcuts_format_the_selection_while_editing ... ok
+test viewer::tests::type_tool::every_character_of_wide_text_is_editable ... ok
+test timeline::tests::keyframes::a_keyframe_every_frame_stays_fast_and_selectable ... ok
+
+test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 932 filtered out; finished in 7.69s
+

@@ -1,0 +1,204 @@
+[1m[33mwarning[0m[1m: linker stderr: ld: __eh_frame section too large (max 16MB) to encode dwarf unwind offsets in compact unwind table, performance of exception handling might be affected[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(linker_messages)]` on by default
+
+[1m[33mwarning[0m: `bae-shell` (lib test) generated 1 warning
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 5m 52s
+[1m[92m     Running[0m unittests ../../apps/bae/src/main.rs (target/debug/build/bae-shell/ff82a1a7a0a1773e/out/bae_shell-ff82a1a7a0a1773e)
+
+running 139 tests
+test acceptance::another_project::every_way_to_another_project_keeps_what_was_set_up_at_the_start ... ok
+test acceptance::ae_import::import_ae_project_from_the_file_menu ... ok
+test acceptance::corpus::every_project_opens_and_saves ... ignored, opens the projects BAE_CORPUS lists
+test acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once ... FAILED
+test acceptance::dialogs::camera_and_light_settings_in_chinese ... ok
+test acceptance::dialogs::composition_settings_edits_the_open_comp_in_one_undo_step ... ok
+test acceptance::dialogs::composition_settings_in_chinese ... ok
+test acceptance::dialogs::composition_settings_preview ... ok
+test acceptance::dialogs::layer_settings_edits_the_selected_solid_in_one_undo_step ... ok
+test acceptance::dialogs::new_composition_asks_for_settings_first ... ok
+test acceptance::dialogs::new_solid_asks_for_solid_settings_first ... ok
+test acceptance::dialogs::new_camera_and_light_ask_for_their_settings ... ok
+test acceptance::expression_preferences::settings_sample_folds_and_restores_its_expression ... ok
+test acceptance::dialogs::solid_settings_in_chinese ... ok
+test acceptance::files_flow::reopening_restores_every_open_comp_its_time_and_the_active_one ... ok
+test acceptance::i18n_retest::chinese_ui_names_new_items_in_chinese ... ok
+test acceptance::i18n_retest::external_values_are_scoped_to_the_controls_that_display_them ... ok
+test acceptance::i18n_retest::names_stay_when_the_language_changes ... ok
+test acceptance::i18n_retest::pixel_units_are_chinese_in_the_chinese_ui ... ok
+test acceptance::ae_pictures::every_new_layer_is_the_same_picture_from_its_aep ... ok
+test acceptance::i18n_retest::english_ui_names_new_items_in_english ... ok
+test acceptance::i18n_retest::pixel_units_stay_px_in_the_english_ui ... ok
+test acceptance::layers::edit_in_that_layer_moves_every_hidden_edit_of_the_step ... ok
+test acceptance::i18n_scan::chinese_ui_has_no_english_words ... ok
+test acceptance::layers::every_layer_new_item_from_the_menu ... ok
+test acceptance::menus::chinese_menus_use_ae_terms ... ok
+test acceptance::menus::chinese_window_items_and_render_messages ... ok
+test acceptance::menus::chinese_ui_names_every_command_and_panel ... ok
+test acceptance::menus::collaborate_has_no_sharing_or_disconnecting ... ok
+test acceptance::menus::ctrl_alt_shift_p_opens_the_most_recent_project ... ok
+test acceptance::menus::every_menu_item_is_compared_with_ae ... FAILED
+test acceptance::menus::home_blocks_panel_keys_and_reports_modal ... ok
+test acceptance::menus::english_ui_has_no_chinese ... ok
+test acceptance::menus::menu_enabled_state_follows_the_selection ... ok
+test acceptance::menus::render_queue_hint_has_no_missing_glyphs ... ok
+test acceptance::menus::render_queue_hint_has_no_missing_glyphs_in_chinese ... ok
+test acceptance::menus::no_missing_glyphs_on_any_screen ... ok
+test acceptance::menus::shortcut_variant_rows_say_what_they_do ... ok
+test acceptance::menus::no_missing_glyphs_on_any_screen_in_chinese ... ok
+test acceptance::menus::shortcuts_that_open_something_close_home ... ok
+test acceptance::menus::shortcuts_shown_in_menus_match_ae ... ok
+test acceptance::menus::shortcuts_run_once_whichever_panel_has_focus ... ok
+test acceptance::menus::system_shortcut_preference_swaps_minimize_and_queue ... ok
+test acceptance::menus::text_fields_keep_delete_undo_and_select_all ... ok
+test acceptance::menus::undo_labels_name_the_variant_in_english ... ok
+test acceptance::menus::undo_redo_and_shell_items_show_their_keymap_chords ... ok
+test acceptance::menus::undo_and_history_names_are_chinese ... ok
+test acceptance::menus::user_names_in_other_scripts_and_emoji ... ok
+test acceptance::menus::window_render_queue_item_opens_and_closes_the_panel ... ok
+test acceptance::menus_over_panels::the_layer_menu_with_each_panel_in_front ... ok
+test acceptance::menus::window_panel_items_toggle_and_reopen_panels ... ok
+test acceptance::one_undo::a_stopwatch_answers_for_every_selected_layer_in_one_step ... ok
+test acceptance::plugin_waits::a_plugin_that_waits_is_said_over_home ... ok
+test acceptance::preference_controls::a_native_menu_command_dismisses_home_and_runs_once ... ok
+test acceptance::preference_controls::home_preference_controls_startup_and_new_project_opens_the_editor ... ok
+test acceptance::menus_over_panels::the_menu_of_a_layer_is_the_timelines_over_the_project_panel_too ... ok
+test acceptance::release_001::menus_show_the_ae_shortcuts ... ok
+test acceptance::script_services::jsx_folder_settings_and_render_queue_use_application_state ... ok
+test acceptance::settings::cancel_keeps_the_stored_values ... ok
+test acceptance::settings::file_association_waits_for_the_default_app ... ok
+test acceptance::settings::folders_are_listed_and_buttons_are_for_the_row_chosen ... ok
+test acceptance::settings::label_colors_and_color_theme_apply ... ok
+test acceptance::settings::language_switches_without_restart ... ok
+test acceptance::settings::shortcut_opens_startup_repair_ok_applies_levels_of_undo ... ok
+test acceptance::settings::solids_folder_default_matches_the_folder_bae_makes_in_chinese ... ok
+test acceptance::settings::the_start_does_not_wait_for_folders_that_were_added ... ok
+test acceptance::settings::transparency_settings_change_the_checkerboard_cells ... ok
+test acceptance::release_001::every_enabled_menu_item_does_something has been running for over 60 seconds
+test acceptance::release_001::every_implemented_ae_shortcut_runs_its_command_once has been running for over 60 seconds
+test acceptance::shortcut_sweep::every_ae_shortcut_runs_its_catalog_action has been running for over 60 seconds
+test acceptance::release_001::every_enabled_menu_item_does_something ... ok
+test acceptance::startup::a_dropped_app_releases_its_session ... ok
+test acceptance::startup::a_question_at_the_start_is_over_home ... ok
+test acceptance::startup::accessible_names_are_chinese_in_the_chinese_ui ... ok
+test acceptance::startup::control_names_follow_a_rename ... ok
+test acceptance::startup::controls_have_accessibility_labels ... ok
+test acceptance::startup::controls_have_chinese_accessibility_labels ... ok
+test acceptance::startup::crash_repair_options_come_before_home ... ok
+test acceptance::startup::crash_repair_options_continue_with_enter_or_escape ... ok
+test acceptance::startup::crash_repair_options_in_chinese ... ok
+test acceptance::startup::crash_repair_options_open_the_recovery_copy ... ok
+test acceptance::startup::crash_repair_options_start_in_safe_mode ... ok
+test acceptance::startup::home_escape ... ok
+test acceptance::startup::home_has_ae_layout_and_no_role_chooser ... ok
+test acceptance::startup::home_new_file_starts_a_project ... ok
+test acceptance::startup::home_takes_clicks_and_shortcuts ... ok
+test acceptance::startup::inputs_are_named_apart_from_their_values ... ok
+test acceptance::startup::inputs_have_names_not_only_values ... ok
+test acceptance::startup::interactive_widgets_have_unique_names_in_chinese ... ok
+test acceptance::startup::interactive_widgets_have_unique_names_per_panel ... ok
+test acceptance::startup::layer_numbers_in_names_follow_reorder_and_delete ... ok
+test acceptance::startup::layers_with_the_same_name_still_have_distinct_control_names ... ok
+test acceptance::startup::main_controls_are_found_by_accessible_name ... ok
+test acceptance::startup::numbered_names_in_chinese ... ok
+test acceptance::startup::opening_or_importing_closes_home_for_good ... ok
+test acceptance::startup::render_queue_items_are_told_apart ... ok
+test acceptance::startup::render_queue_items_of_one_comp_stay_distinct_after_removing_one ... ok
+test acceptance::startup::same_kind_controls_can_be_told_apart ... ok
+test acceptance::shortcut_sweep::every_ae_shortcut_runs_its_catalog_action ... ok
+test acceptance::startup::same_named_layers_are_told_apart_by_number ... ok
+test acceptance::startup::version_line_and_about ... ok
+test acceptance::type_preferences::character_menu_uses_preview_size_and_recent_font_count ... ok
+test acceptance::timeline::timeline_right_click_menus ... ok
+test acceptance::window_import_from_ae::home_offers_the_import_until_it_is_told_not_to ... ok
+test acceptance::window_import_from_ae::imports_are_put_back_one_by_one ... ok
+test acceptance::window_import_from_ae::preferences_of_ae_are_taken_and_put_back ... ok
+test acceptance::window_import_from_ae::put_back_asks_before_changed_workspaces_go ... ok
+test acceptance::window_import_from_ae::shortcuts_of_ae_are_used_and_put_back ... ok
+test acceptance::window_import_from_ae::templates_and_recent_projects_are_added_and_taken_away ... ok
+test ae_import::tests::imports_are_written_down_one_after_the_other ... ok
+test ae_import::tests::preferences_are_taken_and_put_back ... ok
+test ae_import::workspaces::tests::a_workspace_of_ae_is_laid_out_the_same ... ok
+test ae_import::workspaces::tests::the_panels_of_scripts_are_found_with_their_neighbours ... ok
+test ae_import::workspaces::tests::the_workspaces_of_an_ae_are_listed ... ok
+test acceptance::window_import_from_ae::workspaces_of_ae_are_imported_and_put_back ... ok
+test autosave::tests::at_every_step_of_a_rotation_the_copies_are_complete ... ok
+test collab::tests::every_kind_of_pointer_place_goes_through_presence ... ok
+test autosave::tests::a_lower_maximum_removes_every_older_copy ... ok
+test i18n::tests::a_hidden_edit_offers_its_layer_only_when_the_user_may_write ... ok
+test i18n::tests::a_locked_layer_failure_names_the_layer ... ok
+test i18n::tests::edit_notices_name_the_agent_the_property_and_the_layer ... ok
+test i18n::tests::every_gpu_kind_has_chinese ... ok
+test i18n::tests::file_menu_and_dialog_strings_have_chinese ... ok
+test i18n::tests::table_has_unique_keys ... ok
+test recent::tests::a_project_cut_off_in_its_upgrade_is_back ... ok
+test recent::tests::newest_first_once_each_at_most_kept ... ok
+test recent::tests::projects_are_added_by_their_time_and_removed ... ok
+test recent::tests::the_most_recent_project_opens ... ok
+test sharing_safety::opening_another_project_asks_about_unsent_edits ... ok
+test shell::import_options::tests::photoshop_files_are_layered_and_every_format_is_acceptable ... ok
+test shell::mac_cursor::tests::a_pointer_has_a_picture_for_every_display ... ok
+test shell::menu::tests::open_recent_items_open_their_project ... ok
+test shell::menu::tests::windows_menus_get_ae_mnemonics ... ok
+test shell::open_documents::tests::a_recent_project_has_to_be_there ... ok
+test shell::window_state::tests::round_trips_through_settings_file ... ok
+test ui::about::tests::every_button_of_the_page_does_what_it_says ... ok
+test ui::about::tests::the_picture_is_read ... ok
+test ui::home::tests::dates_and_ages ... ok
+test ui_text::every_command_panel_and_action_has_a_chinese_name ... ok
+test ui_text::every_shortcut_row_has_a_unique_name ... ok
+test document::single_file_tests::changes_to_a_file_that_was_moved_away_are_asked_about ... ok
+test acceptance::release_001::every_implemented_ae_shortcut_runs_its_command_once ... ok
+
+failures:
+
+---- acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once stdout ----
+
+thread 'acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once' (240260) panicked at crates/bae-shell/../../apps/bae/src/acceptance/audio_stop.rs:120:9:
+still sounding after Spacebar
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+   2: {closure#2}
+             at ./../../apps/bae/src/acceptance/audio_stop.rs:120:9
+   3: every_way_playback_stops_silences_the_sound_at_once
+             at ./../../apps/bae/src/acceptance/audio_stop.rs:132:5
+   4: {closure#0}
+             at ./../../apps/bae/src/acceptance/audio_stop.rs:89:57
+   5: call_once<bae_shell::acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once::{closure_env#0}, ()>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+   6: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+---- acceptance::menus::every_menu_item_is_compared_with_ae stdout ----
+
+thread 'acceptance::menus::every_menu_item_is_compared_with_ae' (242091) panicked at crates/bae-shell/../../apps/bae/src/acceptance/menus.rs:160:5:
+menu items not covered by this test: ["shell.window.plugin_market"]
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+   2: every_menu_item_is_compared_with_ae
+             at ./../../apps/bae/src/acceptance/menus.rs:160:5
+   3: {closure#0}
+             at ./../../apps/bae/src/acceptance/menus.rs:147:41
+   4: call_once<bae_shell::acceptance::menus::every_menu_item_is_compared_with_ae::{closure_env#0}, ()>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+   5: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    acceptance::audio_stop::every_way_playback_stops_silences_the_sound_at_once
+    acceptance::menus::every_menu_item_is_compared_with_ae
+
+test result: FAILED. 136 passed; 2 failed; 1 ignored; 0 measured; 603 filtered out; finished in 417.54s
+
+[1m[91merror[0m: test failed, to rerun pass `-p bae-shell --lib`
+[1m[91merror[0m: 1 target failed:
+    `-p bae-shell --lib`

@@ -1,0 +1,37 @@
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 06s
+[1m[92m     Running[0m unittests src/lib.rs (target/debug/build/bae-aex-host/8e12a96f83778e67/out/bae_aex_host-8e12a96f83778e67)
+
+running 30 tests
+test ipc::ending_tests::runner_lines_are_logged_by_what_they_say ... ok
+test ipc::patience_tests::a_frame_is_waited_for_while_the_runner_works_on_it ... ok
+test ipc::ending_tests::how_a_runner_ended_is_named ... ok
+test ipc::tests::a_crash_says_how_the_runner_ended ... ok
+test ipc::tests::a_frame_nobody_wants_is_given_up_after_the_first_seconds ... ok
+test ipc::tests::a_runner_s_error_output_is_read_as_it_comes ... ok
+test ipc::tests::a_runner_that_exits_is_a_crash ... ok
+test ipc::tests::a_hang_is_told_from_a_crash ... ok
+test ipc::tests::a_plugin_that_hangs_on_a_quiet_question_is_stopped ... ok
+test ipc::tests::after_a_crash_in_cuda_a_plug_in_does_without ... ok
+test ipc::tests::frame_regions_have_room_after_them ... ok
+test ipc::tests::sound_cost ... ignored, a measurement
+test ipc::tests::what_stops_a_plugin_is_left_out_the_next_time ... ok
+test scan::adobe_tests::a_name_like_adobes_does_not_hide_an_effect ... ok
+test scan::cineware_tests::cinewares_files_are_known_by_their_name ... ok
+test scan::folder_tests::a_folder_that_is_shut_is_said ... ok
+test scan::folder_tests::a_folder_without_the_program_is_no_after_effects ... ok
+test scan::folder_tests::a_link_back_ends ... ok
+test scan::folder_tests::an_older_after_effects_adds_what_only_it_has ... ok
+test scan::folder_tests::folders_are_passed_over_as_after_effects_does ... ok
+test scan::folder_tests::the_folder_is_known_from_what_starts_the_program ... ok
+test scan::folder_tests::the_users_scripts_are_those_of_the_newest_version_first ... ok
+test scan::folder_tests::what_others_put_into_after_effects_is_told_from_its_own ... ok
+test scan::preset_tests::presets_come_from_every_after_effects_that_has_them ... ok
+test scan::preset_tests::the_newest_after_effects_is_that_of_the_newest_year ... ok
+test scan::preset_tests::the_users_presets_are_found_for_every_version ... ok
+test scan::preset_tests::the_year_is_in_the_name_of_the_folder ... ok
+test scan::tests::scanning_finds_bundles_in_subfolders_and_skips_what_ae_skips ... ok
+test ipc::tests::a_slow_frame_is_not_cut_short ... ok
+test ipc::tests::a_stuck_runner_is_stopped ... ok
+
+test result: ok. 29 passed; 0 failed; 1 ignored; 0 measured; 69 filtered out; finished in 9.29s
+

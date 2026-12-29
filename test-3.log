@@ -1,0 +1,23 @@
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 50.56s
+[1m[92m     Running[0m unittests src/main.rs (target/debug/build/xtask/2f97c66988eef543/out/xtask-2f97c66988eef543)
+
+running 16 tests
+test dist::tests::a_program_for_trying_updates_is_known ... ok
+test dist::tests::bundle_builds_grow ... ok
+test dist::tests::civil_dates ... ok
+test dist::tests::dos_timestamps ... ok
+test dist::tests::bundle_version_drops_semver_suffixes ... ok
+test dist::tests::plist_has_every_required_key ... ok
+test dist::tests::the_market_comes_along ... ok
+test dist::tests::macos_bundle_layout ... ok
+test dist::tests::xml_is_escaped ... ok
+test market::publish::tests::only_the_catalog_that_was_pushed_from_here_is_followed_by_another ... ok
+test market::publish::tests::only_what_carries_no_code_and_stays_what_it_is_is_taken_by_itself ... ok
+test market::publish::tests::what_people_read_stands_and_what_was_found_is_looked_at_once ... ok
+test market::publish::tests::whoever_reads_it_sees_what_is_new ... ok
+test dist::tests::plutil_reads_the_document_types ... ok
+test market::tests::a_catalog_is_made_once_for_what_is_new ... ok
+test dist::tests::windows_package_layout ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.22s
+
