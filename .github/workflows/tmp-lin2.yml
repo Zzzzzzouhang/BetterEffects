@@ -1,0 +1,18 @@
+name: tmp lin2
+on: { push: { branches: ['tmp/vc-lin2'] } }
+permissions: { contents: read }
+env: { CARGO_TERM_COLOR: never, CARGO_INCREMENTAL: 0, CARGO_PROFILE_TEST_DEBUG: line-tables-only, CARGO_PROFILE_DEV_DEBUG: line-tables-only }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install || rustup show
+      - uses: Swatinem/rust-cache@v2.9.3
+        with: { shared-key: tmp-vc-lin2, cache-on-failure: true }
+      - run: 'sudo apt-get update -q && sudo apt-get install -yq libasound2-dev libudev-dev pkg-config libwayland-dev libxkbcommon-dev libfontconfig1-dev libfreetype-dev fonts-liberation >/dev/null'
+      - run: 'set -o pipefail; cargo test --locked -p bae-ui-motion --lib -- timeline::tests::sound timeline::tests::numbers panels:: 2>&1 | grep -vE "\.\.\. ok|^$|Running|ALSA" | tail -30'
+      - if: '!cancelled()'
+        run: 'set -o pipefail; cargo clippy --locked --no-deps -p bae-ui-motion --all-targets -- -D warnings 2>&1 | tail -40'
