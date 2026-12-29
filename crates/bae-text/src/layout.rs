@@ -1692,6 +1692,34 @@ fn tightened<B: parley::Brush>(
     tight
 }
 
+/// A character of the display text and the family that has it, where its own font does not.
+type Lent = (Range<usize>, String);
+
+/// The characters no font has that was tried, where they begin: drawn, they are boxes.
+fn boxes<B: parley::Brush>(layout: &parley::Layout<B>, text: &str) -> Vec<(usize, char)> {
+    let mut boxes = Vec::new();
+    for run in layout.lines().flat_map(|line| line.runs()) {
+        for cluster in run.clusters() {
+            if cluster.glyphs().any(|g| g.id == 0) {
+                let at = cluster.text_range();
+                let c = text[at.clone()].chars().next();
+                let c = c.filter(|c| !c.is_control() && !c.is_whitespace());
+                boxes.extend(c.map(|c| (at.start, c)));
+            }
+        }
+    }
+    boxes
+}
+
+/// Adds the fonts that have them to `lent`, for those that a font has.
+fn lend(fonts: &mut FontSystem, boxes: Vec<(usize, char)>, lent: &mut Vec<Lent>) {
+    fonts.find_substitutes(boxes.iter().map(|b| b.1));
+    for (at, c) in boxes {
+        let family = fonts.substitute(c).map(str::to_owned);
+        lent.extend(family.map(|family| (at..at + c.len_utf8(), family)));
+    }
+}
+
 fn shape_paragraph(
     fonts: &mut FontSystem,
     doc: &TextDocument,
@@ -1738,10 +1766,10 @@ fn shape_paragraph(
         .map(|i| {
             let mut names: Vec<String> = Vec::new();
             if faces[i].2 == FontMatch::Missing {
-                for ch in display.text[range_of(i)]
-                    .chars()
-                    .filter(|c| !c.is_control())
-                {
+                let chars = display.text[range_of(i)].chars();
+                let chars = chars.filter(|c| !c.is_control());
+                fonts.find_substitutes(chars.clone());
+                for ch in chars {
                     if let Some(name) = fonts.substitute(ch)
                         && !names.iter().any(|n| n == name)
                     {
@@ -1752,14 +1780,18 @@ fn shape_paragraph(
             names
         })
         .collect();
+    // What is known to be a box in its font is drawn with another one at once.
+    let mut lent = Vec::new();
+    for (i, (_, style, _)) in faces.iter().enumerate() {
+        if let Some(lacking) = fonts.lacking.get(&style.font) {
+            let start = range_of(i).start;
+            let chars = display.text[range_of(i)].char_indices();
+            let boxes = chars.filter(|(_, c)| lacking.contains(c));
+            let boxes = boxes.map(|(at, c)| (start + at, c)).collect();
+            lend(fonts, boxes, &mut lent);
+        }
+    }
     let locale = fonts.locale().to_owned();
-    let FontSystem {
-        fcx,
-        lcx,
-        ends,
-        optical,
-        ..
-    } = fonts;
     let tags = |style: &TextStyle, proportional: bool| {
         let mut tags: Vec<&str> = Vec::new();
         if individual_chars || faces.len() > 1 || out.vertical() || !style.ligatures {
@@ -1778,7 +1810,8 @@ fn shape_paragraph(
         }
         tags
     };
-    let mut shape = |tight: &[Tight]| {
+    let shape = |fonts: &mut FontSystem, lent: &[Lent], tight: &[Tight]| {
+        let FontSystem { fcx, lcx, .. } = fonts;
         let mut builder = lcx.ranged_builder(fcx, &display.text, 1.0, false);
         if let Ok(lang) = fontique::Language::parse(&locale) {
             builder.push_default(StyleProperty::Locale(Some(lang)));
@@ -1926,6 +1959,14 @@ fn shape_paragraph(
             }
             i = j;
         }
+        for (at, family) in lent {
+            let families = vec![
+                FontFamilyName::Named(family.as_str().into()),
+                FontFamilyName::Generic(GenericFamily::SansSerif),
+            ];
+            let families = StyleProperty::FontFamily(FontFamily::List(families.into()));
+            builder.push(families, at.clone());
+        }
         for t in tight {
             builder.push(StyleProperty::LetterSpacing(t.spacing), t.at.clone());
             if !out.vertical() {
@@ -1939,46 +1980,65 @@ fn shape_paragraph(
         }
         builder.build(&display.text)
     };
-    let mut layout = shape(&[]);
-    let mut tight = Vec::new();
     let whole = |f: &(usize, &TextStyle, FontMatch)| {
         !out.vertical() && (proportional::is_whole(doc, f.0) || is_optical(f.1))
     };
-    if faces.iter().any(|f| f.1.tsume > 0. || whole(f)) {
-        // What goes beside a character shows once it is shaped.
-        layout.break_all_lines(None);
-        tight = tightened(&layout, doc, display, out.vertical(), optical);
-        if !tight.is_empty() {
-            layout = shape(&tight);
-        }
-    }
     let first_line_indent = p.first_line_indent + before;
-    layout.set_text_indent(first_line_indent as f32, Default::default());
     let box_width = paragraph.map(|r| (r.width() - p.left_indent - p.right_indent).max(1.) as f32);
-    if let (Some(_), true) = (box_width, justification.is_justify()) {
-        let last = match justification.simple() {
-            Justification::Center => Alignment::Center,
-            Justification::Right => Alignment::Right,
-            _ if justification == Justification::JustifyAll => Alignment::Justify,
-            _ => Alignment::Left,
-        };
-        layout.set_alignment(
-            Alignment::Justify,
-            AlignmentOptions {
-                align_when_overflowing: false,
-                last_line_alignment: Some(last),
-            },
-        );
-    } else {
-        layout.set_alignment(Alignment::Left, AlignmentOptions::default());
-    }
-    layout.break_all_lines(box_width);
-    if p.every_line
-        && let Some(width) = box_width
-        && layout.len() > 1
-    {
-        compose_lines(&mut layout, &display.text, width, first_line_indent as f32);
-    }
+    // Once more where a character came out as a box, and another font has it.
+    let (layout, tight) = loop {
+        let mut layout = shape(fonts, &lent, &[]);
+        let mut tight = Vec::new();
+        if faces.iter().any(|f| f.1.tsume > 0. || whole(f)) {
+            // What goes beside a character shows once it is shaped.
+            layout.break_all_lines(None);
+            tight = tightened(&layout, doc, display, out.vertical(), &mut fonts.optical);
+            if !tight.is_empty() {
+                layout = shape(fonts, &lent, &tight);
+            }
+        }
+        layout.set_text_indent(first_line_indent as f32, Default::default());
+        if let (Some(_), true) = (box_width, justification.is_justify()) {
+            let last = match justification.simple() {
+                Justification::Center => Alignment::Center,
+                Justification::Right => Alignment::Right,
+                _ if justification == Justification::JustifyAll => Alignment::Justify,
+                _ => Alignment::Left,
+            };
+            layout.set_alignment(
+                Alignment::Justify,
+                AlignmentOptions {
+                    align_when_overflowing: false,
+                    last_line_alignment: Some(last),
+                },
+            );
+        } else {
+            layout.set_alignment(Alignment::Left, AlignmentOptions::default());
+        }
+        layout.break_all_lines(box_width);
+        if p.every_line
+            && let Some(width) = box_width
+            && layout.len() > 1
+        {
+            compose_lines(&mut layout, &display.text, width, first_line_indent as f32);
+        }
+        let mut boxes = boxes(&layout, &display.text);
+        boxes.retain(|(at, _)| lent.iter().all(|(l, _)| l.start != *at));
+        let known = lent.len();
+        lend(fonts, boxes, &mut lent);
+        if lent.len() == known {
+            break (layout, tight);
+        }
+        for (at, _) in &lent[known..] {
+            let font = &doc.style_at(display.source_at(at.start)).font;
+            let lacking = fonts.lacking.entry(font.clone()).or_default();
+            if let Some(c) = display.text[at.clone()].chars().next()
+                && !lacking.contains(&c)
+            {
+                lacking.push(c);
+            }
+        }
+    };
 
     let mut word = out.chars.last().map_or(0, |c| c.word);
     let mut prev_breaks_word = true;
@@ -2120,7 +2180,7 @@ fn shape_paragraph(
         let end = if justification.simple() == Justification::Left {
             0.
         } else {
-            line_end(ends, &line, doc, display)
+            line_end(&mut fonts.ends, &line, doc, display)
         };
         let width = if has_glyphs {
             (visible - letter_spacing - left_hang - right_hang + end).max(0.0)
