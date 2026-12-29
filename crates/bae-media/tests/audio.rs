@@ -523,6 +523,30 @@ fn an_mp3_without_a_length_is_counted() {
     assert!(late.samples.iter().any(|v| v.abs() > 0.05));
 }
 
+/// The bytes of an MP3 somewhere in a file of another kind are not its sound; in a file with
+/// another extension that is an MP3 from its beginning on, they are.
+#[test]
+fn what_is_found_by_chance_is_not_played() {
+    let dir = tempfile::tempdir().unwrap();
+    let mp3 = std::fs::read(fixture("no-length.mp3")).unwrap();
+    let mut other = vec![0x7f, 0xfe, 0x80, 0x01];
+    other.resize(3000, 7);
+    other.extend(&mp3);
+    for (name, bytes, heard) in [
+        ("other.dts", &other, false),
+        ("other.dv", &other, false),
+        ("other.mka", &other, false),
+        ("junk-in-front.mp3", &other, true),
+        ("really-mp3.dts", &mp3, true),
+        ("really-mp3.m4a", &mp3, true),
+    ] {
+        let path = dir.path().join(name);
+        std::fs::write(&path, bytes).unwrap();
+        let opened = FileAudio::open(&path);
+        assert_eq!(opened.is_ok(), heard, "{name}: {opened:?}");
+    }
+}
+
 /// The same where the system decodes the sound: HE-AAC, and on Windows Matroska and transport
 /// streams. (The HE-AAC encoder puts 65 ms more before the sound than these files say, of which
 /// 20 are known. After Effects 26.2.1 has the tones at 0.999 and 0.523 s; in the transport
