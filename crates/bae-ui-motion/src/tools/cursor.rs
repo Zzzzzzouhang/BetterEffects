@@ -2,8 +2,9 @@
 //! the selection arrow, crosshair and I-beam; the pen, rotation, anchor and camera
 //! tools have BAE's ([`bae_ui::cursor`]: the system moves those too, so they never
 //! come after the hand), with the hot spot where AE puts it: the pen nib's tip (where
-//! a click lands), the glyph's center for the others. Hot spots are in points inside
-//! the 16-point glyph box, so they hold at every display scale.
+//! a click lands) and the point of a Puppet pin's needle, the glyph's center for the
+//! others. Hot spots are in points inside the 16-point glyph box, so they hold at every
+//! display scale.
 
 use bae_ui::cursor::{self, Mark, Shape, Sign};
 use bae_ui::icons::Icon;
@@ -90,8 +91,15 @@ pub(crate) fn for_tool(tool: Tool, hover: Hover) -> Cursor {
         | DollyPoi => icon(tool.icon(), centre, None),
         TypeVertical => system(Cursor::Own(Shape::VerticalText), CursorIcon::VerticalText),
         TypeHorizontal => Cursor::System(CursorIcon::Text),
-        // Not available in the Composition viewer in this version.
-        _ => Cursor::System(CursorIcon::NotAllowed),
+        PuppetPosition => icon(tool.icon(), vec2(1.3, 14.8), None),
+        PuppetStarch | PuppetBend | PuppetAdvanced | PuppetOverlap => {
+            icon(tool.icon(), vec2(1.2, 11.3), None)
+        }
+        // Not for the Composition viewer: those that paint work in the Layer panel.
+        Cube | Sphere | Plane | Torus | Cylinder | Cone | Brush | CloneStamp | Eraser
+        | RotoBrush | QuickSelection | SelectionBrush | RefineEdge => {
+            Cursor::System(CursorIcon::NotAllowed)
+        }
     }
 }
 
@@ -168,6 +176,26 @@ mod tests {
             panic!("camera tools have a pointer of their own");
         };
         assert_eq!(hot, vec2(8.0, 8.0));
+    }
+
+    /// #2866: what works here does not say it cannot. A pin goes in at its needle.
+    #[test]
+    fn only_tools_that_do_nothing_here_say_so() {
+        for group in crate::tools::Group::ALL {
+            for &tool in group.members() {
+                let cursor = for_tool(tool, Hover::default());
+                let refuses = cursor == Cursor::System(CursorIcon::NotAllowed);
+                let idle = tool.is_layer_paint() || group == crate::tools::Group::Mesh;
+                assert_eq!(refuses, idle, "{tool:?}");
+                if group == crate::tools::Group::Puppet {
+                    let Cursor::Own(Shape::Icon { icon, hot, .. }) = cursor else {
+                        panic!("{tool:?} has a pin for its pointer");
+                    };
+                    assert_eq!(icon, tool.icon());
+                    assert!(hot.x < 2.0 && hot.y > 11.0, "{tool:?}: {hot:?}");
+                }
+            }
+        }
     }
 
     /// Every pointer a tool can have is small enough to be the system's, also
