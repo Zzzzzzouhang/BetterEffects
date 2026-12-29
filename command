@@ -1,0 +1,1 @@
+mkdir -p a "$ART/movies"; gh run download 52472475715 -R FELIXDAD/BetterEffects -n pack-1 -D a; cp a/movies/prores*.mov a/movies/png-*_0005.png "$ART/movies/"; rm -f "$ART/movies/prores4444-background.mov"; cp -R zz_win5090 "$ART/win5090"; du -sh "$ART"; ls -R "$ART" | head -40
