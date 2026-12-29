@@ -1,0 +1,187 @@
+test audio::tests::sample_time_is_exact ... ok
+test audio::tests::memory_source_reads_ranges ... ok
+test audio_fx::automated_level_ticks_every_32_samples_across_producer_buffers ... ok
+test audio::tests::waveform_peaks_and_levels ... ok
+test audio_fx::delay::impulse_and_feedback_arrive_at_the_requested_samples ... ok
+test audio_fx::distortion::bitcrusher_holds_the_quantized_stereo_sample ... ok
+test audio_fx::dynamics::tests::linked_compression_and_gate_hold ... ok
+test audio::tests::a_sound_nobody_reads_is_called_by_its_name ... ok
+test audio_fx::filter::high_and_low_pass_separate_dc ... ok
+test audio_fx::modulation::tests::chorus_returns_delayed_impulse_in_phase_or_inverted ... ok
+test audio_fx::modulation::tests::zero_depth_preserves_audio_and_full_tremolo_tracks_the_lfo ... ok
+test audio_fx::reverb::stereo_impulse_has_a_decaying_diffuse_tail ... ok
+test audio_fx::reverse::backwards_reverses_the_source_clock_and_can_swap_stereo ... ok
+test audio_fx::stereo::channel_pan_can_exchange_and_invert_the_inputs ... ok
+test audio_fx::eq::displayed_band_response_matches_filtered_audio ... ok
+test mp4::tests::audio_tracks_skip_unrelated_video_even_across_small_reads ... ok
+test playback::tests::seek_discards_queued_audio_and_underruns_hold_the_dac_clock ... ok
+test visual_audio::tests::a_sine_reads_like_ae ... ok
+test visual_audio::tests::a_layer_sounds_to_plug_ins_as_in_ae ... ok
+test visual_audio::tests::waveform_blocks_keep_their_extremes ... ok
+test audio_fx::eq::bass_and_treble_shelve_the_low_and_high_ends ... ok
+test audio::bare::tests::a_stream_is_known_by_its_frames ... ok
+test visual_audio::tests::long_windows_match_the_direct_transform ... ok
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 185 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#### without
+a-dts.dts => NONE cannot decode tmp_sound/a-dts.dts: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+a-mka.mka => NONE cannot decode tmp_sound/a-mka.mka: no sound that can be read [says "" component false]
+a-opus.opus => NONE cannot decode tmp_sound/a-opus.opus: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+a-w64.w64 => NONE cannot decode tmp_sound/a-w64.w64: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+adts-he.aac => OK aac 48000 Hz 1 ch, 40000 of Some(48128) frames, level 0.089 peak 0.18 tone 89 %
+aif-adpcm_ima_qt.aifc => NONE cannot decode tmp_sound/aif-adpcm_ima_qt.aifc: unsupported feature: aifc: compression type not supported [says "" component false]
+aif-pcm_alaw.aifc => OK pcm_alaw 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_f32be.aifc => OK pcm_f32be 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_f64be.aifc => OK pcm_f64be 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_mulaw.aifc => OK pcm_mulaw 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_s16be.aifc => OK pcm_s16be 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_s16le.aifc => OK pcm_s16le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_s24be.aifc => OK pcm_s24be 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_s32be.aifc => OK pcm_s32be 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+aif-pcm_s8.aifc => OK pcm_s8 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+avi-aac.avi => NONE cannot decode tmp_sound/avi-aac.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-ac3.avi => NONE cannot decode tmp_sound/avi-ac3.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-adpcm_ms.avi => NONE cannot decode tmp_sound/avi-adpcm_ms.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-dca.avi => NONE cannot decode tmp_sound/avi-dca.avi: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+avi-libmp3lame.avi => NONE cannot decode tmp_sound/avi-libmp3lame.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-mp2.avi => NONE cannot decode tmp_sound/avi-mp2.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-pcm_mulaw.avi => NONE cannot decode tmp_sound/avi-pcm_mulaw.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-pcm_s16le.avi => NONE cannot decode tmp_sound/avi-pcm_s16le.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+avi-pcm_u8.avi => NONE cannot decode tmp_sound/avi-pcm_u8.avi: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+caf-alac.caf => NONE cannot decode tmp_sound/caf-alac.caf: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+caf-libopus.caf => NONE cannot decode tmp_sound/caf-libopus.caf: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+caf-pcm_mulaw.caf => NONE cannot decode tmp_sound/caf-pcm_mulaw.caf: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+caf-pcm_s16le.caf => NONE cannot decode tmp_sound/caf-pcm_s16le.caf: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+caf-pcm_s24be.caf => NONE cannot decode tmp_sound/caf-pcm_s24be.caf: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+g722.g722 => NONE cannot decode tmp_sound/g722.g722: unexpected end of file [says "" component false]
+m-dv.avi => NONE cannot decode tmp_sound/m-dv.avi: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+m-dv.dv => NONE cannot decode tmp_sound/m-dv.dv: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+m-dv.mov => OK pcm_s16le 48000 Hz 1 ch, 9600 of Some(9600) frames, level 0.088 peak 0.12 tone 100 %
+m-ffv1.mkv => NONE cannot decode tmp_sound/m-ffv1.mkv: no sound that can be read [says "" component false]
+m-h264.m2ts => NONE cannot decode tmp_sound/m-h264.m2ts: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+m-h264.ts => NONE cannot decode tmp_sound/m-h264.ts: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+m-mpeg2.mpg => EMPTY mp3 44100 Hz 2 ch, says Some(56832) frames
+m-mpeg2.vob => EMPTY mp3 44100 Hz 2 ch, says Some(5184) frames
+mkv-aac.mkv => NONE cannot decode tmp_sound/mkv-aac.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-ac3.mkv => NONE cannot decode tmp_sound/mkv-ac3.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-alac.mkv => NONE cannot decode tmp_sound/mkv-alac.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-dca.mkv => NONE cannot decode tmp_sound/mkv-dca.mkv: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+mkv-eac3.mkv => NONE cannot decode tmp_sound/mkv-eac3.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-flac.mkv => NONE cannot decode tmp_sound/mkv-flac.mkv: no sound that can be read [says "" component false]
+mkv-libmp3lame.mkv => NONE cannot decode tmp_sound/mkv-libmp3lame.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-libopus.mkv => NONE cannot decode tmp_sound/mkv-libopus.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-libvorbis.mkv => NONE cannot decode tmp_sound/mkv-libvorbis.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-mp2.mkv => NONE cannot decode tmp_sound/mkv-mp2.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-pcm_f32le.mkv => NONE cannot decode tmp_sound/mkv-pcm_f32le.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-pcm_s16be.mkv => NONE cannot decode tmp_sound/mkv-pcm_s16be.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-pcm_s16le.mkv => NONE cannot decode tmp_sound/mkv-pcm_s16le.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-pcm_s24le.mkv => NONE cannot decode tmp_sound/mkv-pcm_s24le.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-truehd.mkv => NONE cannot decode tmp_sound/mkv-truehd.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-tta.mkv => NONE cannot decode tmp_sound/mkv-tta.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mkv-wavpack.mkv => NONE cannot decode tmp_sound/mkv-wavpack.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+mov-aac.mov => OK aac 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.16 tone 100 %
+mov-ac3.mov => NONE cannot decode tmp_sound/mov-ac3.mov: no audio stream [says "" component false]
+mov-adpcm_ima_qt.mov => NONE cannot decode tmp_sound/mov-adpcm_ima_qt.mov: no audio stream [says "" component false]
+mov-alac.mov => NONE cannot decode tmp_sound/mov-alac.mov: no audio stream [says "" component false]
+mov-libmp3lame.mov => NONE cannot decode tmp_sound/mov-libmp3lame.mov: audio stream without rate or channels [says "" component false]
+mov-mp2.mov => NONE cannot decode tmp_sound/mov-mp2.mov: no audio stream [says "" component false]
+mov-pcm_alaw.mov => NONE cannot decode tmp_sound/mov-pcm_alaw.mov: no audio stream [says "" component false]
+mov-pcm_f32be.mov => SILENT pcm_f32le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.000 peak 0.00 tone 0 %
+mov-pcm_f32le.mov => OK pcm_f32le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mov-pcm_f64be.mov => SILENT pcm_f64le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.000 peak 0.00 tone 0 %
+mov-pcm_f64le.mov => OK pcm_f64le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mov-pcm_mulaw.mov => NONE cannot decode tmp_sound/mov-pcm_mulaw.mov: no audio stream [says "" component false]
+mov-pcm_s16be.mov => OK pcm_s16be 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mov-pcm_s16le.mov => OK pcm_s16le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mov-pcm_s24be.mov => NOISE pcm_s24le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.005 peak 0.01 tone 1 %
+mov-pcm_s24le.mov => OK pcm_s24le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mov-pcm_s32be.mov => SILENT pcm_s32le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.000 peak 0.00 tone 1 %
+mov-pcm_s32le.mov => OK pcm_s32le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mov-pcm_s8.mov => NONE cannot decode tmp_sound/mov-pcm_s8.mov: malformed stream: isomp4: invalid pcm sample size [says "" component false]
+mov-pcm_u8.mov => OK pcm_u8 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mp4-ac3.mp4 => NONE cannot decode tmp_sound/mp4-ac3.mp4: audio stream without rate or channels [says "Dolby Digital (AC-3)" component true]
+mp4-alac.mp4 => NONE cannot decode tmp_sound/mp4-alac.mp4: unsupported feature: core (codec): unsupported audio codec [says "Apple Lossless (ALAC)" component true]
+mp4-dca.mp4 => NONE cannot decode tmp_sound/mp4-dca.mp4: audio stream without rate or channels [says "" component false]
+mp4-eac3.mp4 => NONE cannot decode tmp_sound/mp4-eac3.mp4: audio stream without rate or channels [says "Dolby Digital Plus (E-AC-3)" component true]
+mp4-flac.mp4 => OK flac 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+mp4-libmp3lame.mp4 => NONE cannot decode tmp_sound/mp4-libmp3lame.mp4: audio stream without rate or channels [says "" component false]
+mp4-libopus.mp4 => NONE cannot decode tmp_sound/mp4-libopus.mp4: unsupported feature: core (codec): unsupported audio codec [says "Opus" component true]
+mp4-libvorbis.mp4 => NONE cannot decode tmp_sound/mp4-libvorbis.mp4: no audio stream [says "" component false]
+mp4-mp2.mp4 => NONE cannot decode tmp_sound/mp4-mp2.mp4: audio stream without rate or channels [says "" component false]
+n-ac3.aac => NONE cannot decode tmp_sound/n-ac3.aac: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-ac3.mp3 => NONE cannot decode tmp_sound/n-ac3.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-dts.wav => NONE cannot decode tmp_sound/n-dts.wav: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+n-flac.wav => OK flac 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+n-m4a.mp3 => OK aac 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.16 tone 100 %
+n-mkv.mp3 => NONE cannot decode tmp_sound/n-mkv.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-mov.aac => OK pcm_s16le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+n-mp4.wav => OK aac 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.16 tone 100 %
+n-ogg.mp3 => NONE cannot decode tmp_sound/n-ogg.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-pcm.mp3 => NONE cannot decode tmp_sound/n-pcm.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-pcm.wav => NONE cannot decode tmp_sound/n-pcm.wav: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-png.mp3 => NONE cannot decode tmp_sound/n-png.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-random.aac => NONE cannot decode tmp_sound/n-random.aac: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-random.mkv => NONE cannot decode tmp_sound/n-random.mkv: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-random.mp3 => NONE cannot decode tmp_sound/n-random.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-random.wav => NONE cannot decode tmp_sound/n-random.wav: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-thd.mp3 => NONE cannot decode tmp_sound/n-thd.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+n-vob.mp3 => NONE cannot decode tmp_sound/n-vob.mp3: no sound that can be read [says "" component false]
+n-wav.mp3 => OK pcm_s16le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+n-wma.mp3 => NONE cannot decode tmp_sound/n-wma.mp3: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+raw.pcm => NONE cannot decode tmp_sound/raw.pcm: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+thd.thd => NONE cannot decode tmp_sound/thd.thd: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+wav-aac.wav => NONE cannot decode tmp_sound/wav-aac.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-ac3.wav => NONE cannot decode tmp_sound/wav-ac3.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-adpcm_ima_wav.wav => NONE cannot decode tmp_sound/wav-adpcm_ima_wav.wav: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+wav-adpcm_ms.wav => NONE cannot decode tmp_sound/wav-adpcm_ms.wav: unsupported feature: core (codec): unsupported audio codec [says "" component false]
+wav-adpcm_yamaha.wav => NONE cannot decode tmp_sound/wav-adpcm_yamaha.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-dca.wav => NONE cannot decode tmp_sound/wav-dca.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-eac3.wav => NONE cannot decode tmp_sound/wav-eac3.wav: unsupported feature: wav: unsupported fmt_ext sub-type [says "" component false]
+wav-ext51.wav => SILENT pcm_s24le 48000 Hz 6 ch, 40000 of Some(48000) frames, level 0.000 peak 0.00 tone 0 %
+wav-flac.wav => NONE cannot decode tmp_sound/wav-flac.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-g722.wav => NONE cannot decode tmp_sound/wav-g722.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-libmp3lame.wav => NONE cannot decode tmp_sound/wav-libmp3lame.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-libvorbis.wav => NONE cannot decode tmp_sound/wav-libvorbis.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-mp2.wav => NONE cannot decode tmp_sound/wav-mp2.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+wav-pcm_alaw.wav => OK pcm_alaw 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_f32le.wav => OK pcm_f32le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_f64le.wav => OK pcm_f64le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_mulaw.wav => OK pcm_mulaw 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_s16le.wav => OK pcm_s16le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_s24le.wav => OK pcm_s24le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_s32le.wav => OK pcm_s32le 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-pcm_u8.wav => OK pcm_u8 48000 Hz 1 ch, 40000 of Some(48000) frames, level 0.088 peak 0.12 tone 100 %
+wav-rf64.wav => NONE cannot decode tmp_sound/wav-rf64.wav: unsupported feature: core (probe): no suitable format reader found [says "" component false]
+wav-wmav2.wav => NONE cannot decode tmp_sound/wav-wmav2.wav: unsupported feature: wav: unsupported wave format [says "" component false]
+    Checking bae-platform v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-platform)
+    Checking wgpu v30.0.2
+    Checking loro v1.18.0
+    Checking rust-motion-psd v1.1.0
+    Checking alsa v0.11.0
+    Checking effectcraft-psd v0.9.2
+    Checking symphonia-bundle-flac v0.6.1
+    Checking symphonia-format-isomp4 v0.6.1
+    Checking symphonia-codec-aac v0.6.1
+    Checking symphonia-bundle-mp3 v0.6.1
+    Checking symphonia-codec-pcm v0.6.1
+    Checking fdeflate v0.3.7
+    Checking zune-inflate v0.2.54
+    Checking glam v0.34.3
+    Checking pollster v0.4.0
+    Checking fastrand v2.5.0
+    Checking lebe v0.5.3
+    Checking bit_field v0.10.4
+    Checking dasp_sample v0.11.0
+    Checking exr v1.74.3
+    Checking cpal v0.18.2
+    Checking tempfile v3.27.0
+    Checking bae-gpu v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-gpu)
+    Checking symphonia v0.6.1
+    Checking png v0.18.1
+    Checking image v0.25.10
+    Checking rtrb v0.4.1
+    Checking bae-interop-psd v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-interop-psd)
+    Checking bae-media v0.2.5 (/home/runner/work/BetterEffects/BetterEffects/crates/bae-media)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 34.06s
