@@ -1,0 +1,6 @@
+== the alphabetical sequence: frames exported 6, different from the one before: [False, False, False, False, False]
+[]
+prepared after 17 s
+window -8 -8 1928 1040 in front: True
+RESULT ok  Ctrl+O (opens a project) on the welcome page
+items: C 25.00 fps 5.000 s / 新_0000.exr 30.00 fps 0.000 s / 背景图 30.00 fps 0.000 s
