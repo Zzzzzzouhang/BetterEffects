@@ -1,0 +1,27 @@
+name: tmp slow dock
+on: { push: { branches: ['tmp/slow-dock'] } }
+permissions: { contents: write, actions: read }
+concurrency: { group: 'tmp/slow-dock', cancel-in-progress: true }
+jobs:
+  window:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { include: [{"name": "esc", "run": "52483409440", "more": "--only 'Composition Settings|of its tab' --times 8"}, {"name": "mid", "run": "52483409440", "more": "--scale 150"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        shell: pwsh
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if ("${{ matrix.run }}" -eq "0") { gh release download v0.2.6 -p '*windows.zip' -D package } else { gh run download ${{ matrix.run }} -n bae-x86_64-pc-windows-msvc -D package }
+          Expand-Archive -LiteralPath (Get-ChildItem package -Recurse -Filter *windows.zip)[0].FullName -DestinationPath program
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          pip install pillow comtypes --quiet
+          mkdir out | Out-Null
+          python tools/windows/docked_panel.py program/bae.exe out ${{ matrix.more }} 2>&1 | Tee-Object out/log.txt
+          exit 0
+      - if: always()
+        shell: bash
+        run: |
+          mkdir -p r && cp out/*.png out/*.txt r/ 2>/dev/null || true
+          cd r && git init -q && git config user.email r@example.invalid && git config user.name result && git add . && git commit -qm result && git push -q -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/tmp/result-slow-dock-${{ matrix.name }}
