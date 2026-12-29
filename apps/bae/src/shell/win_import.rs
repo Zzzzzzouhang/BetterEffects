@@ -4,7 +4,7 @@
 //! * Import As: Footage / Composition / Composition - Retain Layer Sizes,
 //!   enabled only while a layered Photoshop file is selected.
 //! * Sequence Options: "<Format> Sequence" for the selected still (ticked when
-//!   its name is numbered; "Sequence not available" otherwise) and Force
+//!   it is one of a series; "Sequence not available" for other files) and Force
 //!   alphabetical order, enabled only while the sequence box is ticked.
 //! * Import Options: Create Composition.
 //! * Import Folder, beside Import / Cancel: imports the selected folder, else
@@ -229,7 +229,7 @@ fn follow_still(
     formats: &MediaFormats,
     selected: &[PathBuf],
 ) -> windows::core::Result<()> {
-    let check = sequence_check(formats, selected.first().map(PathBuf::as_path));
+    let check = sequence_check(formats, selected);
     // SAFETY: `customize` is the live dialog's customization interface; the
     // label string outlives the call.
     unsafe {
@@ -433,17 +433,28 @@ mod tests {
         }
     }
 
+    /// Two frames of a series in a folder.
+    fn series() -> (tempfile::TempDir, PathBuf) {
+        let dir = tempfile::tempdir().unwrap();
+        for name in ["shot_0001.png", "shot_0002.png"] {
+            fs::write(dir.path().join(name), b"").unwrap();
+        }
+        let first = dir.path().join("shot_0001.png");
+        (dir, first)
+    }
+
     #[test]
     fn options_follow_the_selected_file() {
         let (_com, dialog, customize, formats) = setup(true);
+        let (_dir, frame) = series();
         // SAFETY: live COM object on this thread.
         let options = unsafe { dialog.GetOptions() }.unwrap();
         assert!(options.contains(FOS_ALLOWMULTISELECT));
         // Nothing selected: no sequence, no Import As.
         assert_eq!(check(&customize, SEQUENCE), (false, false));
         assert!(!check(&customize, ALPHABETICAL).0);
-        // A numbered still: its sequence, ticked; alphabetical order offered.
-        follow_selection(&customize, &formats, &[PathBuf::from("C:/a/shot_0001.png")]).unwrap();
+        // One of a series: its sequence, ticked; alphabetical order offered.
+        follow_selection(&customize, &formats, &[frame]).unwrap();
         assert_eq!(check(&customize, SEQUENCE), (true, true));
         assert!(check(&customize, ALPHABETICAL).0);
         // Unticked by the user: alphabetical order is off again.
@@ -480,11 +491,11 @@ mod tests {
             assert!(there.is_err(), "{id}: {there:?}");
         }
         assert_eq!(check(&customize, SEQUENCE), (false, false));
-        let file = |name: &str| [PathBuf::from("C:/a").join(name)];
-        follow_still(&customize, &formats, &file("shot_0001.png")).unwrap();
+        let (_dir, frame) = series();
+        follow_still(&customize, &formats, &[frame]).unwrap();
         assert_eq!(check(&customize, SEQUENCE), (true, true));
         assert!(check(&customize, ALPHABETICAL).0);
-        follow_still(&customize, &formats, &file("clip.mov")).unwrap();
+        follow_still(&customize, &formats, &[PathBuf::from("C:/a/clip.mov")]).unwrap();
         assert_eq!(check(&customize, SEQUENCE), (false, false));
     }
 

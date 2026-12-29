@@ -3621,6 +3621,93 @@ fn import_file_and_files_dropped_on_the_project_panel() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Pictures with numbers in their names, dropped on the Project panel and on a comp: each is
+/// a still, as long as the comp or as Preferences ▸ Import says, and its layer goes on for as
+/// long as one likes (AE). Two of them were a film of two frames.
+#[test]
+fn dropped_numbered_pictures_are_stills() {
+    let (dir, alone) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+    let both = ["图1.png", "图2.png"].map(|name| dir.path().join(name));
+    // One picture with a number and none beside it: a film of one frame before.
+    let one = [alone.path().join("图7.png")];
+    for picture in both.iter().chain(&one) {
+        std::fs::write(picture, PNG_1X1).unwrap();
+    }
+    let fixed = [
+        ("import.still_footage_duration_mode", "fixed_duration"),
+        ("import.still_footage_duration_timecode", "0:00:03:00"),
+    ];
+    for (pictures, fixed_length) in [
+        (&one[..], false),
+        (&both[..1], false),
+        (&both[..], false),
+        (&both[..], true),
+    ] {
+        let dropped = pictures.len();
+        let mut h = Harness::new();
+        let (comp, _, _) = h.comp_with_layers();
+        let mut prefs = bae_prefs::Preferences::default();
+        for (key, value) in fixed.into_iter().filter(|_| fixed_length) {
+            assert!(prefs.set(key, value));
+        }
+        let store = bae_prefs::PrefsStore::new(prefs);
+        h.resources.insert(std::sync::Arc::new(store));
+        let info = query::comp_info(&h.stage, &comp).unwrap();
+        let length = match fixed_length {
+            true => Time::from_seconds(3.0),
+            false => info.duration,
+        };
+        let before = query::comp_layers(&h.stage, &comp).len();
+        for panel in ["project", "composition"] {
+            let raw = RawInput {
+                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1280.0, 800.0))),
+                dropped_files: (pictures.iter())
+                    .map(|p| std::sync::Arc::new(Dropped(p.clone())) as _)
+                    .collect(),
+                events: vec![egui::Event::PointerMoved(pos2(200.0, 200.0))],
+                ..Default::default()
+            };
+            let id = PanelId::new(panel);
+            let mut project = ProjectPanel::default();
+            let mut requests = PanelRequests::default();
+            let (stage, author, resources) = (&h.stage, &h.author, &h.resources);
+            let mut out = h.ctx.run_ui(raw, |ui| {
+                let mut cx = PanelContext::new(&id, panel, stage, author, resources, &mut requests);
+                match panel {
+                    "project" => project.ui(ui, &mut cx),
+                    _ => crate::import::drop_on_panel(ui, &mut cx),
+                }
+            });
+            out.textures_delta.clear();
+            h.apply(requests);
+        }
+        let items = h
+            .stage
+            .children(&PrimPath::new(query::ASSETS_FOLDER).unwrap());
+        let items: Vec<_> = items.iter().filter_map(|i| h.stage.prim(i)).collect();
+        let came: Vec<_> = (items.iter())
+            .filter(|i| bae_model::asset::AssetFile::from_prim(i).is_some())
+            .collect();
+        assert_eq!(came.len(), 2 * dropped);
+        for item in came {
+            assert!(bae_model::asset::is_still(item));
+            assert!(query::display_name(item).starts_with('图'));
+        }
+        let layers = query::comp_layers(&h.stage, &comp);
+        assert_eq!(layers.len(), before + dropped);
+        let layer = layers[0].clone();
+        let timing = query::layer_timing(&h.stage, &layer);
+        assert_eq!(timing.out_point - timing.in_point, length);
+        // Longer than it came, and than the comp.
+        let end = info.duration + Time::from_seconds(5.0);
+        h.run(
+            "layer.trim",
+            json!({"layers": [layer], "in_point": Time::ZERO, "out_point": end}),
+        );
+        assert_eq!(query::layer_timing(&h.stage, &layer).out_point, end);
+    }
+}
+
 /// AE 26: the rocket after New Composition opens Project Settings (its
 /// renderer); its tooltip is AE's.
 #[test]

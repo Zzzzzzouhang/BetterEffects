@@ -1,4 +1,6 @@
 //! Main-thread AppKit entry points and owned results from the modal panels.
+use std::ffi::c_char;
+
 use bae_ui::files::{ImportSelection, OpenRequest};
 use objc2::rc::Retained;
 use objc2::runtime::AnyObject;
@@ -15,6 +17,7 @@ unsafe extern "C" {
         labels: &NSArray<NSString>,
         sequence_extensions: &NSArray<NSString>,
         sequence_formats: &NSArray<NSString>,
+        in_series: extern "C" fn(*const c_char) -> bool,
         sequences: &mut bool,
         alphabetical: &mut bool,
         create_comp: &mut bool,
@@ -43,6 +46,14 @@ fn labels(text: &[&str]) -> Retained<NSArray<NSString>> {
             .map(|s| NSString::from_str(s))
             .collect::<Vec<_>>(),
     )
+}
+
+/// [`super::import_options::in_series`] of the file at `path`, as the panel asks it.
+extern "C" fn in_series(path: *const c_char) -> bool {
+    use std::os::unix::ffi::OsStrExt;
+    // SAFETY: the file system path of the panel's URL, which lives as long as this call.
+    let path = unsafe { std::ffi::CStr::from_ptr(path) };
+    super::import_options::in_series(std::ffi::OsStr::from_bytes(path.to_bytes()).as_ref())
 }
 
 pub fn import(window: Option<&Window>, request: &OpenRequest) -> ImportSelection {
@@ -74,6 +85,7 @@ pub fn import(window: Option<&Window>, request: &OpenRequest) -> ImportSelection
             &labels,
             &extensions,
             &formats,
+            in_series,
             &mut sequences,
             &mut alphabetical,
             &mut create_comp,

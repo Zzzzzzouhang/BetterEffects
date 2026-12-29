@@ -12,6 +12,8 @@
 @property(strong) NSButton *order;
 @property(strong) NSButton *create;
 @property(strong) NSPopUpButton *kind;
+/// Whether the one picture selected is one of a series (`import_options::in_series`).
+@property(assign) bool (*inSeries)(const char *path);
 @end
 
 @implementation BAEImportOptions
@@ -39,20 +41,21 @@
     self.sequence.enabled = format != nil;
     self.sequence.title = format ? [self.sequenceTemplate stringByReplacingOccurrencesOfString:@"{}" withString:format]
                                  : self.unavailable;
-    NSString *stem = panel.URL.lastPathComponent.stringByDeletingPathExtension;
-    BOOL numbered = stem && [stem rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet].location != NSNotFound;
-    self.sequence.state = numbered && self.sequence.enabled ? NSControlStateValueOn : NSControlStateValueOff;
+    BOOL series = self.sequence.enabled && panel.URLs.count == 1 && self.inSeries(panel.URL.fileSystemRepresentation);
+    self.sequence.state = series ? NSControlStateValueOn : NSControlStateValueOff;
     [self updateOrder];
 }
 @end
 
 NSArray<NSURL *> *bae_import_panel(NSView *owner, bool multiple, NSArray<NSString *> *labels,
                                    NSArray<NSString *> *sequenceExtensions,
-                                   NSArray<NSString *> *sequenceFormats, bool *sequences, bool *alphabetical,
+                                   NSArray<NSString *> *sequenceFormats, bool (*inSeries)(const char *path),
+                                   bool *sequences, bool *alphabetical,
                                    bool *createComp, NSInteger *importKind) NS_RETURNS_RETAINED;
 NSArray<NSURL *> *bae_import_panel(NSView *owner, bool multiple, NSArray<NSString *> *labels,
                                    NSArray<NSString *> *sequenceExtensions,
-                                   NSArray<NSString *> *sequenceFormats, bool *sequences, bool *alphabetical,
+                                   NSArray<NSString *> *sequenceFormats, bool (*inSeries)(const char *path),
+                                   bool *sequences, bool *alphabetical,
                                    bool *createComp, NSInteger *importKind) {
     NSOpenPanel *panel = NSOpenPanel.openPanel;
     panel.title = labels[0];
@@ -70,6 +73,7 @@ NSArray<NSURL *> *bae_import_panel(NSView *owner, bool multiple, NSArray<NSStrin
     delegate.formats = [NSDictionary dictionaryWithObjects:sequenceFormats forKeys:sequenceExtensions];
     delegate.sequenceTemplate = labels[8];
     delegate.unavailable = labels[1];
+    delegate.inSeries = inSeries;
     delegate.order = order;
     delegate.create = create;
     sequence.target = delegate;
