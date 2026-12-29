@@ -1,0 +1,4 @@
+win-a: of de9c3360ad3fc13b746b075fc7fb4beb4d8d2523 (tmp: train 6 of next/0.2.7), 09:17 UTC
+ok 672s  -p bae-aex-runner --bins --examples: 0 passed, 0 failed, 0 ignored
+ok 24s  -p bae-aex-runner --lib --test stays: 188 passed, 0 failed, 3 ignored
+win-a: done, 11 minutes, 09:29 UTC
