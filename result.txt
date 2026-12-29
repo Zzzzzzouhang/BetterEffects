@@ -1,0 +1,25 @@
+linux: of d03b382ff05dd39dcc6176b0f8730cf347b6c1e3 (tmp: train 3 of next/0.2.7), 07:27 UTC
+ok fmt
+ok tools/ci: Ran 25 tests in 0.081s
+ok tools/git: Ran 8 tests in 1.986s
+ok tools/merge-train: Ran 70 tests in 10.952s
+ok tools/progress-web: Ran 15 tests in 9.577s
+ok 204s clippy
+RED 101 148s  -p bae-media --lib -- sequence:: playback: 9 passed, 1 failed, 1 ignored
+test library::tests::playback_queue_continues_after_a_truncated_frame ... FAILED
+
+failures:
+
+thread 'library::tests::playback_queue_continues_after_a_truncated_frame' (14797) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+No wgpu backend feature that is implemented for the target platform was enabled. See `wgpu::Instance::enabled_backend_features()` for more information.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+test result: FAILED. 9 passed; 1 failed; 1 ignored; 0 measured; 191 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p bae-media --lib`
+error: 1 target failed:
+    `-p bae-media --lib`
+ok 112s  -p bae-interop-ae: 329 passed, 0 failed, 0 ignored
+ok 134s  -p bae-import: 8 passed, 0 failed, 1 ignored
+ok 46s  -p bae-model --lib -- asset: 12 passed, 0 failed, 0 ignored
+linux: done, 11 minutes, 07:38 UTC

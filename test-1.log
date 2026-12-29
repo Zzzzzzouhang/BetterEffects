@@ -1,0 +1,75 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 27s
+     Running unittests src/lib.rs (target/debug/build/bae-media/6d9dbeab004932e4/out/bae_media-6d9dbeab004932e4)
+
+running 11 tests
+test playback::measure::overlapping_sound_has_no_gaps ... ignored, a measurement: takes minutes, and all cores
+test playback::tests::muted_monitor_keeps_consuming_pcm_and_recovers_its_gain ... ok
+test playback::tests::a_held_output_keeps_the_new_sound_and_lets_go_of_the_old ... ok
+test playback::tests::seek_discards_queued_audio_and_underruns_hold_the_dac_clock ... ok
+test sequence::tests::a_range_is_of_a_sequence_whatever_there_is ... ok
+test sequence::tests::parse_names ... ok
+test sequence::tests::paths_and_pattern ... ok
+test sequence::tests::scan_groups_files ... ok
+test sequence::tests::detect_on_disk ... ok
+test sequence::tests::a_neighbor_makes_a_series ... ok
+test library::tests::playback_queue_continues_after_a_truncated_frame ... FAILED
+
+failures:
+
+---- library::tests::playback_queue_continues_after_a_truncated_frame stdout ----
+
+thread 'library::tests::playback_queue_continues_after_a_truncated_frame' (14797) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/wgpu-30.0.2/src/api/instance.rs:65:13:
+No wgpu backend feature that is implemented for the target platform was enabled. See `wgpu::Instance::enabled_backend_features()` for more information.
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+   2: <wgpu::api::instance::Instance>::new
+   3: create_instance
+             at crates/bae-gpu/src/context.rs:987:20
+   4: {async_fn#0}
+             at crates/bae-gpu/src/context.rs:472:24
+   5: block_on<bae_gpu::context::{impl#6}::new_headless_async::{async_fn_env#0}>
+             at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pollster-0.4.0/src/lib.rs:126:28
+   6: <bae_gpu::context::GpuContext>::new_headless
+             at crates/bae-gpu/src/context.rs:467:9
+   7: bae_gpu::testing::shared_context::{closure#0}
+             at crates/bae-gpu/src/testing.rs:39:15
+   8: <std::sync::once_lock::OnceLock<bae_gpu::testing::Shared>>::get_or_init::<bae_gpu::testing::shared_context::{closure#0}>::{closure#0}
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once_lock.rs:350:50
+   9: {closure#0}<bae_gpu::testing::Shared, std::sync::once_lock::{impl#0}::get_or_init::{closure_env#0}<bae_gpu::testing::Shared, bae_gpu::testing::shared_context::{closure_env#0}>, !>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once_lock.rs:572:19
+  10: {closure#0}<std::sync::once_lock::{impl#0}::initialize::{closure_env#0}<bae_gpu::testing::Shared, std::sync::once_lock::{impl#0}::get_or_init::{closure_env#0}<bae_gpu::testing::Shared, bae_gpu::testing::shared_context::{closure_env#0}>, !>>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once.rs:227:40
+  11: <std::sys::sync::once::futex::Once>::call
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sys/sync/once/futex.rs:183:21
+  12: call_once_force<std::sync::once_lock::{impl#0}::initialize::{closure_env#0}<bae_gpu::testing::Shared, std::sync::once_lock::{impl#0}::get_or_init::{closure_env#0}<bae_gpu::testing::Shared, bae_gpu::testing::shared_context::{closure_env#0}>, !>>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once.rs:227:20
+  13: <std::sync::once_lock::OnceLock<bae_gpu::testing::Shared>>::initialize::<<std::sync::once_lock::OnceLock<bae_gpu::testing::Shared>>::get_or_init<bae_gpu::testing::shared_context::{closure#0}>::{closure#0}, !>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once_lock.rs:571:19
+  14: get_or_try_init<bae_gpu::testing::Shared, std::sync::once_lock::{impl#0}::get_or_init::{closure_env#0}<bae_gpu::testing::Shared, bae_gpu::testing::shared_context::{closure_env#0}>, !>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once_lock.rs:439:14
+  15: <std::sync::once_lock::OnceLock<bae_gpu::testing::Shared>>::get_or_init::<bae_gpu::testing::shared_context::{closure#0}>
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/sync/once_lock.rs:350:20
+  16: bae_gpu::testing::shared_context
+             at crates/bae-gpu/src/testing.rs:36:25
+  17: bae_media::library::tests::playback_queue_continues_after_a_truncated_frame
+             at ./src/library.rs:3351:28
+  18: bae_media::library::tests::playback_queue_continues_after_a_truncated_frame::{closure#0}
+             at ./src/library.rs:3350:58
+  19: <bae_media::library::tests::playback_queue_continues_after_a_truncated_frame::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+  20: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    library::tests::playback_queue_continues_after_a_truncated_frame
+
+test result: FAILED. 9 passed; 1 failed; 1 ignored; 0 measured; 191 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p bae-media --lib`
+error: 1 target failed:
+    `-p bae-media --lib`
