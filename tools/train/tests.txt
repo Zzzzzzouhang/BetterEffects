@@ -1,0 +1,10 @@
+# #2893 three things from the fan group; #2882 ProRes: faster encoder (AVX2), a note on premultiplied 4444; #2725 FX Console with several layers, 150 %, names, camera
+a m | -p bae-media --lib --test prores_movie -- prores every_profile
+a m | -p bae-ui-motion --lib -- tests::playback_views tests::playback_worker tests::layer_cache render_queue render_output every_ script
+b m | -p bae-shell --lib -- i18n cep acceptance::render_queue menu shortcuts recent_script audio_stop
+a m | build -p bae-aex-runner --bins --examples
+a m | -p bae-aex-runner --lib --test stays
+a m | -p bae-aex -p bae-aex-host --lib
+a m | -p bae-script
+l b m | -p bae-platform
+l a m | -p bae-motion --test commands --test photoshop --test items --test source_size --test take_over --test ffx
